@@ -1,0 +1,578 @@
+[
+  {
+    "index": 1,
+    "id": "DS_Rock_01_GiantCliff_Sheer",
+    "category": "巨型断崖",
+    "desc": "马特洪峰式高耸直立花岗岩断崖，带斜向断层台阶",
+    "chamfer_m": 0.05,
+    "snow_thick_m": 0.22,
+    "bare_qa": {
+      "verts": 126,
+      "faces": 78,
+      "tris": 248,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 52.473,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.02,
+        3.61,
+        6.92
+      ]
+    },
+    "snow_qa": {
+      "verts": 268,
+      "faces": 262,
+      "tris": 524,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 2.3,
+      "normals_ok": true,
+      "dimensions_m": [
+        4.79,
+        3.21,
+        4.64
+      ]
+    }
+  },
+  {
+    "index": 2,
+    "id": "DS_Rock_02_GiantCliff_Buttress",
+    "category": "巨型断崖",
+    "desc": "宽阔梯形断崖扶壁，双阶竖向岩肋结构",
+    "chamfer_m": 0.05,
+    "snow_thick_m": 0.24,
+    "bare_qa": {
+      "verts": 245,
+      "faces": 117,
+      "tris": 486,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 64.238,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.74,
+        3.76,
+        5.96
+      ]
+    },
+    "snow_qa": {
+      "verts": 374,
+      "faces": 366,
+      "tris": 732,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.172,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.26,
+        3.31,
+        4.09
+      ]
+    }
+  },
+  {
+    "index": 3,
+    "id": "DS_Rock_03_GiantCliff_CrackedWall",
+    "category": "巨型断崖",
+    "desc": "带深切竖向裂隙的倾斜巨型岩壁",
+    "chamfer_m": 0.045,
+    "snow_thick_m": 0.22,
+    "bare_qa": {
+      "verts": 159,
+      "faces": 89,
+      "tris": 314,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 69.839,
+      "normals_ok": true,
+      "dimensions_m": [
+        6.34,
+        3.47,
+        6.57
+      ]
+    },
+    "snow_qa": {
+      "verts": 198,
+      "faces": 192,
+      "tris": 384,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 2.213,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.26,
+        2.81,
+        4.01
+      ]
+    }
+  },
+  {
+    "index": 4,
+    "id": "DS_Rock_04_StrataWall_Horizontal",
+    "category": "层叠岩壁",
+    "desc": "三层水平阶梯状花岗岩台地，极佳积雪承托面",
+    "chamfer_m": 0.045,
+    "snow_thick_m": 0.22,
+    "bare_qa": {
+      "verts": 158,
+      "faces": 74,
+      "tris": 312,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 35.739,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.69,
+        4.12,
+        3.61
+      ]
+    },
+    "snow_qa": {
+      "verts": 212,
+      "faces": 204,
+      "tris": 408,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.456,
+      "normals_ok": true,
+      "dimensions_m": [
+        3.25,
+        2.77,
+        1.83
+      ]
+    }
+  },
+  {
+    "index": 5,
+    "id": "DS_Rock_05_StrataWall_Diagonal",
+    "category": "层叠岩壁",
+    "desc": "22度斜向叠压沉积岩板群，强方向性地质断层",
+    "chamfer_m": 0.04,
+    "snow_thick_m": 0.2,
+    "bare_qa": {
+      "verts": 154,
+      "faces": 80,
+      "tris": 304,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 33.241,
+      "normals_ok": true,
+      "dimensions_m": [
+        6.26,
+        3.31,
+        4.66
+      ]
+    },
+    "snow_qa": {
+      "verts": 464,
+      "faces": 456,
+      "tris": 912,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.721,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.57,
+        2.94,
+        2.8
+      ]
+    }
+  },
+  {
+    "index": 6,
+    "id": "DS_Rock_06_StrataWall_Terrace",
+    "category": "层叠岩壁",
+    "desc": "宽阔半月形阶梯崖台，用于山腰过渡带",
+    "chamfer_m": 0.05,
+    "snow_thick_m": 0.24,
+    "bare_qa": {
+      "verts": 96,
+      "faces": 51,
+      "tris": 188,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 51.155,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.9,
+        4.36,
+        3.99
+      ]
+    },
+    "snow_qa": {
+      "verts": 140,
+      "faces": 136,
+      "tris": 272,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.265,
+      "normals_ok": true,
+      "dimensions_m": [
+        4.19,
+        3.01,
+        2.17
+      ]
+    }
+  },
+  {
+    "index": 7,
+    "id": "DS_Rock_07_Wedge_TallBlade",
+    "category": "楔形岩体",
+    "desc": "原神标志性高耸斜切三角楔形岩峰",
+    "chamfer_m": 0.045,
+    "snow_thick_m": 0.2,
+    "bare_qa": {
+      "verts": 126,
+      "faces": 70,
+      "tris": 248,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 42.949,
+      "normals_ok": true,
+      "dimensions_m": [
+        4.53,
+        3.56,
+        6.2
+      ]
+    },
+    "snow_qa": {
+      "verts": 196,
+      "faces": 188,
+      "tris": 376,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.254,
+      "normals_ok": true,
+      "dimensions_m": [
+        3.77,
+        3.02,
+        3.94
+      ]
+    }
+  },
+  {
+    "index": 8,
+    "id": "DS_Rock_08_Wedge_BroadProw",
+    "category": "楔形岩体",
+    "desc": "宽大船首状前倾楔形岩体，强动势轮廓",
+    "chamfer_m": 0.045,
+    "snow_thick_m": 0.22,
+    "bare_qa": {
+      "verts": 165,
+      "faces": 78,
+      "tris": 326,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 51.125,
+      "normals_ok": true,
+      "dimensions_m": [
+        6.36,
+        3.78,
+        4.86
+      ]
+    },
+    "snow_qa": {
+      "verts": 481,
+      "faces": 484,
+      "tris": 968,
+      "non_manifold_edges": 6,
+      "degenerate_faces": 0,
+      "signed_volume": 4.1,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.91,
+        4.01,
+        3.51
+      ]
+    }
+  },
+  {
+    "index": 9,
+    "id": "DS_Rock_09_Wedge_TwinTooth",
+    "category": "楔形岩体",
+    "desc": "双联非对称直立尖岩齿（参考忍冬之树石屏风）",
+    "chamfer_m": 0.04,
+    "snow_thick_m": 0.18,
+    "bare_qa": {
+      "verts": 187,
+      "faces": 100,
+      "tris": 370,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 36.597,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.64,
+        3.31,
+        5.32
+      ]
+    },
+    "snow_qa": {
+      "verts": 324,
+      "faces": 314,
+      "tris": 628,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.001,
+      "normals_ok": true,
+      "dimensions_m": [
+        4.41,
+        2.59,
+        3.0
+      ]
+    }
+  },
+  {
+    "index": 10,
+    "id": "DS_Rock_10_SharpRidge_Fin",
+    "category": "尖锐山脊",
+    "desc": "刃状长脊冰川刃峰，两侧凌厉切面",
+    "chamfer_m": 0.04,
+    "snow_thick_m": 0.18,
+    "bare_qa": {
+      "verts": 149,
+      "faces": 77,
+      "tris": 294,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 46.882,
+      "normals_ok": true,
+      "dimensions_m": [
+        7.25,
+        2.79,
+        4.36
+      ]
+    },
+    "snow_qa": {
+      "verts": 362,
+      "faces": 356,
+      "tris": 712,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 3.502,
+      "normals_ok": true,
+      "dimensions_m": [
+        7.0,
+        2.66,
+        2.09
+      ]
+    }
+  },
+  {
+    "index": 11,
+    "id": "DS_Rock_11_SharpRidge_PeakSpire",
+    "category": "尖锐山脊",
+    "desc": "非对称主峰尖岩脊，带侧向副肩尖角",
+    "chamfer_m": 0.04,
+    "snow_thick_m": 0.18,
+    "bare_qa": {
+      "verts": 150,
+      "faces": 78,
+      "tris": 296,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 50.799,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.11,
+        4.13,
+        6.89
+      ]
+    },
+    "snow_qa": {
+      "verts": 358,
+      "faces": 358,
+      "tris": 716,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.68,
+      "normals_ok": true,
+      "dimensions_m": [
+        4.43,
+        3.45,
+        3.41
+      ]
+    }
+  },
+  {
+    "index": 12,
+    "id": "DS_Rock_12_FracturedSlab_Flat",
+    "category": "断裂石板",
+    "desc": "宽大龟裂多边形平整石板，带错层断阶",
+    "chamfer_m": 0.035,
+    "snow_thick_m": 0.2,
+    "bare_qa": {
+      "verts": 75,
+      "faces": 40,
+      "tris": 146,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 20.18,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.72,
+        4.32,
+        1.85
+      ]
+    },
+    "snow_qa": {
+      "verts": 142,
+      "faces": 138,
+      "tris": 276,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.705,
+      "normals_ok": true,
+      "dimensions_m": [
+        3.84,
+        2.81,
+        0.4
+      ]
+    }
+  },
+  {
+    "index": 13,
+    "id": "DS_Rock_13_FracturedSlab_Tilted",
+    "category": "断裂石板",
+    "desc": "受地质挤压翘起的倾斜断裂岩板",
+    "chamfer_m": 0.035,
+    "snow_thick_m": 0.2,
+    "bare_qa": {
+      "verts": 127,
+      "faces": 63,
+      "tris": 250,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 21.483,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.85,
+        3.94,
+        3.2
+      ]
+    },
+    "snow_qa": {
+      "verts": 182,
+      "faces": 178,
+      "tris": 356,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 1.476,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.05,
+        3.35,
+        1.44
+      ]
+    }
+  },
+  {
+    "index": 14,
+    "id": "DS_Rock_14_Overhang_CliffBrow",
+    "category": "悬挑岩石",
+    "desc": "底部深切内凹的悬挑崖檐（用于洞口与峭壁）",
+    "chamfer_m": 0.05,
+    "snow_thick_m": 0.24,
+    "bare_qa": {
+      "verts": 125,
+      "faces": 67,
+      "tris": 246,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 59.435,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.1,
+        4.8,
+        4.71
+      ]
+    },
+    "snow_qa": {
+      "verts": 384,
+      "faces": 382,
+      "tris": 764,
+      "non_manifold_edges": 4,
+      "degenerate_faces": 0,
+      "signed_volume": 3.591,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.16,
+        4.48,
+        3.85
+      ]
+    }
+  },
+  {
+    "index": 15,
+    "id": "DS_Rock_15_Overhang_BridgeArch",
+    "category": "悬挑岩石",
+    "desc": "大幅前伸的斜挑岩桥/断崖挑台",
+    "chamfer_m": 0.045,
+    "snow_thick_m": 0.22,
+    "bare_qa": {
+      "verts": 128,
+      "faces": 56,
+      "tris": 252,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 39.642,
+      "normals_ok": true,
+      "dimensions_m": [
+        6.22,
+        3.06,
+        4.77
+      ]
+    },
+    "snow_qa": {
+      "verts": 280,
+      "faces": 280,
+      "tris": 560,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 2.89,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.92,
+        3.17,
+        2.51
+      ]
+    }
+  },
+  {
+    "index": 16,
+    "id": "DS_Rock_16_MassiveBlock_Boulder",
+    "category": "大型块状岩石",
+    "desc": "厚重多切面花岗岩巨石，带错落顶面台阶",
+    "chamfer_m": 0.05,
+    "snow_thick_m": 0.24,
+    "bare_qa": {
+      "verts": 151,
+      "faces": 73,
+      "tris": 298,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 45.104,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.49,
+        4.82,
+        4.11
+      ]
+    },
+    "snow_qa": {
+      "verts": 407,
+      "faces": 404,
+      "tris": 808,
+      "non_manifold_edges": 2,
+      "degenerate_faces": 0,
+      "signed_volume": 4.561,
+      "normals_ok": true,
+      "dimensions_m": [
+        5.75,
+        4.57,
+        3.47
+      ]
+    }
+  }
+]

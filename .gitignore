@@ -1,0 +1,62 @@
+# ==============================================================================
+# SkyfrostNail — .gitignore
+# ==============================================================================
+
+# Blender auto-backups & temp files
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+_tmp_*.png
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets, credentials & private configs
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.pfx
+credentials*
+
+# ==============================================================================
+# Copyrighted Third-Party Reference Images (DO NOT PUBLISH)
+# Official Genshin Impact screenshots, game maps & concept art downloaded locally
+# for modeling reference only; excluded from public repository.
+# (Original technical analysis markdown references/v6/REFERENCE_INDEX.md IS kept.)
+# ==============================================================================
+refs/
+references/v6/map/
+references/v6/distant_views/
+references/v6/summit_nail/
+references/v6/landmarks/
+
+# Early obsolete intermediate preview renders in project root
+/v2_*.png
+/v3_*.png
+/v4_*.png
+/v5_*.png
+/v6_photo*.png
+/v7_*.png
+/preview_*.png
+/massif_front.png
+/massif_34.png
+/massif_hd_*.png
+/massif_v5_*.png
+/massif_v6_*.png
+/massif_v7_*.png
+/dragonspine_render.png
+/dragonspine_sky_closeup.png
+/dragonspine_summit_sky.png
+/summit_whitemodel_*.png
+/final_closeup.png
+/final_full.png
+renders/v6/V5_Compare_*.png
