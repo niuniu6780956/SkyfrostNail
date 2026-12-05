@@ -9,9 +9,12 @@
 ## 当前版本与开发路线
 
 - **寒天之钉本体（已冻结）**：40,778 三角面高精度白模与 Cycles 材质版（`skyfrost_nail_detailed.blend` / `skyfrost_nail_final.blend`）。
-- **龙脊雪山重置 — 第一阶段（当前已完成，待人工美术验收）**：
-  - 独立风格化岩石资产库 `dragonspine_rock_asset_library.blend`（16 种形态各异的原神风格切面岩石，含裸岩主体与独立积雪覆盖两套完整模型，全部通过 `0 非流形边 / 0 退化面 / 0 异常法线` 几何质检）。
-- **历史整山方案归档（V5 / V6）**：保留 `dragonspine_whitemodel_scene.blend`、`dragonspine_whitemodel_scene_v6.blend` 及对比图作为技术复盘参考。
+- **阶段 1.5：主景岩体精修与局部地形验证（当前最新，待人工美术验收）**：
+  - **8 种高质量主景岩体库** `dragonspine_hero_rock_library.blend`（每块约 3,600 三角面，重构实体体积积雪层，零黑缝/零尖刺）。
+  - **局部峡谷断崖测试场景** `dragonspine_terrain_prototype.blend`（对照「覆雪之路」实景，含 1.75m 比例参照人偶、可通行雪道石阶与自然地形过渡）。
+  - 全套 13 张 `1920×1080` 白模渲染图保存在 `renders/stage_1_5/`，详见 `STAGE_1_5_REPORT.md`。
+- **第一阶段：16 种次级岩石资产库（保留复用）**：`dragonspine_rock_asset_library.blend`。
+- **历史整山方案归档（V5 / V6）**：保留 `dragonspine_whitemodel_scene.blend`、`dragonspine_whitemodel_scene_v6.blend` 作为复盘参考。
 
 ---
 

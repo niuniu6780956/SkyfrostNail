@@ -7,50 +7,49 @@
 
 ## 1. 当前开发阶段
 
-- **当前阶段**：**龙脊雪山白模重置 — 第一阶段（独立岩石资产库制作与验收）**
-- **当前状态**：第一阶段建模、自动化几何质检及全部 18 张白模验收图已生成完毕，**等待人工美术验收通过后再进入第二阶段整山地形搭建**。
+- **当前阶段**：**龙脊雪山白模重置 — 阶段 1.5（8 种主景岩体精修、积雪体积重构与局部峡谷地形验证）**
+- **当前状态**：阶段 1.5 全部建模、1920×1080 白模渲染、美术自检（含积雪尖刺修复）与报告均已完成并推送至 GitHub，**停驻于此等待下一轮人工美术验收通过后再启动完整龙脊雪山搭建**。
 
 ---
 
 ## 2. 已完成内容
 
 - **核心主角资产（已冻结）**：
-  - 高精度寒天之钉白模与成品材质版（`skyfrost_nail_detailed.blend` / `skyfrost_nail_final.blend`，40,778 三角面，含波浪形残缺钟口、双金环、菱形编织格栅、发光冰晶脉络与底端晶锥）。
-- **第一阶段：16 种独立原神风格岩石资产库（最新成果）**：
-  - 工程文件：`dragonspine_rock_asset_library.blend`（脚本：`build_rock_asset_library.py`）。
-  - 覆盖 7 大地质类别共 16 种独立造型：巨型断崖（01~03）、层叠岩壁（04~06）、楔形岩体（07~09）、尖锐山脊（10~11）、断裂石板（12~13）、悬挑岩石（14~15）、大型块状岩石（16）。
-  - 采用**多子块平面切割 + Exact 布尔并集融合 + 局部锐边倒角 + 平直硬边着色**，彻底摒弃噪点融化曲面。
-  - 每种岩石均提供**裸岩主体**与**独立软边积雪覆盖层**两套网格。
-  - 自动几何质检结果：16 块裸岩合计 **0 非流形边 / 0 退化面 / 0 异常法线**（16/16 有向体积全为正值）。
-- **前期整山探索归档（V5 / V6）**：
-  - 完成空间坐标表与地标分析文档（`references/v6/REFERENCE_INDEX.md`）、V6 重构复盘报告（`V6_REBUILD_REPORT.md`）以及 7 机位对比渲染图（`renders/v6/`）。
+  - 寒天之钉高精度本体与材质版（`skyfrost_nail_detailed.blend` / `skyfrost_nail_final.blend`，40,778 三角面）。
+- **第一阶段次级岩石库（保留复用）**：
+  - 16 种次级模块化岩石（`dragonspine_rock_asset_library.blend`，裸岩 + 积雪版）。
+- **阶段 1.5：8 种高质量主景岩体库（最新成果）**：
+  - 工程：`dragonspine_hero_rock_library.blend`（脚本：`build_hero_rock_library.py`）。
+  - 涵盖巨型多层断崖、倾斜断层岩壁、狭长刃状山脊、多层阶梯式岩壁、内凹悬挑岩壁、巨型不规则楔形山峰、峡谷侧壁、洞穴入口岩体共 8 大类，每块约 `3,590~3,600` 三角面、零退化面、正有向体积。
+- **阶段 1.5：实体体积积雪算法重构**：
+  - 积雪底部嵌入岩体 40%、向上隆起 60%，关闭 `use_even_offset` 消除锐角尖刺，消除黑色间隙与薄布感，保留 65%+ 清晰裸岩切面。
+- **阶段 1.5：局部峡谷断崖测试场景**：
+  - 工程：`dragonspine_terrain_prototype.blend`（脚本：`build_terrain_prototype.py`），以《原神》「覆雪之路」峡谷断崖为参考，验证 8 主景岩 + 次级岩 + 峡谷雪坡 + 可通行石阶道路 + 萨尔·芬德尼尔残拱 + 1.75m 比例人偶的整体地貌融合效果。
 
 ---
 
-## 3. 当前存在的问题
+## 3. 当前存在的问题与待验收项
 
-1. **V5–V8 旧整山路线已停用（待基于新岩石库重构）**：
-   - 旧整山版本存在山体局部融化感、底座过渡生硬、部分建筑与山坡贴合不够自然、杜林骸骨偏机械化等问题；已决定彻底重置，不再在旧地形上堆叠噪声修补。
-2. **岩石资产库待人工验收细节**：
-   - 16 种岩石的轮廓比例、切面节奏与积雪厚度尚未经过最终人工定稿确认，可能需要针对指定编号做局部二次微调。
-3. **硬件渲染兼容性注意点**：
-   - 当前开发机在 Blender 5.2 切换 EEVEE 材质预览模式会触发 OpenGL 驱动崩溃，因此工程默认锁定 `SOLID` 视图并统一使用 `Cycles CPU + Denoise` 进行离线渲染。
+1. **阶段 1.5 美术验收**：8 种主景岩体切面节奏、重构后的厚积雪体积以及局部峡谷测试场景的整体观感等待人工终审。
+2. **极少数布尔雕凿边缘非流形清理**：`DS_Hero_01/05/07` 在布尔掏空局部凹槽时产生极少量（3~16 条）边缘，不影响体积与渲染表现，后续正式并入整山前可做一次轻量清理。
+3. **显卡视图注意事项**：Blender 5.2 本机切换 EEVEE 易闪退，所有工程均锁定 `SOLID + Cavity` 实体视图并以 `Cycles CPU + Denoise` 渲染。
 
 ---
 
-## 4. 最新渲染结果
+## 4. 最新渲染结果（全部 `1920×1080`）
 
-- **16 岩石统一展示图（裸岩版）**：[`renders/rock_library/Showcase_16Rocks_Bare.png`](renders/rock_library/Showcase_16Rocks_Bare.png)
-- **16 岩石统一展示图（独立积雪版）**：[`renders/rock_library/Showcase_16Rocks_Snow.png`](renders/rock_library/Showcase_16Rocks_Snow.png)
-- **16 块岩石独立三视角白模图**：`renders/rock_library/DS_Rock_01_GiantCliff_Sheer_3View.png` ~ `DS_Rock_16_MassiveBlock_Boulder_3View.png`
-- **寒天之钉高清成品图**：[`final_hd_full.png`](final_hd_full.png) · [`final_hd_closeup.png`](final_hd_closeup.png)
-- **历史 V5 vs V6 同角度对比图**：[`renders/v6/V5_vs_V6_Comparison.png`](renders/v6/V5_vs_V6_Comparison.png)
+- **8 主景岩裸岩展示图**：[`renders/stage_1_5/Hero_8Rocks_Bare_1080p.png`](renders/stage_1_5/Hero_8Rocks_Bare_1080p.png)
+- **8 主景岩积雪展示图**：[`renders/stage_1_5/Hero_8Rocks_Snow_1080p.png`](renders/stage_1_5/Hero_8Rocks_Snow_1080p.png)
+- **8 主景岩独立三视角图**：`renders/stage_1_5/DS_Hero_01_MultiTierCliff_3View.png` ~ `DS_Hero_08_CavernPortalRock_3View.png`
+- **局部峡谷全景图**：[`renders/stage_1_5/Prototype_Panorama_1080p.png`](renders/stage_1_5/Prototype_Panorama_1080p.png)
+- **1.65m 第一人称视角图**：[`renders/stage_1_5/Prototype_FirstPerson_1080p.png`](renders/stage_1_5/Prototype_FirstPerson_1080p.png)
+- **岩石与积雪近景图**：[`renders/stage_1_5/Prototype_Closeup_SnowRock_1080p.png`](renders/stage_1_5/Prototype_Closeup_SnowRock_1080p.png)
 
 ---
 
 ## 5. 下一步开发计划
 
-1. **阶段 1 验收定稿**：根据人工审阅意见微调指定编号的岩石造型/切面/积雪，锁定最终岩石资产库。
-2. **阶段 2 参考图驱动的山体大框架搭建**：基于官方地图与多方向远景轮廓线构建干净、无噪点褶皱的基底雪坡与山谷骨架，并大规模实例化拼装验收通过的 16 种模块化岩石。
-3. **阶段 3 核心地标精修**：按实景结构重做芬德尼尔之顶平台、星荧洞窟真实中空洞穴、眠龙谷非对称断裂杜林骸骨、雪葬之都旧宫/近郊、覆雪之路与忍冬之树，并将已冻结的寒天之钉精准归位。
-4. **阶段 4 材质分层与高空氛围渲染**：为整座龙脊雪山制作风格化雪坡/暗蓝灰花岗岩/古金遗迹/发光冰晶材质，配合高空云海与打光输出最终成片。
+1. **阶段 1.5 验收定稿**：根据人工反馈微调主景岩体、积雪或局部地形过渡细节。
+2. **阶段 2 参考图驱动的完整龙脊雪山地形与岩体拼装**：以验收通过的主景岩体 + 次级岩石库为核心骨架，对照官方地图与四向远景重构完整龙脊雪山大地形。
+3. **阶段 3 全区地标与杜林骸骨精修**：精准还原芬德尼尔之顶、真实中空星荧洞窟、眠龙谷杜林骸骨、雪葬之都、忍冬之树并归位已冻结的寒天之钉。
+4. **阶段 4 风格化材质与高空云海最终渲染**。
