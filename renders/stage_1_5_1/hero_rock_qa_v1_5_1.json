@@ -1,0 +1,258 @@
+[
+  {
+    "index": 1,
+    "id": "DS_Hero_01_MultiTierCliff",
+    "cn_name": "巨型多层断崖",
+    "ref": "参考 Dragonspine.png 中央主崖壁：4层断崖+锥形斜断层",
+    "snow_thresh": 0.48,
+    "snow_thick_m": 0.42,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 391.65,
+      "normals_ok": true,
+      "dims_m": [
+        11.9,
+        6.82,
+        11.75
+      ]
+    },
+    "snow_qa": {
+      "tris": 10132,
+      "non_manifold": 2,
+      "degenerate": 0,
+      "signed_vol": 19.62,
+      "normals_ok": true,
+      "dims_m": [
+        11.01,
+        6.27,
+        8.65
+      ]
+    }
+  },
+  {
+    "index": 2,
+    "id": "DS_Hero_02_TiltedFaultWall",
+    "cn_name": "倾斜断层岩壁",
+    "ref": "参考 Dragonspine_Preview.png：24°斜叠断层岩板",
+    "snow_thresh": 0.44,
+    "snow_thick_m": 0.46,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 227.02,
+      "normals_ok": true,
+      "dims_m": [
+        11.4,
+        6.04,
+        10.42
+      ]
+    },
+    "snow_qa": {
+      "tris": 13324,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 21.14,
+      "normals_ok": true,
+      "dims_m": [
+        11.15,
+        6.03,
+        8.93
+      ]
+    }
+  },
+  {
+    "index": 3,
+    "id": "DS_Hero_03_BladeRidge",
+    "cn_name": "狭长刃状山脊",
+    "ref": "参考 Dragonspine.png 冰川刃脊：风蚀少雪、强裸岩切面",
+    "snow_thresh": 0.54,
+    "snow_thick_m": 0.34,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 257.44,
+      "normals_ok": true,
+      "dims_m": [
+        14.08,
+        6.03,
+        7.91
+      ]
+    },
+    "snow_qa": {
+      "tris": 10444,
+      "non_manifold": 4,
+      "degenerate": 0,
+      "signed_vol": 11.28,
+      "normals_ok": true,
+      "dims_m": [
+        12.78,
+        4.13,
+        4.21
+      ]
+    }
+  },
+  {
+    "index": 4,
+    "id": "DS_Hero_04_SteppedStrataWall",
+    "cn_name": "多层阶梯式岩壁",
+    "ref": "参考 Snow-Covered_Path.png：四层阶梯台地与厚雪枕",
+    "snow_thresh": 0.46,
+    "snow_thick_m": 0.52,
+    "bare_qa": {
+      "tris": 3598,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 180.64,
+      "normals_ok": true,
+      "dims_m": [
+        9.72,
+        6.95,
+        7.31
+      ]
+    },
+    "snow_qa": {
+      "tris": 15616,
+      "non_manifold": 4,
+      "degenerate": 0,
+      "signed_vol": 29.13,
+      "normals_ok": true,
+      "dims_m": [
+        9.73,
+        6.96,
+        6.77
+      ]
+    }
+  },
+  {
+    "index": 5,
+    "id": "DS_Hero_05_ConcaveOverhang",
+    "cn_name": "内凹悬挑岩壁",
+    "ref": "参考 Wyrmrest_Valley.png：自然斜切内凹悬崖，顶部厚雪、底部全裸岩",
+    "snow_thresh": 0.48,
+    "snow_thick_m": 0.5,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 345.98,
+      "normals_ok": true,
+      "dims_m": [
+        11.97,
+        7.53,
+        9.09
+      ]
+    },
+    "snow_qa": {
+      "tris": 12144,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 37.71,
+      "normals_ok": true,
+      "dims_m": [
+        11.64,
+        7.11,
+        6.53
+      ]
+    }
+  },
+  {
+    "index": 6,
+    "id": "DS_Hero_06_GiantWedgePeak",
+    "cn_name": "巨型不规则楔形山峰",
+    "ref": "参考 Dragonspine.png 左侧巨型楔峰：大面积陡峭裸岩+山脊窄雪带",
+    "snow_thresh": 0.55,
+    "snow_thick_m": 0.36,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 367.7,
+      "normals_ok": true,
+      "dims_m": [
+        12.08,
+        7.39,
+        11.47
+      ]
+    },
+    "snow_qa": {
+      "tris": 8276,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 17.75,
+      "normals_ok": true,
+      "dims_m": [
+        10.7,
+        5.96,
+        7.9
+      ]
+    }
+  },
+  {
+    "index": 7,
+    "id": "DS_Hero_07_CanyonSidewall",
+    "cn_name": "峡谷侧壁",
+    "ref": "参考 Snow-Covered_Path.png 峡谷侧壁：自然岩沟与分段护壁",
+    "snow_thresh": 0.46,
+    "snow_thick_m": 0.48,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 452.57,
+      "normals_ok": true,
+      "dims_m": [
+        14.37,
+        6.47,
+        9.68
+      ]
+    },
+    "snow_qa": {
+      "tris": 12560,
+      "non_manifold": 2,
+      "degenerate": 0,
+      "signed_vol": 33.2,
+      "normals_ok": true,
+      "dims_m": [
+        13.26,
+        6.04,
+        7.98
+      ]
+    }
+  },
+  {
+    "index": 8,
+    "id": "DS_Hero_08_CavernPortalRock",
+    "cn_name": "洞穴入口岩体",
+    "ref": "参考 Starglow_Cavern.png：自然斜拱中空洞穴入口岩体",
+    "snow_thresh": 0.48,
+    "snow_thick_m": 0.52,
+    "bare_qa": {
+      "tris": 3600,
+      "non_manifold": 0,
+      "degenerate": 0,
+      "signed_vol": 491.86,
+      "normals_ok": true,
+      "dims_m": [
+        13.85,
+        7.62,
+        12.41
+      ]
+    },
+    "snow_qa": {
+      "tris": 12288,
+      "non_manifold": 2,
+      "degenerate": 0,
+      "signed_vol": 40.13,
+      "normals_ok": true,
+      "dims_m": [
+        12.81,
+        7.15,
+        8.0
+      ]
+    }
+  }
+]
