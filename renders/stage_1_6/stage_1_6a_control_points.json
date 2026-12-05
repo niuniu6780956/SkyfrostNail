@@ -1,0 +1,45 @@
+{
+  "stage": "1.6A",
+  "title": "Snow-Covered Path Reference Analysis, Terrain Control Points & Scale Derivation",
+  "baseline_commit": "134a130",
+  "reference_files_local_only": [
+    "references/stage_1_5_1/Snow-Covered_Path.png",
+    "references/stage_1_5_1/Dragonspine.png",
+    "references/stage_1_5_1/Wyrmrest_Valley.png",
+    "references/stage_1_5_1/Frostbearing_Tree.png",
+    "references/stage_1_5_1/Dragonspine_Adventurer_Camp.png",
+    "references/v6/map/Dragonspine_Map.png"
+  ],
+  "scale_derivation": {
+    "human_height_m": 1.75,
+    "first_person_eye_height_m": 1.65,
+    "ruin_archway_height_m": 8.21,
+    "ruin_archway_to_human_ratio": 4.69,
+    "road_width_pinch_to_basin_m": [5.2, 9.2],
+    "canyon_floor_width_pinch_to_mouth_m": [24.5, 40.0, 74.0],
+    "road_elevation_drop_m": {"start_z": 18.8, "archway_z": 10.6, "mid_basin_z": 5.2, "far_mouth_z": 4.0},
+    "left_ridge_max_z_m": 74.0,
+    "left_ridge_to_human_ratio": 42.29,
+    "right_cliff_max_z_m": 65.09,
+    "right_cliff_to_human_ratio": 37.19,
+    "total_scene_depth_m": 298.0
+  },
+  "canyon_cross_section_control_stations": [
+    {"y": -36.0, "road_x": -14.0, "road_z": 18.8, "road_hw": 2.8, "left_foot_x": -20.0, "left_crest": [-58.0, 62.0], "right_foot_x": 14.0, "right_crest": [54.0, 50.0], "note": "Foreground upper-left overlook"},
+    {"y": -18.0, "road_x": -10.5, "road_z": 16.2, "road_hw": 2.7, "left_foot_x": -17.0, "left_crest": [-54.0, 68.0], "right_foot_x": 12.0, "right_crest": [48.0, 56.0], "note": "Upper stone stairs approach"},
+    {"y":  -4.0, "road_x":  -6.5, "road_z": 13.4, "road_hw": 2.6, "left_foot_x": -13.5, "left_crest": [-48.0, 74.0], "right_foot_x": 11.5, "right_crest": [45.0, 62.0], "note": "Canyon pinch above archway"},
+    {"y":  10.0, "road_x":  -2.2, "road_z": 10.6, "road_hw": 2.6, "left_foot_x": -10.5, "left_crest": [-45.0, 66.0], "right_foot_x": 14.0, "right_crest": [46.0, 65.0], "note": "Twin-pillar ruin archway & 1.75m human"},
+    {"y":  26.0, "road_x":   2.5, "road_z":  7.6, "road_hw": 2.8, "left_foot_x": -12.0, "left_crest": [-48.0, 58.0], "right_foot_x": 19.0, "right_crest": [52.0, 58.0], "note": "Descent ramp into open basin"},
+    {"y":  44.0, "road_x":   4.8, "road_z":  5.8, "road_hw": 3.2, "left_foot_x": -16.5, "left_crest": [-52.0, 55.0], "right_foot_x": 24.0, "right_crest": [56.0, 54.0], "note": "Midground basin widening"},
+    {"y":  64.0, "road_x":   3.0, "road_z":  5.2, "road_hw": 3.5, "left_foot_x": -19.0, "left_crest": [-54.0, 59.0], "right_foot_x": 21.0, "right_crest": [54.0, 58.0], "note": "Frostbearing Tree knoll zone"},
+    {"y":  88.0, "road_x":   1.2, "road_z":  4.8, "road_hw": 3.8, "left_foot_x": -22.0, "left_crest": [-60.0, 48.0], "right_foot_x": 25.0, "right_crest": [62.0, 49.0], "note": "Lower valley transition"},
+    {"y": 118.0, "road_x":   3.5, "road_z":  4.4, "road_hw": 4.2, "left_foot_x": -28.0, "left_crest": [-68.0, 40.0], "right_foot_x": 31.0, "right_crest": [72.0, 42.0], "note": "Valley opening outward"},
+    {"y": 150.0, "road_x":   6.0, "road_z":  4.0, "road_hw": 4.6, "left_foot_x": -36.0, "left_crest": [-78.0, 34.0], "right_foot_x": 38.0, "right_crest": [82.0, 35.0], "note": "Open far valley mouth"}
+  ],
+  "far_background_ridges_inferred": {
+    "mid_ridge_y_range_m": [148.0, 165.0],
+    "mid_ridge_z_peaks_m": [42.0, 56.0, 34.0, 22.0, 26.0, 44.0, 52.0, 38.0],
+    "far_ridge_y_range_m": [212.0, 232.0],
+    "far_ridge_z_peaks_m": [62.0, 78.0, 48.0, 38.0, 64.0, 74.0, 56.0]
+  }
+}

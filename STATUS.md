@@ -1,41 +1,38 @@
 # 项目开发状态（STATUS）
 
-> **最后更新**：2026-12-05  
-> **当前开发分支**：`stage-1.6-blockout`（保护 `main` 及全部历史工程）  
-> **验收状态**：**阶段 1.6A & 1.6B 已完成，待人工美术验收（未自行宣布通过，未进入 1.6C / 1.6D / 阶段 2）**
+> **最后更新**：2026-12-06  
+> **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
+> **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
+> **验收状态**：**阶段 1.6A 与 阶段 1.6B 均已完成并推送，严格停驻等待人工美术验收（未自行宣布通过，未进入 1.6C / 1.6D / 阶段 2）**
 
 ---
 
-## 1. 当前开发阶段
+## 1. 阶段 1.6A 完成情况（原作参考分析与空间控制点）
 
-- **当前阶段**：**阶段 1.6A（原作参考图结构拆解）与 阶段 1.6B（纯一级连续山体基础白模）**
-- **工程保护**：寒天之钉本体及材质、阶段 1（16 种次级岩石库）、阶段 1.5 / 1.5.1 工程及 V5–V8 历史工程均**完整保留未覆盖**。
-
----
-
-## 2. 阶段 1.6A & 1.6B 已完成内容
-
-- **参考图拆解（1.6A）**：
-  - 逐项拆解《原神》「覆雪之路」实景截图（`references/v6/landmarks/Snow-Covered_Path.png`），明确区分直接观察与推测信息，输出 `renders/stage_1_6/Ref_Structure_Diagram.png` 与本地对照图 `LocalOnly_RefVsStage16_Match.png`。
-- **纯一级连续山体白模（1.6B）**：
-  - 新建 `dragonspine_terrain_blockout_v16.blend` 与 `build_terrain_blockout_v16.py`；
-  - 彻底弃用旧 `canyon_height()` / `road_center_x()` / `place_rock_pair()` 沙盘逻辑，改用显式 3D 剖面放样构建**左侧连续主山脊（高 `74.0m`）**、**右侧交错断崖母体（高 `65.1m`）**、**自然高差谷地通道（`18.8m → 4.0m`）**与**中/远景开放山脊带（总纵深 `298m`）**；
-  - 本轮严格隐藏 16 种次级岩石、8 种主景岩体、实体积雪与树木，仅保留拱门/石阶/岩丘最简占位体与 `1.75m` 人偶参照物，确保一级地貌骨架透明可审。
-- **全套 `1920×1080` 白模验收图与实测报告**：
-  - 输出 `Stage16_Panorama.png`、`Stage16_RefMatch_View.png`、`Stage16_FirstPerson_165cm.png`、`Stage16_Side_And_Overhead.png`、`Stage16_vs_Stage15_Comparison.png` 及完整分析报告 `STAGE_1_6_REPORT.md`。
+- **状态**：已完成并独立补充归档结构化数据。
+- **交付物（公开发布，零第三方版权图）**：
+  - `STAGE_1_6A_REFERENCE_ANALYSIS.md`（原作观察 vs 推测边界、山体轮廓分析、空间布局与尺度推导）
+  - `renders/stage_1_6/stage_1_6a_control_points.json`（10 组主峡谷横剖面控制点、中远景山脊点与尺度推导数据）
+  - `renders/stage_1_6/Ref_Structure_Diagram.png`（1920×1080 公开安全结构拆解示意图）
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6/LocalOnly_Ref_Annotated_SnowCoveredPath.png`（原作截图直接标注图）
+  - `renders/stage_1_6/LocalOnly_RefVsStage16_Match.png`（原作 vs 1.6B 同机位对照图）
 
 ---
 
-## 3. 仍待人工确认的问题
+## 2. 阶段 1.6B 完成情况（纯一级连续山体基础白模）
 
-1. 一级连续山脊的走向、左右高差与中远景开放深度是否满足进入 1.6C 的基准；
-2. 远景两道山脊在俯视图中略偏横向平行，是否需要在 1.6C 前改为更强的斜向交错；
-3. 前景端面封口在旧机位对比图右下角露出背光阴影，后续 1.6C 需自然向南延展收口。
+- **状态**：已完成建模、6 视角 `1920×1080` 白模渲染与自检报告（已于提交 `354bd14` 推送至 `stage-1.6-blockout`）。
+- **交付物**：
+  - `dragonspine_terrain_blockout_v16.blend`（Git LFS 托管）
+  - `build_terrain_blockout_v16.py` · `render_stage_1_6.py`
+  - `STAGE_1_6_REPORT.md` · `renders/stage_1_6/blockout_v16_metrics.json`
+  - `renders/stage_1_6/Stage16_Panorama.png` · `Stage16_RefMatch_View.png` · `Stage16_FirstPerson_165cm.png` · `Stage16_Side_And_Overhead.png` · `Stage16_vs_Stage15_Comparison.png`
+- **关键架构变化**：完全弃用 `canyon_height()`、`road_center_x()`、`place_hero_pair()` 与 60×60m 封闭沙盘；严格隐藏 16 种次级岩石、8 种主景岩体、积雪与树木，纯一级放样验证左右连续山脊（`74.0m / 65.1m`）、下行谷道（`18.8m → 4.0m`）与 `298m` 纵深开放远山。
 
 ---
 
-## 4. 后续规划（本轮严禁自动执行，待 1.6B 人工验收通过后启动）
+## 3. 工程保护与后续停驻
 
-- **阶段 1.6C**：在一级山体母体上融入 8 种主景岩体与断层岩壁，塑造真实地质结构与局部地标。
-- **阶段 1.6D**：重新设计符合坡度与凹槽逻辑的实体积雪及岩脚自然过渡，完成局部峡谷最终白模验收。
-- **阶段 2**：待阶段 1.6 全部通过人工验收后，再启动完整龙脊雪山搭建。
+- 寒天之钉本体及材质、阶段 1（16 种次级岩石库）、阶段 1.5 / 1.5.1 工程及 V5–V8 历史工程均完整保留未覆盖。
+- **停驻等待人工美术验收**：验收通过后，再按子阶段依次独立推进并分别提交 **阶段 1.6C** → **阶段 1.6D** → **阶段 2**。
