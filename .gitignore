@@ -40,6 +40,7 @@ references/v6/summit_nail/
 references/v6/landmarks/
 references/stage_1_5_1/
 renders/stage_1_5_1/LocalOnly_RefVsRender_*.png
+renders/stage_1_6/LocalOnly_*.png
 
 # Early obsolete intermediate preview renders in project root
 /v2_*.png
