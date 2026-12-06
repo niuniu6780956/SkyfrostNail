@@ -1,0 +1,186 @@
+{
+  "all_regression_tests_passed": true,
+  "tests": {
+    "test_01_normal_contact": {
+      "passed_assertion": true,
+      "result": {
+        "problem_mesh_name": "TEST_01_NormalContact",
+        "status": "PASS",
+        "failure_reasons": [],
+        "nm_edges": 0,
+        "deg_faces": 0,
+        "self_intersections": 0,
+        "bottom_face_count": 2,
+        "total_sample_count": 20,
+        "total_bottom_area_m2": 36.0,
+        "embedded_or_contact_area_ratio": 1.0,
+        "floating_area_ratio": 0.0,
+        "max_hover_gap_m": 0.0,
+        "is_whole_floating": false,
+        "has_local_floating": false,
+        "contiguous_floating_region_count": 0,
+        "worst_floating_world_coords": null,
+        "floating_regions": [],
+        "legal_supports_checked": [
+          "TEST_Rock_Base"
+        ]
+      }
+    },
+    "test_02_local_lift": {
+      "passed_assertion": true,
+      "result": {
+        "problem_mesh_name": "TEST_02_LocalLift",
+        "status": "FAIL",
+        "failure_reasons": [
+          "LOCAL_FLOATING"
+        ],
+        "nm_edges": 0,
+        "deg_faces": 0,
+        "self_intersections": 0,
+        "bottom_face_count": 32,
+        "total_sample_count": 128,
+        "total_bottom_area_m2": 100.717,
+        "embedded_or_contact_area_ratio": 0.849,
+        "floating_area_ratio": 0.151,
+        "max_hover_gap_m": 0.45,
+        "is_whole_floating": false,
+        "has_local_floating": true,
+        "contiguous_floating_region_count": 1,
+        "worst_floating_world_coords": [
+          3.125,
+          3.75,
+          0.45
+        ],
+        "floating_regions": [
+          {
+            "face_count": 7,
+            "area_m2": 22.592,
+            "max_gap_m": 0.45,
+            "worst_world_coord": [
+              3.125,
+              3.75,
+              0.45
+            ]
+          }
+        ],
+        "legal_supports_checked": [
+          "TEST_Rock_Base"
+        ]
+      }
+    },
+    "test_03_whole_floating": {
+      "passed_assertion": true,
+      "result": {
+        "problem_mesh_name": "TEST_03_WholeFloating",
+        "status": "FAIL",
+        "failure_reasons": [
+          "WHOLE_FLOATING",
+          "LOCAL_FLOATING"
+        ],
+        "nm_edges": 0,
+        "deg_faces": 0,
+        "self_intersections": 0,
+        "bottom_face_count": 2,
+        "total_sample_count": 12,
+        "total_bottom_area_m2": 16.0,
+        "embedded_or_contact_area_ratio": 0.0,
+        "floating_area_ratio": 1.0,
+        "max_hover_gap_m": 1.2,
+        "is_whole_floating": true,
+        "has_local_floating": true,
+        "contiguous_floating_region_count": 1,
+        "worst_floating_world_coords": [
+          -1.556,
+          1.556,
+          1.2
+        ],
+        "floating_regions": [
+          {
+            "face_count": 2,
+            "area_m2": 16.0,
+            "max_gap_m": 1.2,
+            "worst_world_coord": [
+              -1.556,
+              1.556,
+              1.2
+            ]
+          }
+        ],
+        "legal_supports_checked": [
+          "TEST_Rock_Base"
+        ]
+      }
+    },
+    "test_04_overhead_rock_interference": {
+      "passed_assertion": true,
+      "result": {
+        "problem_mesh_name": "TEST_04_OverheadInterference",
+        "status": "FAIL",
+        "failure_reasons": [
+          "WHOLE_FLOATING",
+          "LOCAL_FLOATING"
+        ],
+        "nm_edges": 0,
+        "deg_faces": 0,
+        "self_intersections": 0,
+        "bottom_face_count": 2,
+        "total_sample_count": 12,
+        "total_bottom_area_m2": 16.0,
+        "embedded_or_contact_area_ratio": 0.0,
+        "floating_area_ratio": 1.0,
+        "max_hover_gap_m": 1.0,
+        "is_whole_floating": true,
+        "has_local_floating": true,
+        "contiguous_floating_region_count": 1,
+        "worst_floating_world_coords": [
+          -1.556,
+          1.556,
+          1.0
+        ],
+        "floating_regions": [
+          {
+            "face_count": 2,
+            "area_m2": 16.0,
+            "max_gap_m": 1.0,
+            "worst_world_coord": [
+              -1.556,
+              1.556,
+              1.0
+            ]
+          }
+        ],
+        "legal_supports_checked": [
+          "TEST_Rock_Base",
+          "TEST_Rock_Overhang"
+        ]
+      }
+    },
+    "test_05_no_valid_bottom_faces": {
+      "passed_assertion": true,
+      "result": {
+        "problem_mesh_name": "TEST_05_NoValidBottomFaces",
+        "status": "FAIL",
+        "failure_reasons": [
+          "NO_VALID_BOTTOM_SAMPLES"
+        ],
+        "nm_edges": 4,
+        "deg_faces": 0,
+        "self_intersections": 0,
+        "bottom_face_count": 0,
+        "total_sample_count": 0,
+        "total_bottom_area_m2": 0.0,
+        "embedded_or_contact_area_ratio": 0.0,
+        "floating_area_ratio": 1.0,
+        "max_hover_gap_m": null,
+        "is_whole_floating": true,
+        "has_local_floating": true,
+        "contiguous_floating_region_count": 0,
+        "worst_floating_world_coords": null,
+        "floating_regions": [],
+        "legal_supports_checked": [
+          "TEST_Rock_Base"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "summary": {
+    "baseline_commit": "12f4827",
+    "blend_file": "dragonspine_terrain_snow_v16_d1.blend",
+    "total_snow_meshes": 19,
+    "passed_count": 14,
+    "failed_count": 5,
+    "whole_floating_count": 3,
+    "local_floating_count": 5,
+    "no_sample_count": 0,
+    "max_hover_gap_scene_m": 3.164,
+    "total_floating_regions": 33,
+    "total_self_intersections": 251,
+    "failed_mesh_names": [
+      "SNOW_A_Far_BG1_Slopes",
+      "SNOW_A_Far_BG2_Leeward",
+      "SNOW_A_Far_BG3_Leeward",
+      "SNOW_A_LeftMassif_Shoulders",
+      "SNOW_D_RuinArchway_Caps"
+    ]
+  },
+  "per_mesh": {
+    "SNOW_A_FG_Ledge_Cap": {
+      "problem_mesh_name": "SNOW_A_FG_Ledge_Cap",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 340,
+      "total_sample_count": 664,
+      "total_bottom_area_m2": 114.931,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_FG_Perched_Ledge",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_A_Far_BG1_Slopes": {
+      "problem_mesh_name": "SNOW_A_Far_BG1_Slopes",
+      "status": "FAIL",
+      "failure_reasons": [
+        "WHOLE_FLOATING",
+        "LOCAL_FLOATING"
+      ],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 1388,
+      "total_sample_count": 5676,
+      "total_bottom_area_m2": 3154.89,
+      "embedded_or_contact_area_ratio": 0.0,
+      "floating_area_ratio": 1.0,
+      "max_hover_gap_m": 2.051,
+      "is_whole_floating": true,
+      "has_local_floating": true,
+      "contiguous_floating_region_count": 1,
+      "worst_floating_world_coords": [
+        -19.095,
+        181.128,
+        21.181
+      ],
+      "floating_regions": [
+        {
+          "face_count": 1388,
+          "area_m2": 3154.89,
+          "max_gap_m": 2.051,
+          "worst_world_coord": [
+            -19.095,
+            181.128,
+            21.181
+          ]
+        }
+      ],
+      "legal_supports_checked": [
+        "GEO_Far_BG1_Escarpment",
+        "GEO_D_Far_BG1_Crag_01",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_A_Far_BG2_Leeward": {
+      "problem_mesh_name": "SNOW_A_Far_BG2_Leeward",
+      "status": "FAIL",
+      "failure_reasons": [
+        "WHOLE_FLOATING",
+        "LOCAL_FLOATING"
+      ],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 4,
+      "bottom_face_count": 1308,
+      "total_sample_count": 6788,
+      "total_bottom_area_m2": 6095.969,
+      "embedded_or_contact_area_ratio": 0.0348,
+      "floating_area_ratio": 0.9652,
+      "max_hover_gap_m": 1.963,
+      "is_whole_floating": true,
+      "has_local_floating": true,
+      "contiguous_floating_region_count": 3,
+      "worst_floating_world_coords": [
+        22.178,
+        247.23,
+        15.629
+      ],
+      "floating_regions": [
+        {
+          "face_count": 1113,
+          "area_m2": 5494.245,
+          "max_gap_m": 1.963,
+          "worst_world_coord": [
+            22.178,
+            247.23,
+            15.629
+          ]
+        },
+        {
+          "face_count": 44,
+          "area_m2": 225.654,
+          "max_gap_m": 1.948,
+          "worst_world_coord": [
+            -11.521,
+            296.747,
+            26.912
+          ]
+        },
+        {
+          "face_count": 100,
+          "area_m2": 194.74,
+          "max_gap_m": 1.925,
+          "worst_world_coord": [
+            29.516,
+            290.117,
+            56.673
+          ]
+        }
+      ],
+      "legal_supports_checked": [
+        "GEO_Far_BG2_TiltedMassif",
+        "GEO_D_Far_BG2_PrimaryFault_02"
+      ]
+    },
+    "SNOW_A_Far_BG3_Leeward": {
+      "problem_mesh_name": "SNOW_A_Far_BG3_Leeward",
+      "status": "FAIL",
+      "failure_reasons": [
+        "WHOLE_FLOATING",
+        "LOCAL_FLOATING"
+      ],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 1452,
+      "total_sample_count": 6790,
+      "total_bottom_area_m2": 5299.058,
+      "embedded_or_contact_area_ratio": 0.0001,
+      "floating_area_ratio": 0.9999,
+      "max_hover_gap_m": 1.961,
+      "is_whole_floating": true,
+      "has_local_floating": true,
+      "contiguous_floating_region_count": 2,
+      "worst_floating_world_coords": [
+        210.634,
+        317.315,
+        11.483
+      ],
+      "floating_regions": [
+        {
+          "face_count": 1352,
+          "area_m2": 5036.258,
+          "max_gap_m": 1.961,
+          "worst_world_coord": [
+            210.634,
+            317.315,
+            11.483
+          ]
+        },
+        {
+          "face_count": 100,
+          "area_m2": 262.799,
+          "max_gap_m": 1.942,
+          "worst_world_coord": [
+            116.949,
+            298.262,
+            53.935
+          ]
+        }
+      ],
+      "legal_supports_checked": [
+        "GEO_Far_BG3_FarRightPeak"
+      ]
+    },
+    "SNOW_A_LeftMassif_Shoulders": {
+      "problem_mesh_name": "SNOW_A_LeftMassif_Shoulders",
+      "status": "FAIL",
+      "failure_reasons": [
+        "LOCAL_FLOATING"
+      ],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 98,
+      "bottom_face_count": 1659,
+      "total_sample_count": 6897,
+      "total_bottom_area_m2": 3659.685,
+      "embedded_or_contact_area_ratio": 0.9917,
+      "floating_area_ratio": 0.0083,
+      "max_hover_gap_m": 3.164,
+      "is_whole_floating": false,
+      "has_local_floating": true,
+      "contiguous_floating_region_count": 3,
+      "worst_floating_world_coords": [
+        -15.149,
+        113.946,
+        25.89
+      ],
+      "floating_regions": [
+        {
+          "face_count": 8,
+          "area_m2": 19.601,
+          "max_gap_m": 3.164,
+          "worst_world_coord": [
+            -15.149,
+            113.946,
+            25.89
+          ]
+        },
+        {
+          "face_count": 35,
+          "area_m2": 11.928,
+          "max_gap_m": 2.465,
+          "worst_world_coord": [
+            -18.028,
+            112.405,
+            28.552
+          ]
+        },
+        {
+          "face_count": 1,
+          "area_m2": 2.233,
+          "max_gap_m": 0.476,
+          "worst_world_coord": [
+            -13.44,
+            122.686,
+            18.094
+          ]
+        }
+      ],
+      "legal_supports_checked": [
+        "GEO_Left_Mountain_Massif",
+        "GEO_A_Left_FaultRib_01",
+        "GEO_A_Left_L2_BladePeak_04",
+        "GEO_A_Left_BaseStrata_05",
+        "GEO_A_Left_BaseStrata_06",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_A_RightMassif_Shoulders": {
+      "problem_mesh_name": "SNOW_A_RightMassif_Shoulders",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 10,
+      "bottom_face_count": 1508,
+      "total_sample_count": 6125,
+      "total_bottom_area_m2": 3724.257,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Right_Cliff_Massif",
+        "GEO_B_Right_Headland_01",
+        "GEO_B_Right_ConcaveBay_02",
+        "GEO_B_Right_Shoulder_03",
+        "GEO_B_Right_OverhangSupport",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_B_BenchRetain_04": {
+      "problem_mesh_name": "SNOW_B_BenchRetain_04",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 25,
+      "total_sample_count": 53,
+      "total_bottom_area_m2": 19.399,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_C_Bench_RetainLedge_04",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_B_LeftBase_Ledge": {
+      "problem_mesh_name": "SNOW_B_LeftBase_Ledge",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 220,
+      "total_sample_count": 223,
+      "total_bottom_area_m2": 16.584,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_A_Left_BaseStrata_05",
+        "GEO_Left_Mountain_Massif",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_B_RightBase_Ledge04": {
+      "problem_mesh_name": "SNOW_B_RightBase_Ledge04",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 3,
+      "bottom_face_count": 609,
+      "total_sample_count": 633,
+      "total_bottom_area_m2": 46.756,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_B_Right_BaseTerrace_04",
+        "GEO_Right_Cliff_Massif",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_B_RightBase_Ledge05": {
+      "problem_mesh_name": "SNOW_B_RightBase_Ledge05",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 11,
+      "total_sample_count": 43,
+      "total_bottom_area_m2": 22.544,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_B_Right_BaseTerrace_05",
+        "GEO_Right_Cliff_Massif",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_B_RightOverhang_Plinth": {
+      "problem_mesh_name": "SNOW_B_RightOverhang_Plinth",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 255,
+      "total_sample_count": 264,
+      "total_bottom_area_m2": 27.339,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_B_Right_OverhangSupport",
+        "GEO_B_Right_ConcaveBay_02",
+        "GEO_Right_Cliff_Massif",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_C_Basin_ArchwaySlopeDrift": {
+      "problem_mesh_name": "SNOW_C_Basin_ArchwaySlopeDrift",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 108,
+      "total_sample_count": 452,
+      "total_bottom_area_m2": 280.34,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Valley_Asymmetric_Basin",
+        "PH_Ruin_Archway",
+        "GEO_C_Bench_RetainLedge_04",
+        "GEO_C_Bench_RetainLedge_05"
+      ]
+    },
+    "SNOW_C_Basin_RightDriftBank": {
+      "problem_mesh_name": "SNOW_C_Basin_RightDriftBank",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 132,
+      "total_sample_count": 770,
+      "total_bottom_area_m2": 739.514,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Valley_Asymmetric_Basin",
+        "GEO_B_Right_BaseSlab_06"
+      ]
+    },
+    "SNOW_C_LeftFoothill_Apron": {
+      "problem_mesh_name": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 156,
+      "total_sample_count": 944,
+      "total_bottom_area_m2": 1473.497,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Valley_Asymmetric_Basin",
+        "GEO_Left_Mountain_Massif",
+        "GEO_A_Left_BaseStrata_05",
+        "GEO_A_Left_BaseStrata_06",
+        "GEO_A_Left_FaultRib_01"
+      ]
+    },
+    "SNOW_C_RightFoothill_Apron": {
+      "problem_mesh_name": "SNOW_C_RightFoothill_Apron",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 156,
+      "total_sample_count": 1016,
+      "total_bottom_area_m2": 1704.871,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Valley_Asymmetric_Basin",
+        "GEO_Right_Cliff_Massif",
+        "GEO_B_Right_BaseTerrace_04",
+        "GEO_B_Right_BaseTerrace_05",
+        "GEO_B_Right_BaseSlab_06",
+        "GEO_B_Right_OverhangSupport"
+      ]
+    },
+    "SNOW_D_RuinArchway_Caps": {
+      "problem_mesh_name": "SNOW_D_RuinArchway_Caps",
+      "status": "FAIL",
+      "failure_reasons": [
+        "LOCAL_FLOATING"
+      ],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 58,
+      "bottom_face_count": 168,
+      "total_sample_count": 264,
+      "total_bottom_area_m2": 60.779,
+      "embedded_or_contact_area_ratio": 0.5897,
+      "floating_area_ratio": 0.4103,
+      "max_hover_gap_m": 2.418,
+      "is_whole_floating": false,
+      "has_local_floating": true,
+      "contiguous_floating_region_count": 24,
+      "worst_floating_world_coords": [
+        -4.955,
+        26.719,
+        21.221
+      ],
+      "floating_regions": [
+        {
+          "face_count": 5,
+          "area_m2": 1.296,
+          "max_gap_m": 2.418,
+          "worst_world_coord": [
+            -4.955,
+            26.719,
+            21.221
+          ]
+        },
+        {
+          "face_count": 4,
+          "area_m2": 1.037,
+          "max_gap_m": 2.418,
+          "worst_world_coord": [
+            -3.09,
+            22.101,
+            21.221
+          ]
+        },
+        {
+          "face_count": 1,
+          "area_m2": 0.274,
+          "max_gap_m": 2.268,
+          "worst_world_coord": [
+            -4.964,
+            26.722,
+            18.246
+          ]
+        },
+        {
+          "face_count": 2,
+          "area_m2": 0.548,
+          "max_gap_m": 2.268,
+          "worst_world_coord": [
+            -3.001,
+            21.864,
+            18.246
+          ]
+        },
+        {
+          "face_count": 2,
+          "area_m2": 0.548,
+          "max_gap_m": 2.268,
+          "worst_world_coord": [
+            -4.687,
+            26.036,
+            18.246
+          ]
+        }
+      ],
+      "legal_supports_checked": [
+        "PH_Ruin_Archway"
+      ]
+    },
+    "SNOW_D_UpperSteps_HalfBuryBank": {
+      "problem_mesh_name": "SNOW_D_UpperSteps_HalfBuryBank",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 108,
+      "total_sample_count": 432,
+      "total_bottom_area_m2": 105.903,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Valley_Asymmetric_Basin",
+        "PH_Upper_Steps",
+        "GEO_Left_Mountain_Massif"
+      ]
+    },
+    "SNOW_E_MidOutcrop_Main": {
+      "problem_mesh_name": "SNOW_E_MidOutcrop_Main",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 78,
+      "bottom_face_count": 3508,
+      "total_sample_count": 6765,
+      "total_bottom_area_m2": 2183.404,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_Midground_Stepped_Outcrop",
+        "GEO_C_MidOutcrop_Dome_01",
+        "GEO_C_MidOutcrop_Terrace_02",
+        "GEO_C_MidOutcrop_FrontShelf_03",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    },
+    "SNOW_E_MidOutcrop_TerraceCap": {
+      "problem_mesh_name": "SNOW_E_MidOutcrop_TerraceCap",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 2754,
+      "total_sample_count": 2754,
+      "total_bottom_area_m2": 80.498,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "GEO_C_MidOutcrop_Terrace_02",
+        "GEO_Midground_Stepped_Outcrop",
+        "GEO_Valley_Asymmetric_Basin"
+      ]
+    }
+  }
+}
