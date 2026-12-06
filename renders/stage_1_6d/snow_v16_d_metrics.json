@@ -1,0 +1,151 @@
+{
+  "stage": "1.6D",
+  "snow_objects": {
+    "SNOW_A_FG_Ledge_Cap": {
+      "verts": 420,
+      "tris": 832,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_A_Far_BG1_Cap": {
+      "verts": 1664,
+      "tris": 3292,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_A_Far_BG2_Leeward": {
+      "verts": 1772,
+      "tris": 3512,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_A_Far_BG3_Leeward": {
+      "verts": 1466,
+      "tris": 2908,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_A_LeftMassif_Shoulders": {
+      "verts": 2100,
+      "tris": 4104,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_A_RightMassif_Shoulders": {
+      "verts": 1832,
+      "tris": 3628,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_BenchRetain_04": {
+      "verts": 48,
+      "tris": 92,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_BenchRetain_05": {
+      "verts": 46,
+      "tris": 84,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_LeftBase_Ledge": {
+      "verts": 422,
+      "tris": 800,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_RightBase_Ledge04": {
+      "verts": 1014,
+      "tris": 1956,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_RightBase_Ledge05": {
+      "verts": 44,
+      "tris": 80,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_RightBase_Slab06": {
+      "verts": 46,
+      "tris": 84,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_B_RightOverhang_Plinth": {
+      "verts": 500,
+      "tris": 936,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_C_Basin_ArchwaySlopeDrift": {
+      "verts": 40,
+      "tris": 76,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_C_Basin_RightDriftBank": {
+      "verts": 50,
+      "tris": 96,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_C_LeftFoothill_Apron": {
+      "verts": 60,
+      "tris": 116,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_C_RightFoothill_Apron": {
+      "verts": 60,
+      "tris": 116,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_D_RuinArchway_Caps": {
+      "verts": 288,
+      "tris": 512,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_D_UpperSteps_HalfBuryBank": {
+      "verts": 40,
+      "tris": 76,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_E_MidOutcrop_DomeCap": {
+      "verts": 508,
+      "tris": 992,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_E_MidOutcrop_Main": {
+      "verts": 1066,
+      "tris": 2132,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_E_MidOutcrop_ShelfCap": {
+      "verts": 46,
+      "tris": 84,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    "SNOW_E_MidOutcrop_TerraceCap": {
+      "verts": 1092,
+      "tris": 2128,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0
+    }
+  },
+  "totals": {
+    "verts": 48892,
+    "tris": 96768,
+    "non_manifold_edges": 86,
+    "degenerate_faces": 0,
+    "mesh_count": 60,
+    "snow_mesh_count": 23
+  }
+}
