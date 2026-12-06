@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-06  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 1.6B.1 已通过初步人工审查（方向正确）；阶段 1.6B.2 一级地貌造型微调已完成并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入 1.6C / 1.6D / 阶段 2）**
+> **验收状态**：**阶段 1.6B.2 人工白模验收通过（76/100），正式结束一级地貌迭代；阶段 1.6C 主景岩体融合与地质结构精修已完成并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入 1.6D / 阶段 2）**
 
 ---
 
@@ -33,26 +33,27 @@
 
 ---
 
-## 4. 阶段 1.6B.2 完成情况（一级地貌造型微调 — 纯白模）
+## 4. 阶段 1.6B.2 验收归档（一级地貌造型微调 — Commit `3a634a2`）
 
-- **状态**：已完成 4 项定向造型修正与 1080p 多视角/对比渲染，**停驻等待进入 1.6C 前的人工美术验收**。
-- **四项核心修正**：
-  1. 中远景主山体去“馒头化”：强化刃状主峰、次峰、V 形缺口与倾斜断层切面，保留真实三维纵深；
-  2. 右侧近景断崖去“肋条规律感”：改为 4 组大尺度切角/内凹退让/斜向旋转断崖块体；
-  3. 中景谷盆与谷底地形增强：强化左高台（`+5.4m`）与下谷高差、自然起伏沟槽及中景阶梯岩丘存在感；
-  4. 俯视结构去规则化：废弃交替肋条循环，以非对称块体与地质域扭曲打散俯视梳齿规律感。
-- **公开发布交付物（零第三方版权图）**：
-  - `dragonspine_terrain_blockout_v16_b2.blend`（Git LFS 托管）
-  - `build_terrain_blockout_v16_b2.py` · `render_stage_1_6b2.py`
-  - `STAGE_1_6B2_REPORT.md` · `renders/stage_1_6b2/blockout_v16_b2_metrics.json`
-  - `renders/stage_1_6b2/Stage16B2_RefMatch_View.png` · `Stage16B2_Panorama.png` · `Stage16B2_Side_And_Overhead.png` · `Stage16B2_vs_Stage16B1_Comparison.png`
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_1_6b2/LocalOnly_RefVsStage16B2_Match.png`
+- **人工验收结论**：**通过（76/100）**，正式结束一级地貌迭代，作为阶段 1.6C 二级地质精修母体基线完整保留。
 
 ---
 
-## 5. 工程保护与后续停驻
+## 5. 阶段 1.6C 完成情况（主景岩体融合与地质结构精修 — 纯白模）
 
-- 寒天之钉本体及材质、阶段 1、阶段 1.5 / 1.5.1、阶段 1.6B、阶段 1.6B.1 及 V5–V8 历史工程均完整保留未覆盖。
-- 未添加积雪、材质、植被与特效，未进入阶段 1.6C。
-- **停驻等待阶段 1.6B.2 人工美术验收**。
+- **状态**：已完成母体二级地质精修、主景岩体表面吸附深埋融合、局部遗迹与忍冬之树地标占位、两轮视觉自检与定向修正及全部 9 张 1080p 渲染图输出，**停驻等待人工美术验收**。
+- **公开发布交付物（零第三方版权图）**：
+  - `dragonspine_terrain_detail_v16_c.blend`（Git LFS 托管，36 网格 / 64,490 三角面，35 封闭山体/岩体/地标 `NM = 0, Deg = 0`）
+  - `build_terrain_detail_v16_c.py` · `render_stage_1_6c.py`
+  - `STAGE_1_6C_REPORT.md` · `renders/stage_1_6c/detail_v16_c_metrics.json`
+  - 9 张 `1920×1080` 验收图：`Stage16C_Panorama.png` · `Stage16C_RefMatch_View.png` · `Stage16C_FirstPerson_165cm.png` · `Stage16C_ThirdPerson.png` · `Stage16C_LeftCliff_Closeup.png` · `Stage16C_RightCliff_Closeup.png` · `Stage16C_Midground_Closeup.png` · `Stage16C_Side_And_Overhead.png` · `Stage16C_vs_Stage16B2_Comparison.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6c/LocalOnly_RefVsStage16C_Match.png`
+
+---
+
+## 6. 工程保护与后续停驻
+
+- 寒天之钉本体及材质、阶段 1、阶段 1.5 / 1.5.1、阶段 1.6B / 1.6B.1 / 1.6B.2 及 V5–V8 历史工程均完整保留未覆盖。
+- 未添加积雪终稿、正式材质、植被、云海或雾效，未进入阶段 1.6D 或阶段 2。
+- **停驻等待阶段 1.6C 人工美术验收**。
