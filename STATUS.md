@@ -1,9 +1,9 @@
 # 项目开发状态（STATUS）
 
-> **最后更新**：2026-12-06  
+> **最后更新**：2026-12-07  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 1.6D.2 已针对物理审计（`9979599`）检出的全部 5 组悬空问题完成定向修复，并通过未经修改的 `verify_snow_physics.py` 独立复测（19 / 19 PASS，`max_hover_gap = 0.0m`，`regions = 0`），现停驻等待人工美术验收（未自行宣布通过，未进入阶段 2）。**
+> **验收状态**：**阶段 1.6E（地质造型与白模美术精修）已完成主景地质断层精修、远景山脊主次峰重构、积雪羽化与去长条优化、遗迹去方块化与深埋石础、以及非邻接自交分类审计（213 -> 135 对，17/19 雪层零自交），并通过未经修改的 `verify_snow_physics.py` 独立复测（19 / 19 PASS，`max_hover_gap = 0.0m`，`regions = 0`），现停驻等待人工美术验收（未自行宣布通过，未进入阶段 2）。**
 
 ---
 
@@ -86,20 +86,26 @@
 
 ---
 
-## 9. 阶段 1.6D.2 完成情况（全部 5 组物理悬空问题修复与独立复测 — 纯白模）
+## 9. 阶段 1.6D.2 归档（全部 5 组物理悬空问题修复 — Commit `71285c0`，物理专项有条件通过，初评 72/100）
 
-- **状态**：已完成全部 5 组审计失败雪体修复，经**未经修改**的 `verify_snow_physics.py` 独立复测达成 **19 / 19 PASS**（`whole_floating = 0`, `local_floating = 0`, `max_hover_gap_scene_m = 0.0m`, `total_floating_regions = 0`，非邻接自交 213 对已如实记录），**停驻等待人工美术验收**。
-- **公开发布交付物（零第三方版权图）**：
-  - `dragonspine_terrain_snow_v16_d2.blend`（Git LFS 托管）
-  - `build_terrain_snow_v16_d2.py` · `render_stage_1_6d2.py`
-  - `STAGE_1_6D2_REPORT.md` · `renders/stage_1_6d2/snow_physics_audit_v16_d2.json`
-  - 5 张 `1920×1080` 验收图：`Stage16D2_RefMatch_View.png` · `Stage16D2_Panorama.png` · `Stage16D2_LeftCliff_Closeup.png` · `Stage16D2_SnowRock_Closeup.png` · `Stage16D2_vs_Stage16D1_Comparison.png`
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_1_6d2/LocalOnly_RefVsStage16D2_Match.png`
+- **状态**：物理悬空专项经原版 `verify_snow_physics.py` 复测达成 **19 / 19 PASS**（`max_hover_gap = 0.0m`, `regions = 0`, 自交 213 对），人工美术初评 72/100，完整保留作为阶段 1.6E 精修基线。
 
 ---
 
-## 10. 工程保护与后续停驻
+## 10. 阶段 1.6E 完成情况（地质造型与白模美术精修 — 纯白模）
 
-- 寒天之钉本体及材质、物理验收引擎 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B / 1.6B.1 / 1.6B.2 / 1.6C / 1.6D / 1.6D.1）均完整保留未覆盖。
-- 未进入阶段 2，**停驻等待阶段 1.6D.2 人工美术验收**。
+- **状态**：已完成 5 项精修任务与独立物理复测，经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`whole_floating = 0`, `local_floating = 0`, `max_hover_gap_scene_m = 0.0m`, `total_floating_regions = 0`），非邻接自交从 213 对降至 **135 对**（-36.6%，17/19 雪层网格零自交），**停驻等待人工美术验收**。
+- **公开发布交付物（零第三方版权图）**：
+  - `dragonspine_terrain_snow_v16_e.blend`（Git LFS 托管）
+  - `build_terrain_snow_v16_e.py` · `render_stage_1_6e.py`
+  - `STAGE_1_6E_REPORT.md` · `renders/stage_1_6e/snow_physics_audit_v16_e.json` · `renders/stage_1_6e/self_intersection_audit_v16_e.json`
+  - 8 张 `1920×1080` 验收图：`Stage16E_Panorama.png` · `Stage16E_RefMatch_View.png` · `Stage16E_LeftMountain.png` · `Stage16E_RightMountain.png` · `Stage16E_FarRidge.png` · `Stage16E_SnowRock_Interface.png` · `Stage16E_Ruin_Closeup.png` · `Stage16E_vs_Stage16D2_Comparison.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6e/LocalOnly_RefVsStage16E_Match.png`
+
+---
+
+## 11. 工程保护与后续停驻
+
+- 寒天之钉本体及材质、物理验收引擎 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B / 1.6B.1 / 1.6B.2 / 1.6C / 1.6D / 1.6D.1 / 1.6D.2）均完整保留未覆盖。
+- 未进入阶段 2，**停驻等待阶段 1.6E 人工美术验收**。

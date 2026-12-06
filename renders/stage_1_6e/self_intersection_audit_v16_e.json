@@ -1,0 +1,19 @@
+{
+  "stage": "1.6E",
+  "baseline_16d2_total_pairs": 213,
+  "total_pairs": 135,
+  "visible_top_pairs": 121,
+  "buried_bottom_fold_pairs": 14,
+  "per_mesh": {
+    "SNOW_A_LeftMassif_Shoulders": {
+      "total": 85,
+      "visible_top_pairs": 81,
+      "buried_bottom_fold_pairs": 4
+    },
+    "SNOW_E_MidOutcrop_Main": {
+      "total": 50,
+      "visible_top_pairs": 40,
+      "buried_bottom_fold_pairs": 10
+    }
+  }
+}
