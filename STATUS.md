@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-06  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**已完成雪层物理验收算法独立重构与 5 组回归测试（全部通过），并在严格冻结 `12f4827` 场景资产的前提下完成真实物理复测——实测检出 5 组雪体存在实际悬空问题（14 通过 / 5 失败，详见 `SNOW_PHYSICS_AUDIT_REPORT.md`，暂仅记录未修改模型）。现停驻等待验收，未进入阶段 2。**
+> **验收状态**：**阶段 1.6D.2 已针对物理审计（`9979599`）检出的全部 5 组悬空问题完成定向修复，并通过未经修改的 `verify_snow_physics.py` 独立复测（19 / 19 PASS，`max_hover_gap = 0.0m`，`regions = 0`），现停驻等待人工美术验收（未自行宣布通过，未进入阶段 2）。**
 
 ---
 
@@ -86,7 +86,20 @@
 
 ---
 
-## 9. 工程保护与后续停驻
+## 9. 阶段 1.6D.2 完成情况（全部 5 组物理悬空问题修复与独立复测 — 纯白模）
 
-- 寒天之钉本体及材质及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B / 1.6B.1 / 1.6B.2 / 1.6C / 1.6D / 1.6D.1）均完整冻结未改动。
-- 未进入阶段 2，**停驻等待物理验收算法与审计结果审查**。
+- **状态**：已完成全部 5 组审计失败雪体修复，经**未经修改**的 `verify_snow_physics.py` 独立复测达成 **19 / 19 PASS**（`whole_floating = 0`, `local_floating = 0`, `max_hover_gap_scene_m = 0.0m`, `total_floating_regions = 0`，非邻接自交 213 对已如实记录），**停驻等待人工美术验收**。
+- **公开发布交付物（零第三方版权图）**：
+  - `dragonspine_terrain_snow_v16_d2.blend`（Git LFS 托管）
+  - `build_terrain_snow_v16_d2.py` · `render_stage_1_6d2.py`
+  - `STAGE_1_6D2_REPORT.md` · `renders/stage_1_6d2/snow_physics_audit_v16_d2.json`
+  - 5 张 `1920×1080` 验收图：`Stage16D2_RefMatch_View.png` · `Stage16D2_Panorama.png` · `Stage16D2_LeftCliff_Closeup.png` · `Stage16D2_SnowRock_Closeup.png` · `Stage16D2_vs_Stage16D1_Comparison.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6d2/LocalOnly_RefVsStage16D2_Match.png`
+
+---
+
+## 10. 工程保护与后续停驻
+
+- 寒天之钉本体及材质、物理验收引擎 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B / 1.6B.1 / 1.6B.2 / 1.6C / 1.6D / 1.6D.1）均完整保留未覆盖。
+- 未进入阶段 2，**停驻等待阶段 1.6D.2 人工美术验收**。
