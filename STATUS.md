@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-06  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 1.6B 人工美术验收未通过（已作为历史版本保留）；阶段 1.6B.1 造型返工已完成并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入 1.6C / 1.6D / 阶段 2）**
+> **验收状态**：**阶段 1.6B.1 已通过初步人工审查（方向正确）；阶段 1.6B.2 一级地貌造型微调已完成并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入 1.6C / 1.6D / 阶段 2）**
 
 ---
 
@@ -27,28 +27,32 @@
 
 ---
 
-## 3. 阶段 1.6B.1 完成情况（参考图驱动的山体造型返工 — 纯白模）
+## 3. 阶段 1.6B.1 完成情况（参考图驱动的山体造型返工 — Commit `a4eecb7`）
 
-- **状态**：已完成建模前轮廓描摹、独立三维控制网格山体返工、1080p 多视角渲染与对比图生成，**停驻等待人工美术验收**。
-- **核心架构重构**：
-  - 彻底废弃统一横截面放样与三角形远景挡板；
-  - 输出原作轮廓描摹图（公开无版权示意图 + 本地原图叠画校验图）作为建模依据；
-  - 采用 6 组独立三维控制网格（非对称阶梯谷底与开放盆地、带斜向支脉与 `L2` 缺口山肩峰的左侧主山体、非对称阶梯断崖与内凹岩壁的右侧山体、中景阶梯岩丘、以及 3 座厚体量真实三维远景山脉），保留硬朗岩壁切面、倾斜地质结构与局部凹陷；
-  - 严格区分原作实景观察与基于 `1.75m` 人物尺度的`[推测/模型设定值]`。
-- **公开发布交付物（零第三方版权图）**：
-  - `dragonspine_terrain_blockout_v16_b1.blend`（Git LFS 托管）
-  - `build_terrain_blockout_v16_b1.py` · `render_stage_1_6b1.py` · `generate_stage_1_6b1_ref_tracing.py`
-  - `STAGE_1_6B1_REPORT.md`
-  - `renders/stage_1_6b1/Stage16B1_Ref_Contour_Tracing.png` · `renders/stage_1_6b1/stage_1_6b1_contour_data.json` · `renders/stage_1_6b1/blockout_v16_b1_metrics.json`
-  - `renders/stage_1_6b1/Stage16B1_RefMatch_View.png` · `Stage16B1_Panorama.png` · `Stage16B1_FirstPerson_165cm.png` · `Stage16B1_Side_And_Overhead.png` · `Stage16B1_vs_Stage16B_Comparison.png`
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_1_6b1/LocalOnly_Ref_ContourTracing_Overlay.png`
-  - `renders/stage_1_6b1/LocalOnly_RefVsStage16B1_Match.png`
+- **状态**：**初步人工审查通过（方向正确，保留整体结构，不推倒重来）**，作为阶段 1.6B.2 微调基础。
 
 ---
 
-## 4. 工程保护与后续停驻
+## 4. 阶段 1.6B.2 完成情况（一级地貌造型微调 — 纯白模）
 
-- 寒天之钉本体及材质、阶段 1（16 种次级岩石库）、阶段 1.5 / 1.5.1、阶段 1.6B 及 V5–V8 历史工程均完整保留未覆盖。
-- 未添加积雪、正式材质、雾效或特效，未进入阶段 1.6C。
-- **停驻等待阶段 1.6B.1 人工美术验收**。
+- **状态**：已完成 4 项定向造型修正与 1080p 多视角/对比渲染，**停驻等待进入 1.6C 前的人工美术验收**。
+- **四项核心修正**：
+  1. 中远景主山体去“馒头化”：强化刃状主峰、次峰、V 形缺口与倾斜断层切面，保留真实三维纵深；
+  2. 右侧近景断崖去“肋条规律感”：改为 4 组大尺度切角/内凹退让/斜向旋转断崖块体；
+  3. 中景谷盆与谷底地形增强：强化左高台（`+5.4m`）与下谷高差、自然起伏沟槽及中景阶梯岩丘存在感；
+  4. 俯视结构去规则化：废弃交替肋条循环，以非对称块体与地质域扭曲打散俯视梳齿规律感。
+- **公开发布交付物（零第三方版权图）**：
+  - `dragonspine_terrain_blockout_v16_b2.blend`（Git LFS 托管）
+  - `build_terrain_blockout_v16_b2.py` · `render_stage_1_6b2.py`
+  - `STAGE_1_6B2_REPORT.md` · `renders/stage_1_6b2/blockout_v16_b2_metrics.json`
+  - `renders/stage_1_6b2/Stage16B2_RefMatch_View.png` · `Stage16B2_Panorama.png` · `Stage16B2_Side_And_Overhead.png` · `Stage16B2_vs_Stage16B1_Comparison.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6b2/LocalOnly_RefVsStage16B2_Match.png`
+
+---
+
+## 5. 工程保护与后续停驻
+
+- 寒天之钉本体及材质、阶段 1、阶段 1.5 / 1.5.1、阶段 1.6B、阶段 1.6B.1 及 V5–V8 历史工程均完整保留未覆盖。
+- 未添加积雪、材质、植被与特效，未进入阶段 1.6C。
+- **停驻等待阶段 1.6B.2 人工美术验收**。

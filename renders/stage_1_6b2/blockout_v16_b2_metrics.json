@@ -1,0 +1,242 @@
+{
+  "stage": "1.6B.2",
+  "objects": {
+    "GEO_Valley_Asymmetric_Basin": {
+      "verts": 483,
+      "tris": 880,
+      "non_manifold_edges": 84,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -48.0,
+        -16.0,
+        -1.069
+      ],
+      "bbox_max": [
+        85.0,
+        188.0,
+        20.341
+      ],
+      "dimensions_m": [
+        133.0,
+        204.0,
+        21.41
+      ]
+    },
+    "GEO_Left_Mountain_Massif": {
+      "verts": 285,
+      "tris": 566,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -104.469,
+        -35.935,
+        -8.55
+      ],
+      "bbox_max": [
+        1.587,
+        149.576,
+        63.962
+      ],
+      "dimensions_m": [
+        106.056,
+        185.511,
+        72.512
+      ]
+    },
+    "GEO_Right_Cliff_Massif": {
+      "verts": 240,
+      "tris": 476,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        12.48,
+        -8.06,
+        -6.1
+      ],
+      "bbox_max": [
+        128.273,
+        133.603,
+        53.762
+      ],
+      "dimensions_m": [
+        115.793,
+        141.662,
+        59.862
+      ]
+    },
+    "GEO_Midground_Stepped_Outcrop": {
+      "verts": 150,
+      "tris": 296,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        0.331,
+        73.144,
+        -10.792
+      ],
+      "bbox_max": [
+        41.117,
+        141.405,
+        18.008
+      ],
+      "dimensions_m": [
+        40.785,
+        68.261,
+        28.8
+      ]
+    },
+    "GEO_FG_Perched_Ledge": {
+      "verts": 75,
+      "tris": 146,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -23.696,
+        -29.877,
+        -2.768
+      ],
+      "bbox_max": [
+        1.94,
+        15.207,
+        22.009
+      ],
+      "dimensions_m": [
+        25.636,
+        45.083,
+        24.777
+      ]
+    },
+    "GEO_Far_BG1_Escarpment": {
+      "verts": 195,
+      "tris": 386,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -53.398,
+        139.289,
+        -4.614
+      ],
+      "bbox_max": [
+        119.368,
+        261.0,
+        33.095
+      ],
+      "dimensions_m": [
+        172.767,
+        121.711,
+        37.708
+      ]
+    },
+    "GEO_Far_BG2_TiltedMassif": {
+      "verts": 195,
+      "tris": 386,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -33.459,
+        216.809,
+        -6.0
+      ],
+      "bbox_max": [
+        135.986,
+        410.189,
+        64.076
+      ],
+      "dimensions_m": [
+        169.445,
+        193.379,
+        70.076
+      ]
+    },
+    "GEO_Far_BG3_FarRightPeak": {
+      "verts": 195,
+      "tris": 386,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        76.129,
+        227.965,
+        -6.0
+      ],
+      "bbox_max": [
+        233.084,
+        416.844,
+        56.876
+      ],
+      "dimensions_m": [
+        156.955,
+        188.879,
+        62.876
+      ]
+    },
+    "PH_Ruin_Archway": {
+      "verts": 80,
+      "tris": 120,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -3.225,
+        -1.025,
+        0.0
+      ],
+      "bbox_max": [
+        3.225,
+        1.025,
+        8.2
+      ],
+      "dimensions_m": [
+        6.45,
+        2.05,
+        8.2
+      ]
+    },
+    "PH_Upper_Steps": {
+      "verts": 48,
+      "tris": 72,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -16.073,
+        10.936,
+        18.346
+      ],
+      "bbox_max": [
+        -10.777,
+        17.314,
+        19.36
+      ],
+      "dimensions_m": [
+        5.296,
+        6.377,
+        1.014
+      ]
+    },
+    "REF_Human_175cm": {
+      "verts": 48,
+      "tris": 72,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "bbox_min": [
+        -0.335,
+        -0.11,
+        0.0
+      ],
+      "bbox_max": [
+        0.335,
+        0.11,
+        1.75
+      ],
+      "dimensions_m": [
+        0.67,
+        0.22,
+        1.75
+      ]
+    }
+  },
+  "totals": {
+    "verts": 1994,
+    "tris": 3786,
+    "non_manifold_edges": 84,
+    "degenerate_faces": 0
+  }
+}
