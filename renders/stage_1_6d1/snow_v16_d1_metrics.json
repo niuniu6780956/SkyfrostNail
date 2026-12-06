@@ -1,0 +1,298 @@
+{
+  "stage": "1.6D.1",
+  "snow_verification": {
+    "SNOW_A_FG_Ledge_Cap": {
+      "tris": 788,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9545,
+      "max_bottom_gap_m": 0.161,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.053,
+        "mean_m": 0.117,
+        "max_m": 0.153
+      }
+    },
+    "SNOW_A_Far_BG1_Slopes": {
+      "tris": 3260,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 1.0,
+      "max_bottom_gap_m": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.141,
+        "mean_m": 0.305,
+        "max_m": 0.451
+      }
+    },
+    "SNOW_A_Far_BG2_Leeward": {
+      "tris": 3052,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9883,
+      "max_bottom_gap_m": 0.547,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 4,
+      "thickness_m": {
+        "min_m": 0.154,
+        "mean_m": 0.384,
+        "max_m": 0.58
+      }
+    },
+    "SNOW_A_Far_BG3_Leeward": {
+      "tris": 3332,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9976,
+      "max_bottom_gap_m": 0.054,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.146,
+        "mean_m": 0.364,
+        "max_m": 0.533
+      }
+    },
+    "SNOW_A_LeftMassif_Shoulders": {
+      "tris": 4332,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.989,
+      "max_bottom_gap_m": 0.416,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 98,
+      "thickness_m": {
+        "min_m": 0.2,
+        "mean_m": 0.394,
+        "max_m": 0.733
+      }
+    },
+    "SNOW_A_RightMassif_Shoulders": {
+      "tris": 3524,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9932,
+      "max_bottom_gap_m": 0.188,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 10,
+      "thickness_m": {
+        "min_m": 0.21,
+        "mean_m": 0.504,
+        "max_m": 0.741
+      }
+    },
+    "SNOW_B_BenchRetain_04": {
+      "tris": 92,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.6667,
+      "max_bottom_gap_m": 0.318,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.146,
+        "mean_m": 0.213,
+        "max_m": 0.348
+      }
+    },
+    "SNOW_B_LeftBase_Ledge": {
+      "tris": 636,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9691,
+      "max_bottom_gap_m": 0.286,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.173,
+        "mean_m": 0.272,
+        "max_m": 0.489
+      }
+    },
+    "SNOW_B_RightBase_Ledge04": {
+      "tris": 1660,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9157,
+      "max_bottom_gap_m": 0.295,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 3,
+      "thickness_m": {
+        "min_m": 0.157,
+        "mean_m": 0.28,
+        "max_m": 0.491
+      }
+    },
+    "SNOW_B_RightBase_Ledge05": {
+      "tris": 48,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 1.0,
+      "max_bottom_gap_m": 0.022,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {}
+    },
+    "SNOW_B_RightOverhang_Plinth": {
+      "tris": 752,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9896,
+      "max_bottom_gap_m": 0.317,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.155,
+        "mean_m": 0.226,
+        "max_m": 0.426
+      }
+    },
+    "SNOW_C_Basin_ArchwaySlopeDrift": {
+      "tris": 276,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.0286,
+      "max_bottom_gap_m": 1.558,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.21,
+        "mean_m": 0.441,
+        "max_m": 0.686
+      }
+    },
+    "SNOW_C_Basin_RightDriftBank": {
+      "tris": 332,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.1786,
+      "max_bottom_gap_m": 1.7,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.187,
+        "mean_m": 0.528,
+        "max_m": 0.874
+      }
+    },
+    "SNOW_C_LeftFoothill_Apron": {
+      "tris": 388,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.3061,
+      "max_bottom_gap_m": 1.689,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.275,
+        "mean_m": 0.839,
+        "max_m": 1.561
+      }
+    },
+    "SNOW_C_RightFoothill_Apron": {
+      "tris": 388,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.2755,
+      "max_bottom_gap_m": 1.619,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.342,
+        "mean_m": 0.779,
+        "max_m": 1.276
+      }
+    },
+    "SNOW_D_RuinArchway_Caps": {
+      "tris": 672,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9418,
+      "max_bottom_gap_m": 0.195,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 58,
+      "thickness_m": {
+        "min_m": 0.161,
+        "mean_m": 0.168,
+        "max_m": 0.172
+      }
+    },
+    "SNOW_D_UpperSteps_HalfBuryBank": {
+      "tris": 276,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.3143,
+      "max_bottom_gap_m": 1.356,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.202,
+        "mean_m": 0.416,
+        "max_m": 0.659
+      }
+    },
+    "SNOW_E_MidOutcrop_Main": {
+      "tris": 7696,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.8887,
+      "max_bottom_gap_m": 0.393,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 78,
+      "thickness_m": {
+        "min_m": 0.215,
+        "mean_m": 0.541,
+        "max_m": 0.727
+      }
+    },
+    "SNOW_E_MidOutcrop_TerraceCap": {
+      "tris": 6216,
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "bottom_embed_ratio": 0.9756,
+      "max_bottom_gap_m": 0.361,
+      "max_hover_gap_m": 0.0,
+      "is_floating": false,
+      "self_intersections": 0,
+      "thickness_m": {
+        "min_m": 0.185,
+        "mean_m": 0.445,
+        "max_m": 0.607
+      }
+    }
+  },
+  "totals": {
+    "mesh_count": 54,
+    "snow_mesh_count": 19,
+    "verts": 50980,
+    "tris": 101346,
+    "non_manifold_edges": 111,
+    "degenerate_faces": 0,
+    "snow_nm_edges": 0,
+    "snow_deg_faces": 0,
+    "floating_snow_meshes": 0,
+    "total_self_intersections": 251
+  }
+}

@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-06  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 1.6C 有条件通过（83/100）；阶段 1.6D 实体积雪重构与地貌融合已完成（含 1.6C 遗留几何修复与阶段 2 候选技术规范）并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入阶段 2）**
+> **验收状态**：**阶段 1.6D（`487f11c`）暂未通过验收（保留为历史版本）；阶段 1.6D.1 积雪算法修复与局部精修已完成并独立提交推送，现停驻等待人工美术验收（未自行宣布通过，未进入阶段 2）**
 
 ---
 
@@ -45,21 +45,32 @@
 
 ---
 
-## 6. 阶段 1.6D 完成情况（实体积雪重构、遗留几何修复与整山候选规范 — 纯白模）
+## 6. 阶段 1.6D 历史归档（实体积雪初版 — Commit `487f11c`，暂未通过验收）
 
-- **状态**：已完成 4 项 1.6C 遗留几何修复（经关雪校验图独立验证）、23 组分区封闭流形实体积雪重构（`NM = 0, Deg = 0`）、两轮视觉自检与定向修正、全部 11 张 `1920×1080` 验收图及阶段 2 候选整山规范 `DRAGONSPINE_TERRAIN_STANDARD.md`，**停驻等待人工美术验收**。
-- **公开发布交付物（零第三方版权图）**：
-  - `dragonspine_terrain_snow_v16_d.blend`（Git LFS 托管，60 网格 / 96,768 三角面，全部 23 组积雪与 36 组山体/岩体/地标 `NM = 0, Deg = 0`）
-  - `build_terrain_snow_v16_d.py` · `render_stage_1_6d.py`
-  - `STAGE_1_6D_REPORT.md` · `DRAGONSPINE_TERRAIN_STANDARD.md` · `renders/stage_1_6d/snow_v16_d_metrics.json`
-  - 11 张 `1920×1080` 验收图：`Stage16D_Panorama.png` · `Stage16D_RefMatch_View.png` · `Stage16D_FirstPerson_165cm.png` · `Stage16D_ThirdPerson.png` · `Stage16D_LeftCliff_Closeup.png` · `Stage16D_RightCliff_Closeup.png` · `Stage16D_Midground_Closeup.png` · `Stage16D_SnowRock_Closeup.png` · `Stage16D_Side_And_Overhead.png` · `Stage16D_vs_Stage16C_Comparison.png` · `Stage16D_BareRock_Check.png`
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_1_6d/LocalOnly_RefVsStage16D_Match.png`
+- **人工审查反馈**：存在 `bot_positions` 未实际用于底面挤出、远景山脊白色管道描边、中景零散贴片、左侧外挂岩块观感及缺少物理接触/悬空/自交检测等问题；保留为历史版本不覆盖。
 
 ---
 
-## 7. 工程保护与后续停驻
+## 7. 阶段 1.6D.1 完成情况（积雪算法修复、局部精修与物理验证 — 纯白模）
 
-- 寒天之钉本体及材质、阶段 1、阶段 1.5 / 1.5.1、阶段 1.6B / 1.6B.1 / 1.6B.2 / 1.6C 及 V5–V8 历史工程均完整保留未覆盖。
-- 仅使用双色中性灰白模材质区分裸岩与积雪，未添加正式纹理、发光材质、云海或雾效，未进入阶段 2。
-- **停驻等待阶段 1.6D 人工美术验收**。
+- **状态**：已完成 5 项必改问题修复、5 项物理与几何专项检测、7 张 `1920×1080` 验收图及 `DRAGONSPINE_TERRAIN_STANDARD.md` 修订，**停驻等待人工美术验收**。
+- **核心修复**：
+  1. 修复 `bot_positions` 真正基于原始裸岩坐标垂直向下嵌入；
+  2. 过滤远景后坡探出与 1 面宽条带，消除远景山脊白色管道状积雪；
+  3. 提高中景连通域阈值并羽化边界，消除零散贴片；
+  4. 对左侧残留外挂岩块执行表面贴合与 `BOOLEAN UNION` 局部网格融合；
+  5. 提升谷底雪坡与雪堤网格精度，保持道路清晰可辨。
+- **公开发布交付物（零第三方版权图）**：
+  - `dragonspine_terrain_snow_v16_d1.blend`（Git LFS 托管，54 网格 / 101,346 三角面，19 组积雪 `NM = 0, Deg = 0, floating = 0`，自交 251 对已如实列明）
+  - `build_terrain_snow_v16_d1.py` · `render_stage_1_6d1.py`
+  - `STAGE_1_6D1_REPORT.md` · `DRAGONSPINE_TERRAIN_STANDARD.md`（修订版） · `renders/stage_1_6d1/snow_v16_d1_metrics.json`
+  - 7 张 `1920×1080` 验收图：`Stage16D1_Panorama.png` · `Stage16D1_RefMatch_View.png` · `Stage16D1_LeftCliff_Closeup.png` · `Stage16D1_RightCliff_Closeup.png` · `Stage16D1_SnowRock_Closeup.png` · `Stage16D1_BareRock_Check.png` · `Stage16D1_vs_Stage16D_Comparison.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_1_6d1/LocalOnly_RefVsStage16D1_Match.png`
+
+---
+
+## 8. 工程保护与后续停驻
+
+- 寒天之钉本体及材质及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B / 1.6B.1 / 1.6B.2 / 1.6C / 1.6D）均完整保留未覆盖。
+- 未进入阶段 2，**停驻等待阶段 1.6D.1 人工美术验收**。
