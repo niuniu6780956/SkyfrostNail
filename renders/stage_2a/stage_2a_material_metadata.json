@@ -1,0 +1,24 @@
+{
+  "stage": "2A",
+  "baseline_blend": "dragonspine_terrain_snow_v16_e.blend",
+  "output_blend": "dragonspine_terrain_material_v2a.blend",
+  "node_groups": [
+    "NG_Dragonspine_Rock_V2A",
+    "NG_Dragonspine_Snow_V2A",
+    "NG_Dragonspine_RuinStone_V2A"
+  ],
+  "materials_created": [
+    "MAT_DS_Rock_Primary",
+    "MAT_DS_Rock_Far",
+    "MAT_DS_Snow_Volumetric",
+    "MAT_DS_Snow_ValleyRoad",
+    "MAT_DS_Ruin_Ancient",
+    "MAT_DS_Rock_BareShowcase",
+    "MAT_DS_Rock_InterfaceShowcase"
+  ],
+  "assigned_object_count": 53,
+  "external_textures_count": 0,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.10000000149011612
+}
