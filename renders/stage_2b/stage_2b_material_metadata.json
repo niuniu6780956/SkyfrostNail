@@ -1,0 +1,23 @@
+{
+  "stage": "2B",
+  "baseline_blend": "dragonspine_terrain_material_v2a1.blend",
+  "output_blend": "dragonspine_terrain_material_v2b.blend",
+  "direction": "Style C (Genshin stylized) + Style B (natural warm/cool harmony)",
+  "node_groups_v2b": [
+    "NG_Dragonspine_Rock_V2B",
+    "NG_Dragonspine_FarMountain_V2B",
+    "NG_Dragonspine_Snow_V2B",
+    "NG_Dragonspine_ValleyRoad_V2B",
+    "NG_Dragonspine_RuinStone_V2B"
+  ],
+  "preserved_presets": [
+    "StyleA",
+    "StyleB",
+    "StyleC"
+  ],
+  "assigned_object_count": 53,
+  "external_textures_count": 0,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.15000000596046448
+}
