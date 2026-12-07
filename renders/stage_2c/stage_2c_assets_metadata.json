@@ -1,0 +1,19 @@
+{
+  "stage": "2C",
+  "baseline_blend": "dragonspine_terrain_material_v2b.blend",
+  "output_blend": "dragonspine_terrain_env_v2c.blend",
+  "voronoi_closed_loop_crack_fixed": true,
+  "placed_asset_counts": {
+    "pines": 14,
+    "dead_trees": 6,
+    "ice_crystals": 6,
+    "icicles": 2,
+    "scree_boulders": 24,
+    "ruin_props": 6
+  },
+  "total_env_assets_placed": 58,
+  "external_textures_count": 0,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.15000000596046448
+}
