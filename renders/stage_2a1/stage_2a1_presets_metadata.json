@@ -1,0 +1,21 @@
+{
+  "stage": "2A.1",
+  "baseline_blend": "dragonspine_terrain_snow_v16_e.blend",
+  "output_blend": "dragonspine_terrain_material_v2a1.blend",
+  "node_groups": [
+    "NG_Dragonspine_Rock_V2A1",
+    "NG_Dragonspine_FarMountain_V2A1",
+    "NG_Dragonspine_Snow_V2A1",
+    "NG_Dragonspine_RuinStone_V2A1"
+  ],
+  "presets_saved": [
+    "StyleA",
+    "StyleB",
+    "StyleC"
+  ],
+  "default_active_preset": "StyleB",
+  "external_textures_count": 0,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.15000000596046448
+}
