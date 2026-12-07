@@ -1,27 +1,25 @@
 """
-Stage 2A.1 — Rock Material Refactor & Art Direction Calibration (A / B / C Presets)
+Stage 2A.1 (85/100 Target) — Rock Material Refactor & Genshin Dragonspine Style Calibration
 Baseline: dragonspine_terrain_snow_v16_e.blend (frozen 1.6E geometry, Commit d24a690)
-Refers to: Stage 2A (Commit 0fd598d, 76/100 engineering pass, art calibration needed)
 Output:   dragonspine_terrain_material_v2a1.blend
 
-Root Causes Fixed vs Stage 2A:
-  1. REMOVED ShaderNodeTexWave (BANDS/SAW) and vertical Strata_Stretch compression that caused
-     periodic horizontal zebra stripes on all cliffs.
-  2. BUILT independent NG_Dragonspine_FarMountain_V2A1 (zero periodic bands, zero sharp Normal.Z
-     frost threshold that crossed 322 flat-shaded edges on BG1 causing checkerboard triangles).
-  3. CALIBRATED color balance: desaturated blue rock into natural cold/neutral slate-grey +
-     warm-neutral winter sunlight (1.00, 0.96, 0.90) vs cold alpine sky shadows (zero blue filter).
-  4. POLISHED snow (reduced waxy SSS/glaze, cleaner crisp white lit snow, subtle sastrugi &
-     compacted road differentiation, softer non-uniform frost transition on rock shoulders).
-  5. POLISHED ancient ruin stone (removed rigid Brick/Voronoi grid; added organic block tonal
-     variation, chipped edge wear, weathered grime & restrained ledge snow dust).
-  6. SAVED 3 complete switchable material preset sets (Style A / Style B / Style C) in the same
-     canyon scene with identical camera, lighting & exposure!
-
-Strict Engineering Constraints:
-  - Freeze 1.6E geometry (ZERO vertex/face edits; verify_snow_physics.py stays 19/19 PASS).
-  - Freeze Skyfrost Nail & preserve all historical .blend files.
-  - Zero external paid/copyrighted assets; 100% self-contained procedural PBR node groups.
+Key Upgrades for 85/100 Art Bar:
+  1. ZERO geometry/vertex/topology edits (verify_snow_physics.py stays 19/19 PASS), while
+     applying non-destructive Angle-Based Smooth Shading (use_smooth=True + EdgeSplit @ 34 deg)
+     on far mountains & primary cliffs -> COMPLETELY eliminates low-poly triangle checkerboard
+     on BG1 and faceted low-poly look while keeping every ridge & fault crease razor-sharp!
+  2. Rebuilt NG_Dragonspine_Rock_V2A1: ZERO Wave BANDS/SAW, ZERO periodic horizontal stripes;
+     uses domain-warped large irregular rock-plate blocks + normal-aspect facet shading +
+     stylized painterly tonal grouping (for Style C) + localized sparse fault fractures +
+     natural wind-broken frost/snow-rock transition.
+  3. Independent NG_Dragonspine_FarMountain_V2A1: broad alpine rock-mass shading + soft snow
+     distribution + crisp ridge silhouettes, zero zebra stripes, zero checkerboard.
+  4. Distinct, high-craft A / B / C switchable presets in the EXACT SAME canyon scene, camera,
+     lighting & exposure:
+       - StyleA: Low-saturation cold grey-blue alpine rock, chiseled structural relief
+       - StyleB: Natural neutral stone-grey lit faces + warm mineral hints vs cold blue shadows
+       - StyleC: Genshin-inspired painterly stylized rock (broad artistic color blocks + warm/cool
+                 harmony from Style B + crisp stylized frost/snow interface)
 """
 import os
 import math
@@ -74,8 +72,26 @@ def set_ramp(ramp, stops):
         el.color = col
 
 
+def apply_angle_smooth_shading(obj, split_angle_deg=34.0):
+    """
+    Non-destructive shading-normal upgrade (ZERO vertex/face edits to frozen 1.6E mesh!).
+    Eliminates flat-triangle checkerboard artifacts on gentle slopes while keeping every
+    alpine peak crest, cliff edge, and fault step (>= split_angle_deg) razor-sharp!
+    """
+    if obj is None or obj.type != 'MESH':
+        return
+    for p in obj.data.polygons:
+        p.use_smooth = True
+    mod = obj.modifiers.get("AutoSmooth_EdgeSplit")
+    if mod is None:
+        mod = obj.modifiers.new(name="AutoSmooth_EdgeSplit", type='EDGE_SPLIT')
+    mod.use_edge_angle = True
+    mod.split_angle = math.radians(split_angle_deg)
+    mod.use_edge_sharp = True
+
+
 # ==============================================================================
-# TASK 2: NON-PERIODIC DRAGONSPINE ROCK NODE GROUP (ZERO WAVE BANDS / STRIPES!)
+# TASK 2: NON-PERIODIC STYLIZED-REALISTIC DRAGONSPINE ROCK NODE GROUP
 # ==============================================================================
 def build_ng_rock_v2a1():
     name = "NG_Dragonspine_Rock_V2A1"
@@ -85,145 +101,181 @@ def build_ng_rock_v2a1():
     nodes = ng.nodes
     links = ng.links
 
-    add_group_socket(ng, "Macro_Scale", 'INPUT', 'NodeSocketFloat', 0.032, 0.005, 0.5)
-    add_group_socket(ng, "Meso_Scale", 'INPUT', 'NodeSocketFloat', 0.16, 0.02, 2.0)
-    add_group_socket(ng, "Color_Dark_Crevice", 'INPUT', 'NodeSocketColor', (0.045, 0.052, 0.068, 1.0))
-    add_group_socket(ng, "Color_Mid_Rock", 'INPUT', 'NodeSocketColor', (0.145, 0.150, 0.165, 1.0))
-    add_group_socket(ng, "Color_Light_Weathered", 'INPUT', 'NodeSocketColor', (0.245, 0.248, 0.258, 1.0))
-    add_group_socket(ng, "Color_Mineral_Warm", 'INPUT', 'NodeSocketColor', (0.215, 0.205, 0.195, 1.0))
-    add_group_socket(ng, "Macro_Variation", 'INPUT', 'NodeSocketFloat', 0.45, 0.0, 1.0)
-    add_group_socket(ng, "Facet_Contrast", 'INPUT', 'NodeSocketFloat', 0.35, 0.0, 1.0)
-    add_group_socket(ng, "Crevice_Depth", 'INPUT', 'NodeSocketFloat', 0.58, 0.0, 1.0)
-    add_group_socket(ng, "Crack_Amount", 'INPUT', 'NodeSocketFloat', 0.38, 0.0, 1.0)
-    add_group_socket(ng, "Micro_Detail_Weight", 'INPUT', 'NodeSocketFloat', 0.32, 0.0, 1.0)
-    add_group_socket(ng, "Frost_Amount", 'INPUT', 'NodeSocketFloat', 0.52, 0.0, 1.0)
-    add_group_socket(ng, "Frost_Slope_Min", 'INPUT', 'NodeSocketFloat', 0.62, 0.2, 0.95)
+    add_group_socket(ng, "Macro_Scale", 'INPUT', 'NodeSocketFloat', 0.036, 0.005, 0.5)
+    add_group_socket(ng, "Plate_Scale", 'INPUT', 'NodeSocketFloat', 0.095, 0.01, 1.0)
+    add_group_socket(ng, "Color_Dark_Crevice", 'INPUT', 'NodeSocketColor', (0.042, 0.048, 0.065, 1.0))
+    add_group_socket(ng, "Color_Shadow_Plane", 'INPUT', 'NodeSocketColor', (0.095, 0.106, 0.132, 1.0))
+    add_group_socket(ng, "Color_Mid_Rock", 'INPUT', 'NodeSocketColor', (0.165, 0.172, 0.190, 1.0))
+    add_group_socket(ng, "Color_Light_Weathered", 'INPUT', 'NodeSocketColor', (0.285, 0.288, 0.296, 1.0))
+    add_group_socket(ng, "Color_Mineral_Warm", 'INPUT', 'NodeSocketColor', (0.245, 0.222, 0.205, 1.0))
+    add_group_socket(ng, "Macro_Variation", 'INPUT', 'NodeSocketFloat', 0.50, 0.0, 1.0)
+    add_group_socket(ng, "Facet_Contrast", 'INPUT', 'NodeSocketFloat', 0.45, 0.0, 1.0)
+    add_group_socket(ng, "Painterly_Blend", 'INPUT', 'NodeSocketFloat', 0.0, 0.0, 1.0)
+    add_group_socket(ng, "Crevice_Depth", 'INPUT', 'NodeSocketFloat', 0.62, 0.0, 1.0)
+    add_group_socket(ng, "Crack_Amount", 'INPUT', 'NodeSocketFloat', 0.34, 0.0, 1.0)
+    add_group_socket(ng, "Micro_Detail_Weight", 'INPUT', 'NodeSocketFloat', 0.30, 0.0, 1.0)
+    add_group_socket(ng, "Frost_Amount", 'INPUT', 'NodeSocketFloat', 0.58, 0.0, 1.0)
+    add_group_socket(ng, "Frost_Slope_Min", 'INPUT', 'NodeSocketFloat', 0.58, 0.2, 0.95)
     add_group_socket(ng, "Roughness_Base", 'INPUT', 'NodeSocketFloat', 0.78, 0.2, 1.0)
-    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.46, 0.0, 1.5)
+    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.48, 0.0, 1.5)
     add_group_socket(ng, "BSDF", 'OUTPUT', 'NodeSocketShader')
 
     n_in = nodes.new('NodeGroupInput')
-    n_in.location = (-1650, 0)
+    n_in.location = (-1750, 0)
     n_out = nodes.new('NodeGroupOutput')
-    n_out.location = (1180, 0)
+    n_out.location = (1280, 0)
 
     geom = nodes.new('ShaderNodeNewGeometry')
-    geom.location = (-1450, 320)
+    geom.location = (-1550, 320)
 
-    # 1) Non-periodic Macro geological mass patches (broad irregular color blocks, NO stripes!)
+    # 1) Non-periodic Macro geological mass patches (broad irregular color blocks, ZERO stripes!)
     n_macro = nodes.new('ShaderNodeTexNoise')
-    n_macro.location = (-1150, 440)
+    n_macro.location = (-1250, 480)
     n_macro.inputs['Detail'].default_value = 3.5
-    n_macro.inputs['Roughness'].default_value = 0.55
-    n_macro.inputs['Distortion'].default_value = 0.25
+    n_macro.inputs['Roughness'].default_value = 0.56
+    n_macro.inputs['Distortion'].default_value = 0.35
     links.new(geom.outputs['Position'], n_macro.inputs['Vector'])
     links.new(n_in.outputs["Macro_Scale"], n_macro.inputs['Scale'])
 
-    # 2) Domain-warped Meso irregular rock slabs (mild isotropic-oblique warp, ZERO Wave BANDS!)
+    # 2) Domain-warped 3D coordinates (mild oblique dip, NEVER horizontal stripes!)
     map_oblique = nodes.new('ShaderNodeMapping')
-    map_oblique.location = (-1220, 120)
-    # Mild 1.35x oblique tilt following cliff dip — NEVER 3.8x horizontal stripes!
-    map_oblique.inputs['Rotation'].default_value = (math.radians(18.0), math.radians(26.0), math.radians(22.0))
-    map_oblique.inputs['Scale'].default_value = (1.0, 1.15, 1.35)
+    map_oblique.location = (-1320, 120)
+    map_oblique.inputs['Rotation'].default_value = (math.radians(16.0), math.radians(24.0), math.radians(18.0))
+    map_oblique.inputs['Scale'].default_value = (1.0, 1.12, 1.25)
     links.new(geom.outputs['Position'], map_oblique.inputs['Vector'])
 
     n_warp = nodes.new('ShaderNodeTexNoise')
-    n_warp.location = (-1000, -80)
-    n_warp.inputs['Scale'].default_value = 0.09
-    n_warp.inputs['Detail'].default_value = 3.0
+    n_warp.location = (-1100, -80)
+    n_warp.inputs['Scale'].default_value = 0.08
+    n_warp.inputs['Detail'].default_value = 3.5
     n_warp.inputs['Roughness'].default_value = 0.55
     links.new(map_oblique.outputs['Vector'], n_warp.inputs['Vector'])
 
     mix_warp = nodes.new('ShaderNodeMix')
     mix_warp.data_type = 'VECTOR'
-    mix_warp.location = (-800, 100)
-    mix_warp.inputs['Factor'].default_value = 0.35
+    mix_warp.location = (-900, 100)
+    mix_warp.inputs['Factor'].default_value = 0.38
     links.new(map_oblique.outputs['Vector'], mix_warp.inputs['A'])
     links.new(n_warp.outputs['Color'], mix_warp.inputs['B'])
 
-    n_meso = nodes.new('ShaderNodeTexNoise')
-    n_meso.location = (-580, 160)
-    n_meso.inputs['Detail'].default_value = 5.5
-    n_meso.inputs['Roughness'].default_value = 0.56
-    n_meso.inputs['Distortion'].default_value = 0.45
-    links.new(mix_warp.outputs['Result'], n_meso.inputs['Vector'])
-    links.new(n_in.outputs["Meso_Scale"], n_meso.inputs['Scale'])
+    # Large irregular rock-plate blocks (Smooth-F1 Voronoi -> broad painterly/geological facets, NO cobbles!)
+    n_plates = nodes.new('ShaderNodeTexVoronoi')
+    n_plates.feature = 'SMOOTH_F1'
+    n_plates.location = (-660, 260)
+    n_plates.inputs['Smoothness'].default_value = 0.22
+    n_plates.inputs['Randomness'].default_value = 0.92
+    links.new(mix_warp.outputs['Result'], n_plates.inputs['Vector'])
+    links.new(n_in.outputs["Plate_Scale"], n_plates.inputs['Scale'])
 
-    # Facet-orientation tonal contrast (different cliff plane angles catch subtly different weathering!)
+    # Meso irregular weathered rock breakup
+    n_meso = nodes.new('ShaderNodeTexNoise')
+    n_meso.location = (-660, 20)
+    n_meso.inputs['Scale'].default_value = 0.22
+    n_meso.inputs['Detail'].default_value = 5.5
+    n_meso.inputs['Roughness'].default_value = 0.58
+    n_meso.inputs['Distortion'].default_value = 0.40
+    links.new(mix_warp.outputs['Result'], n_meso.inputs['Vector'])
+
+    # Blend broad rock plates with meso breakup
+    mix_pm = nodes.new('ShaderNodeMix')
+    mix_pm.data_type = 'FLOAT'
+    mix_pm.location = (-440, 180)
+    mix_pm.inputs['Factor'].default_value = 0.45
+    links.new(n_plates.outputs['Distance'], mix_pm.inputs['A'])
+    links.new(n_meso.outputs['Fac'], mix_pm.inputs['B'])
+
+    # Facet-orientation tonal contrast (dot with sun/sky key axis gives bold readable rock planes!)
     sep_n = nodes.new('ShaderNodeSeparateXYZ')
-    sep_n.location = (-1150, -340)
+    sep_n.location = (-1250, -360)
     links.new(geom.outputs['Normal'], sep_n.inputs['Vector'])
 
-    # Aspect term: dot(Normal, (0.55, -0.45, 0.70)) -> highlights upward/sunward rock planes cleanly
     dot_aspect = nodes.new('ShaderNodeVectorMath')
     dot_aspect.operation = 'DOT_PRODUCT'
-    dot_aspect.location = (-900, 320)
+    dot_aspect.location = (-900, 340)
     links.new(geom.outputs['Normal'], dot_aspect.inputs[0])
-    dot_aspect.inputs[1].default_value = (0.55, -0.45, 0.70)
+    dot_aspect.inputs[1].default_value = (0.58, -0.42, 0.70)
 
     map_aspect = nodes.new('ShaderNodeMapRange')
     map_aspect.clamp = True
-    map_aspect.location = (-700, 320)
-    map_aspect.inputs['From Min'].default_value = -0.35
+    map_aspect.location = (-680, 420)
+    map_aspect.inputs['From Min'].default_value = -0.30
     map_aspect.inputs['From Max'].default_value = 0.85
     links.new(dot_aspect.outputs['Value'], map_aspect.inputs['Value'])
 
-    mix_facet_meso = nodes.new('ShaderNodeMix')
-    mix_facet_meso.data_type = 'FLOAT'
-    mix_facet_meso.location = (-360, 220)
-    links.new(n_in.outputs["Facet_Contrast"], mix_facet_meso.inputs['Factor'])
-    links.new(n_meso.outputs['Fac'], mix_facet_meso.inputs['A'])
-    links.new(map_aspect.outputs['Result'], mix_facet_meso.inputs['B'])
+    mix_facet = nodes.new('ShaderNodeMix')
+    mix_facet.data_type = 'FLOAT'
+    mix_facet.location = (-240, 220)
+    links.new(n_in.outputs["Facet_Contrast"], mix_facet.inputs['Factor'])
+    links.new(mix_pm.outputs['Result'], mix_facet.inputs['A'])
+    links.new(map_aspect.outputs['Result'], mix_facet.inputs['B'])
 
-    ramp_slab = nodes.new('ShaderNodeValToRGB')
-    ramp_slab.location = (-160, 220)
-    set_ramp(ramp_slab.color_ramp, [
-        (0.25, (0.0, 0.0, 0.0, 1.0)),
-        (0.55, (0.52, 0.52, 0.52, 1.0)),
+    # Smooth ramp (realistic-stylized A/B) vs Stepped painterly ramp (Genshin Style C!)
+    ramp_smooth = nodes.new('ShaderNodeValToRGB')
+    ramp_smooth.location = (-40, 280)
+    set_ramp(ramp_smooth.color_ramp, [
+        (0.22, (0.0, 0.0, 0.0, 1.0)),
+        (0.52, (0.52, 0.52, 0.52, 1.0)),
         (0.82, (1.0, 1.0, 1.0, 1.0)),
     ])
-    links.new(mix_facet_meso.outputs['Result'], ramp_slab.inputs['Fac'])
+    links.new(mix_facet.outputs['Result'], ramp_smooth.inputs['Fac'])
 
-    # 3) Localized sparse fractures (Voronoi DISTANCE_TO_EDGE strictly masked to sparse fault pockets!)
+    ramp_painterly = nodes.new('ShaderNodeValToRGB')
+    ramp_painterly.location = (-40, 60)
+    set_ramp(ramp_painterly.color_ramp, [
+        (0.28, (0.05, 0.05, 0.05, 1.0)),
+        (0.36, (0.48, 0.48, 0.48, 1.0)),
+        (0.62, (0.54, 0.54, 0.54, 1.0)),
+        (0.70, (0.96, 0.96, 0.96, 1.0)),
+    ])
+    links.new(mix_facet.outputs['Result'], ramp_painterly.inputs['Fac'])
+
+    mix_style_val = nodes.new('ShaderNodeMix')
+    mix_style_val.data_type = 'FLOAT'
+    mix_style_val.location = (180, 220)
+    links.new(n_in.outputs["Painterly_Blend"], mix_style_val.inputs['Factor'])
+    links.new(ramp_smooth.outputs['Color'], mix_style_val.inputs['A'])
+    links.new(ramp_painterly.outputs['Color'], mix_style_val.inputs['B'])
+
+    # 3) Localized sparse geological fractures (masked strictly to fault pockets!)
     n_vor = nodes.new('ShaderNodeTexVoronoi')
     n_vor.feature = 'DISTANCE_TO_EDGE'
-    n_vor.location = (-580, -120)
-    n_vor.inputs['Scale'].default_value = 0.14
+    n_vor.location = (-660, -180)
+    n_vor.inputs['Scale'].default_value = 0.13
     n_vor.inputs['Randomness'].default_value = 0.96
     links.new(mix_warp.outputs['Result'], n_vor.inputs['Vector'])
 
     ramp_crk_raw = nodes.new('ShaderNodeValToRGB')
-    ramp_crk_raw.location = (-360, -120)
+    ramp_crk_raw.location = (-420, -180)
     set_ramp(ramp_crk_raw.color_ramp, [
-        (0.0, (0.9, 0.9, 0.9, 1.0)),
-        (0.018, (0.0, 0.0, 0.0, 1.0)),
+        (0.0, (0.92, 0.92, 0.92, 1.0)),
+        (0.020, (0.0, 0.0, 0.0, 1.0)),
     ])
     links.new(n_vor.outputs['Distance'], ramp_crk_raw.inputs['Fac'])
 
     ramp_crk_mask = nodes.new('ShaderNodeValToRGB')
-    ramp_crk_mask.location = (-360, -300)
+    ramp_crk_mask.location = (-420, -340)
     set_ramp(ramp_crk_mask.color_ramp, [
-        (0.54, (0.0, 0.0, 0.0, 1.0)),  # Sparse fault zones ONLY!
+        (0.52, (0.0, 0.0, 0.0, 1.0)),
         (0.74, (1.0, 1.0, 1.0, 1.0)),
     ])
     links.new(n_macro.outputs['Fac'], ramp_crk_mask.inputs['Fac'])
 
     mul_crk1 = nodes.new('ShaderNodeMath')
     mul_crk1.operation = 'MULTIPLY'
-    mul_crk1.location = (-140, -160)
+    mul_crk1.location = (-180, -200)
     links.new(ramp_crk_raw.outputs['Color'], mul_crk1.inputs[0])
     links.new(ramp_crk_mask.outputs['Color'], mul_crk1.inputs[1])
 
     mul_crk = nodes.new('ShaderNodeMath')
     mul_crk.operation = 'MULTIPLY'
-    mul_crk.location = (40, -160)
+    mul_crk.location = (0, -200)
     links.new(mul_crk1.outputs[0], mul_crk.inputs[0])
     links.new(n_in.outputs["Crack_Amount"], mul_crk.inputs[1])
 
-    # 4) Subtle weathering micro-grain (controllable by Micro_Detail_Weight for Style C painterly!)
+    # 4) Subtle weathering micro-grain (suppressed in Style C painterly!)
     n_micro = nodes.new('ShaderNodeTexNoise')
-    n_micro.location = (-580, -440)
-    n_micro.inputs['Scale'].default_value = 1.4
+    n_micro.location = (-660, -460)
+    n_micro.inputs['Scale'].default_value = 1.6
     n_micro.inputs['Detail'].default_value = 4.5
     n_micro.inputs['Roughness'].default_value = 0.58
     links.new(mix_warp.outputs['Result'], n_micro.inputs['Vector'])
@@ -232,10 +284,10 @@ def build_ng_rock_v2a1():
     ao = nodes.new('ShaderNodeAmbientOcclusion')
     ao.samples = 1
     ao.inputs['Distance'].default_value = 2.8
-    ao.location = (-580, 480)
+    ao.location = (-660, 560)
 
     ramp_ao = nodes.new('ShaderNodeValToRGB')
-    ramp_ao.location = (-360, 480)
+    ramp_ao.location = (-420, 560)
     set_ramp(ramp_ao.color_ramp, [
         (0.24, (1.0, 1.0, 1.0, 1.0)),
         (0.84, (0.0, 0.0, 0.0, 1.0)),
@@ -243,33 +295,54 @@ def build_ng_rock_v2a1():
     links.new(ao.outputs['AO'], ramp_ao.inputs['Fac'])
 
     ramp_pt = nodes.new('ShaderNodeValToRGB')
-    ramp_pt.location = (-580, 680)
+    ramp_pt.location = (-660, 740)
     set_ramp(ramp_pt.color_ramp, [
-        (0.50, (0.0, 0.0, 0.0, 1.0)),
-        (0.58, (0.75, 0.75, 0.75, 1.0)),
+        (0.505, (0.0, 0.0, 0.0, 1.0)),
+        (0.58, (0.85, 0.85, 0.85, 1.0)),
     ])
     links.new(geom.outputs['Pointiness'], ramp_pt.inputs['Fac'])
 
-    # --- Color Assembly ---
-    mix_slab = nodes.new('ShaderNodeMix')
-    mix_slab.data_type = 'RGBA'
-    mix_slab.location = (80, 220)
-    links.new(ramp_slab.outputs['Color'], mix_slab.inputs['Factor'])
-    links.new(n_in.outputs["Color_Mid_Rock"], mix_slab.inputs['A'])
-    links.new(n_in.outputs["Color_Light_Weathered"], mix_slab.inputs['B'])
+    # --- 3-Tone Rich Color Assembly (Shadow Plane -> Mid Rock -> Light Weathered) ---
+    map_low = nodes.new('ShaderNodeMapRange')
+    map_low.clamp = True
+    map_low.location = (340, 320)
+    map_low.inputs['From Min'].default_value = 0.0
+    map_low.inputs['From Max'].default_value = 0.52
+    links.new(mix_style_val.outputs['Result'], map_low.inputs['Value'])
 
-    # Macro warm-grey/mineral rock-mass variation (breaks monochrome blue!)
+    map_hi = nodes.new('ShaderNodeMapRange')
+    map_hi.clamp = True
+    map_hi.location = (340, 140)
+    map_hi.inputs['From Min'].default_value = 0.48
+    map_hi.inputs['From Max'].default_value = 1.0
+    links.new(mix_style_val.outputs['Result'], map_hi.inputs['Value'])
+
+    mix_col1 = nodes.new('ShaderNodeMix')
+    mix_col1.data_type = 'RGBA'
+    mix_col1.location = (520, 300)
+    links.new(map_low.outputs['Result'], mix_col1.inputs['Factor'])
+    links.new(n_in.outputs["Color_Shadow_Plane"], mix_col1.inputs['A'])
+    links.new(n_in.outputs["Color_Mid_Rock"], mix_col1.inputs['B'])
+
+    mix_col2 = nodes.new('ShaderNodeMix')
+    mix_col2.data_type = 'RGBA'
+    mix_col2.location = (680, 260)
+    links.new(map_hi.outputs['Result'], mix_col2.inputs['Factor'])
+    links.new(mix_col1.outputs['Result'], mix_col2.inputs['A'])
+    links.new(n_in.outputs["Color_Light_Weathered"], mix_col2.inputs['B'])
+
+    # Macro warm mineral variation
     mul_mac = nodes.new('ShaderNodeMath')
     mul_mac.operation = 'MULTIPLY'
-    mul_mac.location = (80, 400)
+    mul_mac.location = (520, 480)
     links.new(n_macro.outputs['Fac'], mul_mac.inputs[0])
     links.new(n_in.outputs["Macro_Variation"], mul_mac.inputs[1])
 
     mix_mac = nodes.new('ShaderNodeMix')
     mix_mac.data_type = 'RGBA'
-    mix_mac.location = (260, 240)
+    mix_mac.location = (840, 320)
     links.new(mul_mac.outputs[0], mix_mac.inputs['Factor'])
-    links.new(mix_slab.outputs['Result'], mix_mac.inputs['A'])
+    links.new(mix_col2.outputs['Result'], mix_mac.inputs['A'])
     links.new(n_in.outputs["Color_Mineral_Warm"], mix_mac.inputs['B'])
 
     # Darken crevices (AO + sparse local cracks)
@@ -287,29 +360,29 @@ def build_ng_rock_v2a1():
 
     mix_crev = nodes.new('ShaderNodeMix')
     mix_crev.data_type = 'RGBA'
-    mix_crev.location = (460, 220)
+    mix_crev.location = (980, 260)
     links.new(mul_crev.outputs[0], mix_crev.inputs['Factor'])
     links.new(mix_mac.outputs['Result'], mix_crev.inputs['A'])
     links.new(n_in.outputs["Color_Dark_Crevice"], mix_crev.inputs['B'])
 
-    # Subtle weathered ridge edge lift
+    # Crisp weathered ridge edge highlight
     mul_pt = nodes.new('ShaderNodeMath')
     mul_pt.operation = 'MULTIPLY'
-    mul_pt.location = (380, 520)
+    mul_pt.location = (700, 560)
     links.new(ramp_pt.outputs['Color'], mul_pt.inputs[0])
-    mul_pt.inputs[1].default_value = 0.22
+    mul_pt.inputs[1].default_value = 0.28
 
     mix_pt = nodes.new('ShaderNodeMix')
     mix_pt.data_type = 'RGBA'
-    mix_pt.location = (620, 240)
+    mix_pt.location = (1120, 260)
     links.new(mul_pt.outputs[0], mix_pt.inputs['Factor'])
     links.new(mix_crev.outputs['Result'], mix_pt.inputs['A'])
     links.new(n_in.outputs["Color_Light_Weathered"], mix_pt.inputs['B'])
 
-    # --- Localized Frost & Residual Snow Dusting (non-uniform, zero white outline!) ---
+    # --- Natural Wind-Broken Frost & Residual Snow Interface ---
     n_frost = nodes.new('ShaderNodeTexNoise')
     n_frost.location = (-360, -640)
-    n_frost.inputs['Scale'].default_value = 0.16
+    n_frost.inputs['Scale'].default_value = 0.14
     n_frost.inputs['Detail'].default_value = 4.5
     n_frost.inputs['Roughness'].default_value = 0.62
     links.new(geom.outputs['Position'], n_frost.inputs['Vector'])
@@ -324,7 +397,7 @@ def build_ng_rock_v2a1():
     mul_f.operation = 'MULTIPLY'
     mul_f.location = (20, -640)
     links.new(sub_f.outputs[0], mul_f.inputs[0])
-    mul_f.inputs[1].default_value = 0.42
+    mul_f.inputs[1].default_value = 0.46
 
     add_fs = nodes.new('ShaderNodeMath')
     add_fs.operation = 'ADD'
@@ -336,7 +409,7 @@ def build_ng_rock_v2a1():
     add_fmax.operation = 'ADD'
     add_fmax.location = (200, -720)
     links.new(n_in.outputs["Frost_Slope_Min"], add_fmax.inputs[0])
-    add_fmax.inputs[1].default_value = 0.28
+    add_fmax.inputs[1].default_value = 0.24
 
     map_frost = nodes.new('ShaderNodeMapRange')
     map_frost.clamp = True
@@ -345,7 +418,6 @@ def build_ng_rock_v2a1():
     links.new(n_in.outputs["Frost_Slope_Min"], map_frost.inputs['From Min'])
     links.new(add_fmax.outputs[0], map_frost.inputs['From Max'])
 
-    # Subtract crevice occlusion so fractures stay visible through frost!
     sub_fc = nodes.new('ShaderNodeMath')
     sub_fc.operation = 'SUBTRACT'
     sub_fc.use_clamp = True
@@ -362,12 +434,12 @@ def build_ng_rock_v2a1():
 
     mix_frost = nodes.new('ShaderNodeMix')
     mix_frost.data_type = 'RGBA'
-    mix_frost.location = (780, 220)
+    mix_frost.location = (940, 60)
     links.new(mul_famt.outputs[0], mix_frost.inputs['Factor'])
     links.new(mix_pt.outputs['Result'], mix_frost.inputs['A'])
-    mix_frost.inputs['B'].default_value = (0.72, 0.77, 0.84, 1.0)  # Clean natural pale frost
+    mix_frost.inputs['B'].default_value = (0.76, 0.80, 0.86, 1.0)
 
-    # --- Roughness Breakup (fractured vs weathered faces) ---
+    # --- Roughness Breakup ---
     map_r = nodes.new('ShaderNodeMapRange')
     map_r.location = (380, -240)
     map_r.inputs['From Min'].default_value = 0.25
@@ -388,9 +460,9 @@ def build_ng_rock_v2a1():
     mix_rf.location = (760, -200)
     links.new(mul_famt.outputs[0], mix_rf.inputs['Factor'])
     links.new(add_r.outputs[0], mix_rf.inputs['A'])
-    mix_rf.inputs['B'].default_value = 0.60
+    mix_rf.inputs['B'].default_value = 0.62
 
-    # --- Bump (Meso rock planes + sparse cracks + controllable micro-weathering) ---
+    # --- Bump (Rock Plates + Sparse Cracks + Controllable Micro) ---
     mul_mic_b = nodes.new('ShaderNodeMath')
     mul_mic_b.operation = 'MULTIPLY'
     mul_mic_b.location = (220, -380)
@@ -402,7 +474,7 @@ def build_ng_rock_v2a1():
     h1.location = (400, -380)
     links.new(mul_crk.outputs[0], h1.inputs[0])
     h1.inputs[1].default_value = -0.65
-    links.new(ramp_slab.outputs['Color'], h1.inputs[2])
+    links.new(mix_style_val.outputs['Result'], h1.inputs[2])
 
     h2 = nodes.new('ShaderNodeMath')
     h2.operation = 'ADD'
@@ -417,7 +489,7 @@ def build_ng_rock_v2a1():
     links.new(h2.outputs[0], bump.inputs['Height'])
 
     bsdf = nodes.new('ShaderNodeBsdfPrincipled')
-    bsdf.location = (960, 80)
+    bsdf.location = (1080, 40)
     bsdf.inputs['Metallic'].default_value = 0.0
     bsdf.inputs['IOR'].default_value = 1.48
     bsdf.inputs['Specular IOR Level'].default_value = 0.34
@@ -442,10 +514,10 @@ def build_ng_far_mountain_v2a1():
 
     add_group_socket(ng, "Color_Shadow_Rock", 'INPUT', 'NodeSocketColor', (0.095, 0.112, 0.145, 1.0))
     add_group_socket(ng, "Color_Lit_Rock", 'INPUT', 'NodeSocketColor', (0.215, 0.228, 0.258, 1.0))
-    add_group_socket(ng, "Color_Far_Snow", 'INPUT', 'NodeSocketColor', (0.76, 0.80, 0.86, 1.0))
-    add_group_socket(ng, "Snow_Coverage", 'INPUT', 'NodeSocketFloat', 0.45, 0.0, 1.0)
+    add_group_socket(ng, "Color_Far_Snow", 'INPUT', 'NodeSocketColor', (0.78, 0.82, 0.87, 1.0))
+    add_group_socket(ng, "Snow_Coverage", 'INPUT', 'NodeSocketFloat', 0.48, 0.0, 1.0)
     add_group_socket(ng, "Roughness_Base", 'INPUT', 'NodeSocketFloat', 0.84, 0.3, 1.0)
-    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.18, 0.0, 1.0)
+    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.16, 0.0, 1.0)
     add_group_socket(ng, "BSDF", 'OUTPUT', 'NodeSocketShader')
 
     n_in = nodes.new('NodeGroupInput')
@@ -456,17 +528,16 @@ def build_ng_far_mountain_v2a1():
     geom = nodes.new('ShaderNodeNewGeometry')
     geom.location = (-1000, 260)
 
-    # Broad non-periodic alpine rock-mass shading (ZERO Wave BANDS, ZERO fine grid!)
     n_broad = nodes.new('ShaderNodeTexNoise')
     n_broad.location = (-740, 260)
-    n_broad.inputs['Scale'].default_value = 0.016
+    n_broad.inputs['Scale'].default_value = 0.015
     n_broad.inputs['Detail'].default_value = 3.0
     n_broad.inputs['Roughness'].default_value = 0.52
     links.new(geom.outputs['Position'], n_broad.inputs['Vector'])
 
     n_soft = nodes.new('ShaderNodeTexNoise')
     n_soft.location = (-740, 20)
-    n_soft.inputs['Scale'].default_value = 0.045
+    n_soft.inputs['Scale'].default_value = 0.042
     n_soft.inputs['Detail'].default_value = 3.5
     n_soft.inputs['Roughness'].default_value = 0.50
     links.new(geom.outputs['Position'], n_soft.inputs['Vector'])
@@ -478,7 +549,6 @@ def build_ng_far_mountain_v2a1():
     links.new(n_in.outputs["Color_Shadow_Rock"], mix_rock.inputs['A'])
     links.new(n_in.outputs["Color_Lit_Rock"], mix_rock.inputs['B'])
 
-    # Gentle, wide-range alpine snow cover driven by height + broad wind noise (NO hard per-triangle Normal.Z checkerboard!)
     sep_p = nodes.new('ShaderNodeSeparateXYZ')
     sep_p.location = (-740, -240)
     links.new(geom.outputs['Position'], sep_p.inputs['Vector'])
@@ -490,7 +560,6 @@ def build_ng_far_mountain_v2a1():
     map_z.inputs['From Max'].default_value = 54.0
     links.new(sep_p.outputs['Z'], map_z.inputs['Value'])
 
-    # Soft wide slope bias (0.30 -> 0.92 so adjacent triangles NEVER pop into checkerboard!)
     sep_n = nodes.new('ShaderNodeSeparateXYZ')
     sep_n.location = (-740, -440)
     links.new(geom.outputs['Normal'], sep_n.inputs['Vector'])
@@ -498,8 +567,8 @@ def build_ng_far_mountain_v2a1():
     map_n = nodes.new('ShaderNodeMapRange')
     map_n.clamp = True
     map_n.location = (-520, -440)
-    map_n.inputs['From Min'].default_value = 0.30
-    map_n.inputs['From Max'].default_value = 0.92
+    map_n.inputs['From Min'].default_value = 0.34
+    map_n.inputs['From Max'].default_value = 0.90
     links.new(sep_n.outputs['Z'], map_n.inputs['Value'])
 
     mul_sn1 = nodes.new('ShaderNodeMath')
@@ -532,7 +601,7 @@ def build_ng_far_mountain_v2a1():
 
     bump = nodes.new('ShaderNodeBump')
     bump.location = (340, -180)
-    bump.inputs['Distance'].default_value = 0.30
+    bump.inputs['Distance'].default_value = 0.25
     links.new(n_in.outputs["Bump_Strength"], bump.inputs['Strength'])
     links.new(n_soft.outputs['Fac'], bump.inputs['Height'])
 
@@ -563,13 +632,13 @@ def build_ng_snow_v2a1():
     add_group_socket(ng, "Wind_Drift_Stretch", 'INPUT', 'NodeSocketFloat', 2.6, 1.0, 6.0)
     add_group_socket(ng, "Color_Lit_Snow", 'INPUT', 'NodeSocketColor', (0.85, 0.88, 0.92, 1.0))
     add_group_socket(ng, "Color_Trough_Tint", 'INPUT', 'NodeSocketColor', (0.64, 0.72, 0.83, 1.0))
-    add_group_socket(ng, "Color_Compacted", 'INPUT', 'NodeSocketColor', (0.66, 0.71, 0.77, 1.0))
+    add_group_socket(ng, "Color_Compacted", 'INPUT', 'NodeSocketColor', (0.64, 0.69, 0.76, 1.0))
     add_group_socket(ng, "Compacted_Factor", 'INPUT', 'NodeSocketFloat', 0.0, 0.0, 1.0)
     add_group_socket(ng, "Roughness_Base", 'INPUT', 'NodeSocketFloat', 0.62, 0.2, 0.95)
     add_group_socket(ng, "Ice_Glaze_Amount", 'INPUT', 'NodeSocketFloat', 0.08, 0.0, 0.5)
     add_group_socket(ng, "SSS_Weight", 'INPUT', 'NodeSocketFloat', 0.14, 0.0, 0.6)
     add_group_socket(ng, "SSS_Scale", 'INPUT', 'NodeSocketFloat', 0.06, 0.01, 0.3)
-    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.26, 0.0, 1.0)
+    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.28, 0.0, 1.0)
     add_group_socket(ng, "BSDF", 'OUTPUT', 'NodeSocketShader')
 
     n_in = nodes.new('NodeGroupInput')
@@ -597,7 +666,6 @@ def build_ng_snow_v2a1():
     links.new(geom.outputs['Position'], map_wind.inputs['Vector'])
     links.new(comb_scl.outputs['Vector'], map_wind.inputs['Scale'])
 
-    # Subtle wind-sculpted snow ripples (sastrugi)
     n_sastrugi = nodes.new('ShaderNodeTexNoise')
     n_sastrugi.location = (-580, 180)
     n_sastrugi.inputs['Scale'].default_value = 1.6
@@ -606,25 +674,22 @@ def build_ng_snow_v2a1():
     n_sastrugi.inputs['Distortion'].default_value = 0.22
     links.new(map_wind.outputs['Vector'], n_sastrugi.inputs['Vector'])
 
-    # Fine clean micro-snow sparkle/roughness variation (never sandy!)
     n_grain = nodes.new('ShaderNodeTexNoise')
     n_grain.location = (-580, -40)
     n_grain.inputs['Scale'].default_value = 12.0
     n_grain.inputs['Detail'].default_value = 3.0
     links.new(geom.outputs['Position'], n_grain.inputs['Vector'])
 
-    # Macro compacted-snow / wind-scoured breakup
     n_macro = nodes.new('ShaderNodeTexNoise')
     n_macro.location = (-580, -260)
     n_macro.inputs['Scale'].default_value = 0.055
     n_macro.inputs['Detail'].default_value = 3.0
     links.new(geom.outputs['Position'], n_macro.inputs['Vector'])
 
-    # Subtle cool trough variation in wind ripples
     ramp_tr = nodes.new('ShaderNodeValToRGB')
     ramp_tr.location = (-300, 380)
     set_ramp(ramp_tr.color_ramp, [
-        (0.24, (0.20, 0.20, 0.20, 1.0)),
+        (0.24, (0.22, 0.22, 0.22, 1.0)),
         (0.62, (0.0, 0.0, 0.0, 1.0)),
     ])
     links.new(n_sastrugi.outputs['Fac'], ramp_tr.inputs['Fac'])
@@ -649,7 +714,6 @@ def build_ng_snow_v2a1():
     links.new(mix_comp.outputs['Result'], mix_tr.inputs['A'])
     links.new(n_in.outputs["Color_Trough_Tint"], mix_tr.inputs['B'])
 
-    # Roughness: clean snow 0.50-0.74, compacted path slightly smoother 0.42-0.56
     map_r = nodes.new('ShaderNodeMapRange')
     map_r.location = (-120, -40)
     map_r.inputs['From Min'].default_value = 0.2
@@ -673,7 +737,6 @@ def build_ng_snow_v2a1():
     sub_cr.inputs[1].default_value = -0.16
     links.new(add_r.outputs[0], sub_cr.inputs[2])
 
-    # Restrained ice glaze only on wind crests
     ramp_ice = nodes.new('ShaderNodeValToRGB')
     ramp_ice.location = (100, -240)
     set_ramp(ramp_ice.color_ramp, [
@@ -688,17 +751,16 @@ def build_ng_snow_v2a1():
     links.new(ramp_ice.outputs['Color'], mul_ice.inputs[0])
     links.new(n_in.outputs["Ice_Glaze_Amount"], mul_ice.inputs[1])
 
-    # Subtle wind-ripple + micro-crystal bump
     h_mix = nodes.new('ShaderNodeMath')
     h_mix.operation = 'MULTIPLY_ADD'
     h_mix.location = (140, -400)
     links.new(n_grain.outputs['Fac'], h_mix.inputs[0])
-    h_mix.inputs[1].default_value = 0.12
+    h_mix.inputs[1].default_value = 0.14
     links.new(n_sastrugi.outputs['Fac'], h_mix.inputs[2])
 
     bump = nodes.new('ShaderNodeBump')
     bump.location = (380, -380)
-    bump.inputs['Distance'].default_value = 0.07
+    bump.inputs['Distance'].default_value = 0.08
     links.new(n_in.outputs["Bump_Strength"], bump.inputs['Strength'])
     links.new(h_mix.outputs[0], bump.inputs['Height'])
 
@@ -722,7 +784,7 @@ def build_ng_snow_v2a1():
 
 
 # ==============================================================================
-# TASK 6: WEATHERED ANCIENT RUIN STONE (NO RIGID BRICK / VORONOI GRID!)
+# TASK 6: WEATHERED ANCIENT RUIN STONE (NO RIGID BRICK / NO MODERN CONCRETE!)
 # ==============================================================================
 def build_ng_ruin_v2a1():
     name = "NG_Dragonspine_RuinStone_V2A1"
@@ -732,15 +794,15 @@ def build_ng_ruin_v2a1():
     nodes = ng.nodes
     links = ng.links
 
-    add_group_socket(ng, "Color_Stone_Dark", 'INPUT', 'NodeSocketColor', (0.042, 0.048, 0.062, 1.0))
-    add_group_socket(ng, "Color_Stone_Mid", 'INPUT', 'NodeSocketColor', (0.095, 0.104, 0.122, 1.0))
-    add_group_socket(ng, "Color_Stone_WarmWear", 'INPUT', 'NodeSocketColor', (0.145, 0.142, 0.140, 1.0))
-    add_group_socket(ng, "Color_Edge_Wear", 'INPUT', 'NodeSocketColor', (0.220, 0.232, 0.258, 1.0))
-    add_group_socket(ng, "Weathering_Var", 'INPUT', 'NodeSocketFloat', 0.55, 0.0, 1.0)
-    add_group_socket(ng, "Wear_Strength", 'INPUT', 'NodeSocketFloat', 0.62, 0.0, 1.0)
-    add_group_socket(ng, "Snow_Dust_Amount", 'INPUT', 'NodeSocketFloat', 0.48, 0.0, 1.0)
+    add_group_socket(ng, "Color_Stone_Dark", 'INPUT', 'NodeSocketColor', (0.036, 0.042, 0.056, 1.0))
+    add_group_socket(ng, "Color_Stone_Mid", 'INPUT', 'NodeSocketColor', (0.082, 0.090, 0.108, 1.0))
+    add_group_socket(ng, "Color_Stone_WarmWear", 'INPUT', 'NodeSocketColor', (0.142, 0.134, 0.122, 1.0))
+    add_group_socket(ng, "Color_Edge_Wear", 'INPUT', 'NodeSocketColor', (0.228, 0.238, 0.260, 1.0))
+    add_group_socket(ng, "Weathering_Var", 'INPUT', 'NodeSocketFloat', 0.62, 0.0, 1.0)
+    add_group_socket(ng, "Wear_Strength", 'INPUT', 'NodeSocketFloat', 0.68, 0.0, 1.0)
+    add_group_socket(ng, "Snow_Dust_Amount", 'INPUT', 'NodeSocketFloat', 0.50, 0.0, 1.0)
     add_group_socket(ng, "Roughness_Base", 'INPUT', 'NodeSocketFloat', 0.80, 0.3, 1.0)
-    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.42, 0.0, 1.2)
+    add_group_socket(ng, "Bump_Strength", 'INPUT', 'NodeSocketFloat', 0.44, 0.0, 1.2)
     add_group_socket(ng, "BSDF", 'OUTPUT', 'NodeSocketShader')
 
     n_in = nodes.new('NodeGroupInput')
@@ -751,46 +813,42 @@ def build_ng_ruin_v2a1():
     geom = nodes.new('ShaderNodeNewGeometry')
     geom.location = (-1250, 300)
 
-    # Organic weathered stone tonal variation (replaces rigid brick grid!)
     n_block = nodes.new('ShaderNodeTexNoise')
     n_block.location = (-900, 220)
-    n_block.inputs['Scale'].default_value = 0.72
-    n_block.inputs['Detail'].default_value = 5.0
-    n_block.inputs['Roughness'].default_value = 0.62
-    n_block.inputs['Distortion'].default_value = 0.35
+    n_block.inputs['Scale'].default_value = 0.68
+    n_block.inputs['Detail'].default_value = 5.5
+    n_block.inputs['Roughness'].default_value = 0.64
+    n_block.inputs['Distortion'].default_value = 0.40
     links.new(geom.outputs['Position'], n_block.inputs['Vector'])
 
-    # Vertical water/frost weathering streaks along pier shafts
     map_strk = nodes.new('ShaderNodeMapping')
     map_strk.location = (-1040, -60)
-    map_strk.inputs['Scale'].default_value = (1.8, 1.8, 0.35)
+    map_strk.inputs['Scale'].default_value = (1.6, 1.6, 0.32)
     links.new(geom.outputs['Position'], map_strk.inputs['Vector'])
 
     n_streak = nodes.new('ShaderNodeTexNoise')
     n_streak.location = (-820, -60)
-    n_streak.inputs['Scale'].default_value = 1.4
+    n_streak.inputs['Scale'].default_value = 1.3
     n_streak.inputs['Detail'].default_value = 6.0
     n_streak.inputs['Roughness'].default_value = 0.65
     links.new(map_strk.outputs['Vector'], n_streak.inputs['Vector'])
 
-    # Fine carved stone grain
     n_grain = nodes.new('ShaderNodeTexNoise')
     n_grain.location = (-820, -300)
-    n_grain.inputs['Scale'].default_value = 5.5
+    n_grain.inputs['Scale'].default_value = 5.2
     n_grain.inputs['Detail'].default_value = 5.0
     n_grain.inputs['Roughness'].default_value = 0.60
     links.new(geom.outputs['Position'], n_grain.inputs['Vector'])
 
-    # Real Geometry AO (crevices/grooves) & Pointiness (chipped/worn stone corners)
     ao = nodes.new('ShaderNodeAmbientOcclusion')
     ao.samples = 1
-    ao.inputs['Distance'].default_value = 1.6
+    ao.inputs['Distance'].default_value = 1.7
     ao.location = (-600, 440)
 
     ramp_ao = nodes.new('ShaderNodeValToRGB')
     ramp_ao.location = (-360, 440)
     set_ramp(ramp_ao.color_ramp, [
-        (0.25, (0.90, 0.90, 0.90, 1.0)),
+        (0.24, (0.92, 0.92, 0.92, 1.0)),
         (0.84, (0.0, 0.0, 0.0, 1.0)),
     ])
     links.new(ao.outputs['AO'], ramp_ao.inputs['Fac'])
@@ -803,7 +861,6 @@ def build_ng_ruin_v2a1():
     ])
     links.new(geom.outputs['Pointiness'], ramp_wear.inputs['Fac'])
 
-    # Base mid stone mixed with subtle warm weathered stone patches
     mul_wv = nodes.new('ShaderNodeMath')
     mul_wv.operation = 'MULTIPLY'
     mul_wv.location = (-400, 200)
@@ -817,12 +874,11 @@ def build_ng_ruin_v2a1():
     links.new(n_in.outputs["Color_Stone_Mid"], mix_var.inputs['A'])
     links.new(n_in.outputs["Color_Stone_WarmWear"], mix_var.inputs['B'])
 
-    # Darken crevices (AO + subtle vertical grime streaks)
     mul_strk = nodes.new('ShaderNodeMath')
     mul_strk.operation = 'MULTIPLY'
     mul_strk.location = (-360, -40)
     links.new(n_streak.outputs['Fac'], mul_strk.inputs[0])
-    mul_strk.inputs[1].default_value = 0.42
+    mul_strk.inputs[1].default_value = 0.45
 
     max_grime = nodes.new('ShaderNodeMath')
     max_grime.operation = 'MAXIMUM'
@@ -837,7 +893,6 @@ def build_ng_ruin_v2a1():
     links.new(mix_var.outputs['Result'], mix_grime.inputs['A'])
     links.new(n_in.outputs["Color_Stone_Dark"], mix_grime.inputs['B'])
 
-    # Chipped edge wear
     mul_wear = nodes.new('ShaderNodeMath')
     mul_wear.operation = 'MULTIPLY'
     mul_wear.location = (120, 480)
@@ -851,7 +906,6 @@ def build_ng_ruin_v2a1():
     links.new(mix_grime.outputs['Result'], mix_wear.inputs['A'])
     links.new(n_in.outputs["Color_Edge_Wear"], mix_wear.inputs['B'])
 
-    # Restrained snow dust strictly on upward-facing horizontal moldings (Normal.Z > 0.76)
     sep_n = nodes.new('ShaderNodeSeparateXYZ')
     sep_n.location = (-200, -520)
     links.new(geom.outputs['Normal'], sep_n.inputs['Vector'])
@@ -881,9 +935,8 @@ def build_ng_ruin_v2a1():
     mix_snow.location = (560, 200)
     links.new(mul_sn2.outputs[0], mix_snow.inputs['Factor'])
     links.new(mix_wear.outputs['Result'], mix_snow.inputs['A'])
-    mix_snow.inputs['B'].default_value = (0.76, 0.81, 0.87, 1.0)
+    mix_snow.inputs['B'].default_value = (0.78, 0.82, 0.88, 1.0)
 
-    # Roughness breakup
     map_r = nodes.new('ShaderNodeMapRange')
     map_r.location = (180, -140)
     map_r.inputs['From Min'].default_value = 0.25
@@ -899,7 +952,6 @@ def build_ng_ruin_v2a1():
     links.new(n_in.outputs["Roughness_Base"], add_r.inputs[0])
     links.new(map_r.outputs['Result'], add_r.inputs[1])
 
-    # Organic weathered stone bump
     h1 = nodes.new('ShaderNodeMath')
     h1.operation = 'MULTIPLY_ADD'
     h1.location = (300, -300)
@@ -930,7 +982,7 @@ def make_mat_preset(mat_name, ng, overrides=None, viewport_color=(0.5, 0.52, 0.5
     mat = bpy.data.materials.get(mat_name)
     if mat is None:
         mat = bpy.data.materials.new(mat_name)
-    mat.use_fake_user = True  # Preserve all A / B / C presets inside .blend!
+    mat.use_fake_user = True
     mat.diffuse_color = viewport_color
     nt = mat.node_tree
     nt.nodes.clear()
@@ -955,7 +1007,6 @@ def assign_material(obj, mat):
 
 
 def apply_style_preset(style_tag):
-    """Switches the entire canyon scene to Style_A, Style_B, or Style_C cleanly."""
     mat_rock = bpy.data.materials[f"MAT_{style_tag}_Rock_Primary"]
     mat_far = bpy.data.materials[f"MAT_{style_tag}_Rock_Far"]
     mat_snow = bpy.data.materials[f"MAT_{style_tag}_Snow_Volumetric"]
@@ -982,16 +1033,12 @@ def apply_style_preset(style_tag):
             assign_material(obj, mat_rock)
 
 
-# ==============================================================================
-# TASK 4: CALIBRATED LIGHTING (WARM-NEUTRAL SUN + COLD ALPINE SKY, ZERO BLUE FILTER!)
-# ==============================================================================
 def setup_calibrated_lighting(scene):
     col_light = get_or_create_collection("10_Stage2A1_Lighting")
     for obj in list(bpy.data.objects):
         if obj.type == 'LIGHT':
             bpy.data.objects.remove(obj, do_unlink=True)
 
-    # Natural high-alpine sky: pale neutral-blue horizon -> crisp cold alpine zenith
     world = scene.world
     if world is None:
         world = bpy.data.worlds.new("World_Dragonspine_V2A1")
@@ -1008,10 +1055,10 @@ def setup_calibrated_lighting(scene):
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     ramp.location = (-380, 0)
     set_ramp(ramp.color_ramp, [
-        (0.00, (0.45, 0.50, 0.58, 1.0)),   # Neutral-cool ground bounce
-        (0.46, (0.64, 0.72, 0.82, 1.0)),   # Pale clear alpine horizon
-        (0.70, (0.44, 0.56, 0.74, 1.0)),   # Restrained cold alpine mid-sky
-        (1.00, (0.30, 0.44, 0.65, 1.0)),   # Clean cold zenith (gives natural blue shadows!)
+        (0.00, (0.44, 0.50, 0.58, 1.0)),
+        (0.46, (0.64, 0.72, 0.82, 1.0)),
+        (0.70, (0.43, 0.55, 0.74, 1.0)),
+        (1.00, (0.28, 0.42, 0.64, 1.0)),
     ])
     nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
 
@@ -1024,20 +1071,18 @@ def setup_calibrated_lighting(scene):
     wout.location = (180, 0)
     nt.links.new(bg.outputs['Background'], wout.inputs['Surface'])
 
-    # Warm-neutral winter directional sun (creates natural warm-lit vs cool-shadow contrast!)
     sun_data = bpy.data.lights.new("SUN_Alpine_Key_V2A1", type='SUN')
-    sun_data.energy = 3.15
-    sun_data.color = (1.00, 0.96, 0.90)
+    sun_data.energy = 3.20
+    sun_data.color = (1.00, 0.96, 0.89)
     sun_data.angle = math.radians(6.5)
     sun_obj = bpy.data.objects.new("SUN_Alpine_Key_V2A1", sun_data)
     sun_obj.rotation_euler = Euler((math.radians(58.0), math.radians(14.0), math.radians(-50.0)), 'XYZ')
     link_obj(sun_obj, col_light)
 
-    # Gentle, desaturated alpine aerial perspective (Mist pass capped at 0.26 — NEVER thick fog!)
     scene.view_layers[0].use_pass_mist = True
     world.mist_settings.use_mist = True
-    world.mist_settings.start = 78.0
-    world.mist_settings.depth = 400.0
+    world.mist_settings.start = 82.0
+    world.mist_settings.depth = 420.0
     world.mist_settings.falloff = 'QUADRATIC'
 
     comp_name = "COMP_Stage2A1_AerialPerspective"
@@ -1056,7 +1101,7 @@ def setup_calibrated_lighting(scene):
     mul_mist.use_clamp = True
     mul_mist.location = (-220, -140)
     clinks.new(rl.outputs['Mist'], mul_mist.inputs[0])
-    mul_mist.inputs[1].default_value = 0.26
+    mul_mist.inputs[1].default_value = 0.25
 
     mix_mist = cnodes.new('ShaderNodeMix')
     mix_mist.data_type = 'RGBA'
@@ -1097,7 +1142,6 @@ def add_stage_2a1_cameras():
         link_obj(cobj, col_cam)
         return cobj
 
-    # Keep CAM_Panorama, CAM_RefMatch & CAM_FarRidge from 1.6E untouched for exact before/after!
     add_cam("CAM_Rock_Material", loc=(6.0, 32.0, 22.0), target=(-26.0, 56.0, 26.0), lens=38.0)
     add_cam("CAM_Snow_Material", loc=(-4.0, 12.0, 18.2), target=(10.0, 48.0, 13.5), lens=36.0)
     add_cam("CAM_SnowRock_Interface", loc=(3.5, 44.0, 21.5), target=(14.5, 84.0, 14.5), lens=38.0)
@@ -1108,137 +1152,152 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=BASE_BLEND)
     scene = bpy.context.scene
 
-    # Build 4 rebuilt reusable node groups
+    # Non-destructive Angle-Based Smooth Shading (34 deg) on far peaks & primary cliffs!
+    # Eliminates BG1 triangle checkerboard & low-poly look while keeping every alpine ridge sharp!
+    for nm, ang in (
+        ("GEO_Far_BG1_Escarpment", 34.0),
+        ("GEO_Far_BG2_TiltedMassif", 34.0),
+        ("GEO_Far_BG3_FarRightPeak", 34.0),
+        ("GEO_Left_Mountain_Massif", 32.0),
+        ("GEO_Right_Cliff_Massif", 32.0),
+        ("GEO_Midground_Stepped_Outcrop", 32.0),
+        ("GEO_B_Right_Shoulder_03", 32.0),
+    ):
+        apply_angle_smooth_shading(bpy.data.objects.get(nm), split_angle_deg=ang)
+
     ng_rock = build_ng_rock_v2a1()
     ng_far = build_ng_far_mountain_v2a1()
     ng_snow = build_ng_snow_v2a1()
     ng_ruin = build_ng_ruin_v2a1()
 
     # ==========================================================================
-    # TASK 7: THREE SWITCHABLE MATERIAL STYLE PRESETS (STYLE A / STYLE B / STYLE C)
+    # THREE CLEARLY DIFFERENTIATED, HIGH-CRAFT SWITCHABLE MATERIAL PRESETS
     # ==========================================================================
     presets = {
         "StyleA": {
-            "desc": "冷灰蓝风格化岩石，低饱和度，强调结构 (Cold grey-blue stylized rock, low saturation, structural)",
+            "desc": "方案 A：冷灰蓝风格化岩石（低饱和冷灰蓝，硬朗高寒结构与克制裂隙）",
             "rock": {
-                "Macro_Scale": 0.034, "Meso_Scale": 0.16,
-                "Color_Dark_Crevice": (0.042, 0.052, 0.072, 1.0),
-                "Color_Mid_Rock": (0.118, 0.135, 0.172, 1.0),
-                "Color_Light_Weathered": (0.210, 0.232, 0.272, 1.0),
-                "Color_Mineral_Warm": (0.172, 0.178, 0.198, 1.0),
-                "Macro_Variation": 0.36, "Facet_Contrast": 0.44,
-                "Crevice_Depth": 0.66, "Crack_Amount": 0.42, "Micro_Detail_Weight": 0.34,
-                "Frost_Amount": 0.54, "Frost_Slope_Min": 0.62, "Roughness_Base": 0.76, "Bump_Strength": 0.54,
+                "Macro_Scale": 0.036, "Plate_Scale": 0.11,
+                "Color_Dark_Crevice": (0.035, 0.044, 0.066, 1.0),
+                "Color_Shadow_Plane": (0.075, 0.092, 0.128, 1.0),
+                "Color_Mid_Rock": (0.132, 0.152, 0.195, 1.0),
+                "Color_Light_Weathered": (0.242, 0.268, 0.318, 1.0),
+                "Color_Mineral_Warm": (0.180, 0.190, 0.215, 1.0),
+                "Macro_Variation": 0.38, "Facet_Contrast": 0.46, "Painterly_Blend": 0.15,
+                "Crevice_Depth": 0.68, "Crack_Amount": 0.42, "Micro_Detail_Weight": 0.36,
+                "Frost_Amount": 0.56, "Frost_Slope_Min": 0.60, "Roughness_Base": 0.76, "Bump_Strength": 0.54,
             },
             "far": {
-                "Color_Shadow_Rock": (0.095, 0.115, 0.155, 1.0),
-                "Color_Lit_Rock": (0.205, 0.228, 0.268, 1.0),
-                "Color_Far_Snow": (0.78, 0.82, 0.88, 1.0),
-                "Snow_Coverage": 0.46, "Roughness_Base": 0.84, "Bump_Strength": 0.18,
+                "Color_Shadow_Rock": (0.088, 0.108, 0.148, 1.0),
+                "Color_Lit_Rock": (0.205, 0.230, 0.275, 1.0),
+                "Color_Far_Snow": (0.78, 0.83, 0.89, 1.0),
+                "Snow_Coverage": 0.48, "Roughness_Base": 0.84, "Bump_Strength": 0.16,
             },
             "snow": {
                 "Color_Lit_Snow": (0.84, 0.88, 0.93, 1.0),
-                "Color_Trough_Tint": (0.62, 0.72, 0.84, 1.0),
-                "Color_Compacted": (0.64, 0.71, 0.79, 1.0),
+                "Color_Trough_Tint": (0.60, 0.71, 0.84, 1.0),
+                "Color_Compacted": (0.62, 0.70, 0.79, 1.0),
                 "Compacted_Factor": 0.0, "Roughness_Base": 0.62, "Ice_Glaze_Amount": 0.09,
-                "SSS_Weight": 0.15, "SSS_Scale": 0.06, "Bump_Strength": 0.26,
+                "SSS_Weight": 0.15, "SSS_Scale": 0.06, "Bump_Strength": 0.28,
             },
             "road": {
                 "Color_Lit_Snow": (0.83, 0.87, 0.92, 1.0),
-                "Color_Trough_Tint": (0.60, 0.69, 0.80, 1.0),
-                "Color_Compacted": (0.58, 0.64, 0.72, 1.0),
-                "Compacted_Factor": 0.62, "Roughness_Base": 0.52, "Ice_Glaze_Amount": 0.11,
+                "Color_Trough_Tint": (0.58, 0.68, 0.80, 1.0),
+                "Color_Compacted": (0.56, 0.63, 0.72, 1.0),
+                "Compacted_Factor": 0.64, "Roughness_Base": 0.52, "Ice_Glaze_Amount": 0.11,
                 "SSS_Weight": 0.12, "SSS_Scale": 0.05, "Bump_Strength": 0.22,
             },
             "ruin": {
-                "Color_Stone_Dark": (0.036, 0.044, 0.058, 1.0),
-                "Color_Stone_Mid": (0.082, 0.094, 0.115, 1.0),
-                "Color_Stone_WarmWear": (0.125, 0.130, 0.138, 1.0),
-                "Color_Edge_Wear": (0.200, 0.218, 0.248, 1.0),
-                "Weathering_Var": 0.52, "Wear_Strength": 0.62, "Snow_Dust_Amount": 0.50,
-                "Roughness_Base": 0.78, "Bump_Strength": 0.44,
+                "Color_Stone_Dark": (0.032, 0.040, 0.056, 1.0),
+                "Color_Stone_Mid": (0.074, 0.086, 0.110, 1.0),
+                "Color_Stone_WarmWear": (0.120, 0.125, 0.136, 1.0),
+                "Color_Edge_Wear": (0.208, 0.228, 0.258, 1.0),
+                "Weathering_Var": 0.56, "Wear_Strength": 0.66, "Snow_Dust_Amount": 0.52,
+                "Roughness_Base": 0.78, "Bump_Strength": 0.46,
             },
         },
         "StyleB": {
-            "desc": "中性岩灰与冷蓝阴影结合，强调自然冷暖变化 (Neutral stone-grey + cold alpine shadows, natural warm/cool)",
+            "desc": "方案 B：自然冷暖对比（中性石灰色岩体 + 微暖受光矿脉 + 冷蓝阴影）",
             "rock": {
-                "Macro_Scale": 0.030, "Meso_Scale": 0.15,
-                "Color_Dark_Crevice": (0.048, 0.052, 0.062, 1.0),
-                "Color_Mid_Rock": (0.148, 0.150, 0.158, 1.0),
-                "Color_Light_Weathered": (0.252, 0.250, 0.252, 1.0),
-                "Color_Mineral_Warm": (0.232, 0.214, 0.196, 1.0),
-                "Macro_Variation": 0.48, "Facet_Contrast": 0.36,
-                "Crevice_Depth": 0.58, "Crack_Amount": 0.36, "Micro_Detail_Weight": 0.34,
-                "Frost_Amount": 0.50, "Frost_Slope_Min": 0.63, "Roughness_Base": 0.80, "Bump_Strength": 0.46,
+                "Macro_Scale": 0.032, "Plate_Scale": 0.10,
+                "Color_Dark_Crevice": (0.044, 0.048, 0.058, 1.0),
+                "Color_Shadow_Plane": (0.096, 0.102, 0.114, 1.0),
+                "Color_Mid_Rock": (0.175, 0.174, 0.174, 1.0),
+                "Color_Light_Weathered": (0.295, 0.286, 0.275, 1.0),
+                "Color_Mineral_Warm": (0.268, 0.236, 0.205, 1.0),
+                "Macro_Variation": 0.54, "Facet_Contrast": 0.42, "Painterly_Blend": 0.10,
+                "Crevice_Depth": 0.60, "Crack_Amount": 0.36, "Micro_Detail_Weight": 0.34,
+                "Frost_Amount": 0.52, "Frost_Slope_Min": 0.62, "Roughness_Base": 0.80, "Bump_Strength": 0.48,
             },
             "far": {
-                "Color_Shadow_Rock": (0.112, 0.120, 0.138, 1.0),
-                "Color_Lit_Rock": (0.235, 0.238, 0.248, 1.0),
-                "Color_Far_Snow": (0.80, 0.83, 0.87, 1.0),
-                "Snow_Coverage": 0.44, "Roughness_Base": 0.85, "Bump_Strength": 0.16,
+                "Color_Shadow_Rock": (0.110, 0.118, 0.134, 1.0),
+                "Color_Lit_Rock": (0.245, 0.244, 0.246, 1.0),
+                "Color_Far_Snow": (0.81, 0.84, 0.88, 1.0),
+                "Snow_Coverage": 0.46, "Roughness_Base": 0.85, "Bump_Strength": 0.15,
             },
             "snow": {
-                "Color_Lit_Snow": (0.86, 0.88, 0.91, 1.0),
-                "Color_Trough_Tint": (0.66, 0.73, 0.82, 1.0),
-                "Color_Compacted": (0.68, 0.72, 0.77, 1.0),
+                "Color_Lit_Snow": (0.87, 0.89, 0.91, 1.0),
+                "Color_Trough_Tint": (0.65, 0.72, 0.82, 1.0),
+                "Color_Compacted": (0.67, 0.70, 0.75, 1.0),
                 "Compacted_Factor": 0.0, "Roughness_Base": 0.62, "Ice_Glaze_Amount": 0.07,
-                "SSS_Weight": 0.13, "SSS_Scale": 0.06, "Bump_Strength": 0.26,
+                "SSS_Weight": 0.13, "SSS_Scale": 0.06, "Bump_Strength": 0.28,
             },
             "road": {
-                "Color_Lit_Snow": (0.85, 0.87, 0.90, 1.0),
-                "Color_Trough_Tint": (0.64, 0.70, 0.78, 1.0),
-                "Color_Compacted": (0.60, 0.62, 0.66, 1.0),
-                "Compacted_Factor": 0.66, "Roughness_Base": 0.52, "Ice_Glaze_Amount": 0.09,
+                "Color_Lit_Snow": (0.86, 0.88, 0.90, 1.0),
+                "Color_Trough_Tint": (0.63, 0.69, 0.78, 1.0),
+                "Color_Compacted": (0.58, 0.60, 0.64, 1.0),
+                "Compacted_Factor": 0.68, "Roughness_Base": 0.52, "Ice_Glaze_Amount": 0.09,
                 "SSS_Weight": 0.10, "SSS_Scale": 0.05, "Bump_Strength": 0.22,
             },
             "ruin": {
-                "Color_Stone_Dark": (0.042, 0.045, 0.054, 1.0),
-                "Color_Stone_Mid": (0.096, 0.098, 0.106, 1.0),
-                "Color_Stone_WarmWear": (0.158, 0.148, 0.136, 1.0),
-                "Color_Edge_Wear": (0.232, 0.230, 0.234, 1.0),
-                "Weathering_Var": 0.58, "Wear_Strength": 0.62, "Snow_Dust_Amount": 0.46,
-                "Roughness_Base": 0.80, "Bump_Strength": 0.42,
+                "Color_Stone_Dark": (0.040, 0.042, 0.050, 1.0),
+                "Color_Stone_Mid": (0.094, 0.094, 0.100, 1.0),
+                "Color_Stone_WarmWear": (0.168, 0.152, 0.134, 1.0),
+                "Color_Edge_Wear": (0.242, 0.236, 0.232, 1.0),
+                "Weathering_Var": 0.64, "Wear_Strength": 0.66, "Snow_Dust_Amount": 0.48,
+                "Roughness_Base": 0.80, "Bump_Strength": 0.44,
             },
         },
         "StyleC": {
-            "desc": "偏游戏手绘质感，强化大色块与清晰岩面，弱化程序化细节 (Game hand-painted stylized, broad clean tonal planes)",
+            "desc": "方案 C：原神式风格化游戏材质（艺术化大色块 + 方案 B 自然冷暖关系 + 清晰岩雪交界）",
             "rock": {
-                "Macro_Scale": 0.022, "Meso_Scale": 0.085,
-                "Color_Dark_Crevice": (0.052, 0.060, 0.082, 1.0),
-                "Color_Mid_Rock": (0.138, 0.152, 0.184, 1.0),
-                "Color_Light_Weathered": (0.245, 0.262, 0.295, 1.0),
-                "Color_Mineral_Warm": (0.205, 0.200, 0.212, 1.0),
-                "Macro_Variation": 0.56, "Facet_Contrast": 0.62,
-                "Crevice_Depth": 0.46, "Crack_Amount": 0.16, "Micro_Detail_Weight": 0.14,
-                "Frost_Amount": 0.58, "Frost_Slope_Min": 0.60, "Roughness_Base": 0.82, "Bump_Strength": 0.24,
+                "Macro_Scale": 0.026, "Plate_Scale": 0.068,
+                "Color_Dark_Crevice": (0.044, 0.050, 0.072, 1.0),
+                "Color_Shadow_Plane": (0.095, 0.108, 0.145, 1.0),
+                "Color_Mid_Rock": (0.172, 0.180, 0.206, 1.0),
+                "Color_Light_Weathered": (0.298, 0.302, 0.312, 1.0),
+                "Color_Mineral_Warm": (0.258, 0.238, 0.222, 1.0),
+                "Macro_Variation": 0.58, "Facet_Contrast": 0.66, "Painterly_Blend": 0.88,
+                "Crevice_Depth": 0.52, "Crack_Amount": 0.18, "Micro_Detail_Weight": 0.10,
+                "Frost_Amount": 0.64, "Frost_Slope_Min": 0.58, "Roughness_Base": 0.82, "Bump_Strength": 0.24,
             },
             "far": {
-                "Color_Shadow_Rock": (0.115, 0.132, 0.168, 1.0),
-                "Color_Lit_Rock": (0.235, 0.252, 0.285, 1.0),
-                "Color_Far_Snow": (0.80, 0.84, 0.89, 1.0),
-                "Snow_Coverage": 0.48, "Roughness_Base": 0.86, "Bump_Strength": 0.10,
+                "Color_Shadow_Rock": (0.112, 0.128, 0.165, 1.0),
+                "Color_Lit_Rock": (0.245, 0.255, 0.278, 1.0),
+                "Color_Far_Snow": (0.82, 0.85, 0.90, 1.0),
+                "Snow_Coverage": 0.52, "Roughness_Base": 0.86, "Bump_Strength": 0.08,
             },
             "snow": {
-                "Color_Lit_Snow": (0.86, 0.89, 0.93, 1.0),
-                "Color_Trough_Tint": (0.65, 0.74, 0.85, 1.0),
-                "Color_Compacted": (0.68, 0.74, 0.82, 1.0),
-                "Compacted_Factor": 0.0, "Roughness_Base": 0.66, "Ice_Glaze_Amount": 0.05,
-                "SSS_Weight": 0.16, "SSS_Scale": 0.07, "Bump_Strength": 0.16,
+                "Color_Lit_Snow": (0.88, 0.90, 0.93, 1.0),
+                "Color_Trough_Tint": (0.64, 0.74, 0.86, 1.0),
+                "Color_Compacted": (0.68, 0.74, 0.81, 1.0),
+                "Compacted_Factor": 0.0, "Roughness_Base": 0.65, "Ice_Glaze_Amount": 0.05,
+                "SSS_Weight": 0.16, "SSS_Scale": 0.07, "Bump_Strength": 0.18,
             },
             "road": {
-                "Color_Lit_Snow": (0.85, 0.88, 0.92, 1.0),
-                "Color_Trough_Tint": (0.64, 0.72, 0.82, 1.0),
-                "Color_Compacted": (0.64, 0.68, 0.74, 1.0),
-                "Compacted_Factor": 0.58, "Roughness_Base": 0.58, "Ice_Glaze_Amount": 0.06,
-                "SSS_Weight": 0.14, "SSS_Scale": 0.06, "Bump_Strength": 0.14,
+                "Color_Lit_Snow": (0.87, 0.89, 0.92, 1.0),
+                "Color_Trough_Tint": (0.63, 0.72, 0.83, 1.0),
+                "Color_Compacted": (0.63, 0.67, 0.73, 1.0),
+                "Compacted_Factor": 0.60, "Roughness_Base": 0.56, "Ice_Glaze_Amount": 0.06,
+                "SSS_Weight": 0.14, "SSS_Scale": 0.06, "Bump_Strength": 0.16,
             },
             "ruin": {
-                "Color_Stone_Dark": (0.044, 0.052, 0.068, 1.0),
-                "Color_Stone_Mid": (0.098, 0.108, 0.128, 1.0),
-                "Color_Stone_WarmWear": (0.148, 0.150, 0.158, 1.0),
-                "Color_Edge_Wear": (0.235, 0.248, 0.272, 1.0),
-                "Weathering_Var": 0.48, "Wear_Strength": 0.58, "Snow_Dust_Amount": 0.52,
-                "Roughness_Base": 0.82, "Bump_Strength": 0.26,
+                "Color_Stone_Dark": (0.038, 0.045, 0.062, 1.0),
+                "Color_Stone_Mid": (0.088, 0.096, 0.118, 1.0),
+                "Color_Stone_WarmWear": (0.155, 0.148, 0.142, 1.0),
+                "Color_Edge_Wear": (0.248, 0.256, 0.274, 1.0),
+                "Weathering_Var": 0.58, "Wear_Strength": 0.66, "Snow_Dust_Amount": 0.54,
+                "Roughness_Base": 0.82, "Bump_Strength": 0.28,
             },
         },
     }
@@ -1250,10 +1309,8 @@ def main():
         make_mat_preset(f"MAT_{tag}_Snow_ValleyRoad", ng_snow, cfg["road"], (0.78, 0.81, 0.85, 1.0))
         make_mat_preset(f"MAT_{tag}_Ruin_Ancient", ng_ruin, cfg["ruin"], (0.24, 0.26, 0.30, 1.0))
 
-    # Activate StyleB as default saved state (all 3 presets preserved via use_fake_user=True!)
-    apply_style_preset("StyleB")
-
-    # Calibrated high-alpine lighting & gentle mist
+    # Activate StyleC as default preview in saved blend (all 3 presets preserved via use_fake_user!)
+    apply_style_preset("StyleC")
     setup_calibrated_lighting(scene)
     add_stage_2a1_cameras()
     scene.camera = bpy.data.objects.get("CAM_RefMatch")
@@ -1264,7 +1321,12 @@ def main():
         "output_blend": os.path.basename(OUT_BLEND),
         "node_groups": [ng_rock.name, ng_far.name, ng_snow.name, ng_ruin.name],
         "presets_saved": list(presets.keys()),
-        "default_active_preset": "StyleB",
+        "default_active_preset": "StyleC",
+        "angle_smooth_objects": [
+            "GEO_Far_BG1_Escarpment", "GEO_Far_BG2_TiltedMassif", "GEO_Far_BG3_FarRightPeak",
+            "GEO_Left_Mountain_Massif", "GEO_Right_Cliff_Massif",
+            "GEO_Midground_Stepped_Outcrop", "GEO_B_Right_Shoulder_03",
+        ],
         "external_textures_count": 0,
         "view_transform": scene.view_settings.view_transform,
         "look": scene.view_settings.look,

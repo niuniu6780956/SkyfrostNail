@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-07  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 2A.1（岩石材质重构与美术风格校准）已彻底移除 2A 周期性横向条纹与远景斑马纹、完成整体冷暖色彩校准及积雪/遗迹微调，并在同一真实峡谷场景下输出 A/B/C 三套可切换材质预设与全部 9 张 1080p 对照图；原版 `verify_snow_physics.py` 继续保持 19 / 19 PASS（`max_hover_gap = 0.0m`），现停驻等待人工选定最终材质风格（未进入阶段 2B）。**
+> **验收状态**：**阶段 2A.1（岩石材质重构与原作美术风格校准，目标 85/100）已完成非周期性岩石重构、独立远景材质、非破坏性按角平滑去棋盘格、整体冷暖色彩校准、A/B/C 三套高区分度风格预设与全部 9 张高采样 1080p 公开图（及本地四宫格原作对照图）；原版 `verify_snow_physics.py` 继续保持 19 / 19 PASS（`max_hover_gap = 0.0m`），现停驻等待人工美术验收与最终风格选择（未进入阶段 2B）。**
 
 ---
 
@@ -104,14 +104,16 @@
 
 ---
 
-## 12. 阶段 2A.1 完成情况（岩石材质重构与美术风格校准 — A/B/C 三套预设）
+## 12. 阶段 2A.1 完成情况（岩石材质重构与原作美术风格校准 — A/B/C 三套预设）
 
-- **状态**：已完成岩石/远景/积雪/遗迹材质重构、三套可切换风格预设（`StyleA / StyleB / StyleC`）与 9 张 1920×1080 真实渲染图，经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`, 135 对自交无漂移），**停驻等待人工选择最终材质风格**。
+- **状态**：已完成 8 项任务（含非破坏性按角平滑彻底消除 `BG1` 棋盘格与低模感、原神式风格化方案 C 结合方案 B 冷暖色彩探索、22–24 采样任务 8 专项检查），经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`, 135 对自交零漂移），**停驻等待人工美术验收与最终风格选择**。
 - **公开发布交付物（零第三方版权图，零外部缺失贴图）**：
   - `dragonspine_terrain_material_v2a1.blend`（Git LFS 托管，内置 A/B/C 三套预设）
   - `build_terrain_material_v2a1.py` · `render_stage_2a1.py`
   - `STAGE_2A1_REPORT.md` · `renders/stage_2a1/snow_physics_audit_v2a1.json` · `renders/stage_2a1/stage_2a1_presets_metadata.json`
   - 9 张 `1920×1080` 验收图：`Style_A.png` · `Style_B.png` · `Style_C.png` · `Style_ABC_Comparison.png` · `Rock_Before_After.png` · `FarRidge_Before_After.png` · `SnowRock_Interface.png` · `Ruin_Material.png` · `Snow_Material.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_2a1/LocalOnly_RefVsStyleABC_Match.png`
 
 ---
 

@@ -13,7 +13,16 @@
     "StyleB",
     "StyleC"
   ],
-  "default_active_preset": "StyleB",
+  "default_active_preset": "StyleC",
+  "angle_smooth_objects": [
+    "GEO_Far_BG1_Escarpment",
+    "GEO_Far_BG2_TiltedMassif",
+    "GEO_Far_BG3_FarRightPeak",
+    "GEO_Left_Mountain_Massif",
+    "GEO_Right_Cliff_Massif",
+    "GEO_Midground_Stepped_Outcrop",
+    "GEO_B_Right_Shoulder_03"
+  ],
   "external_textures_count": 0,
   "view_transform": "AgX",
   "look": "AgX - Medium High Contrast",

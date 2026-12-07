@@ -1,5 +1,5 @@
 """
-Stage 2A.1 — 1080p Style A/B/C Comparison & Before/After Renderer
+Stage 2A.1 (85/100 Target) — 1080p Style A/B/C Comparison, Before/After & Local Reference Match
 Outputs in renders/stage_2a1/ (all 1920x1080 PNG, Cycles CPU + AgX + OpenImageDenoise):
   1. Style_A.png
   2. Style_B.png
@@ -10,9 +10,7 @@ Outputs in renders/stage_2a1/ (all 1920x1080 PNG, Cycles CPU + AgX + OpenImageDe
   7. SnowRock_Interface.png
   8. Ruin_Material.png
   9. Snow_Material.png
-
-Run via:
-  blender --background D:\\Projects\\SkyfrostNail\\dragonspine_terrain_material_v2a1.blend --python D:\\Projects\\SkyfrostNail\\render_stage_2a1.py
+  10. LocalOnly_RefVsStyleABC_Match.png (2x2 local-only comparison with official reference, NOT uploaded!)
 """
 import os
 import sys
@@ -28,6 +26,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 V2A_BLEND = os.path.join(ROOT, "dragonspine_terrain_material_v2a.blend")
 V2A_ROCK_BEFORE = os.path.join(ROOT, "renders", "stage_2a", "Stage2A_Rock_Material.png")
+OFFICIAL_REF_IMG = os.path.join(ROOT, "references", "v6", "landmarks", "Snow-Covered_Path.png")
 
 
 def load_image_top_down(path):
@@ -79,15 +78,12 @@ def make_2way_comparison(left_path, right_path, out_path, w=1920, h=1080):
 
 def make_3way_comparison(p_a, p_b, p_c, out_path, w=1920, h=1080):
     imgs = [load_image_top_down(p) for p in (p_a, p_b, p_c)]
-    # Crop center 2/3 horizontally of each 16:9 frame or fit 3x full 16:9 strips side-by-side cleanly!
-    # Fitting 3x full 16:9 frames side-by-side: each width=640, height=360 (or 2x2 grid? No, 3 side-by-side cropped slightly to 640x540 keeps full arch + left/right cliffs + far peaks huge and crisp!)
     cell_w = w // 3
     cell_h = 540
     canvas = np.full((h, w, 3), 0.06, dtype=np.float32)
     y0 = (h - cell_h) // 2
     for idx, im in enumerate(imgs):
         ih, iw, _ = im.shape
-        # Center-crop to 640:540 (1.185 aspect) so archway, left/right cliffs & far ridge fill each panel clearly!
         crop_w = int(ih * (cell_w / cell_h))
         x_start = max(0, (iw - crop_w) // 2)
         cropped = im[:, x_start:x_start + crop_w, :]
@@ -100,7 +96,20 @@ def make_3way_comparison(p_a, p_b, p_c, out_path, w=1920, h=1080):
     print("SAVED_3WAY:", out_path)
 
 
-def render_cam(scene, cam_name, filepath, res_x=1920, res_y=1080, samples=16):
+def make_2x2_ref_vs_abc(ref_path, p_a, p_b, p_c, out_path, w=1920, h=1080):
+    hw, hh = w // 2, h // 2
+    canvas = np.full((h, w, 3), 0.05, dtype=np.float32)
+    quads = [(ref_path, 0, 0), (p_a, 0, hw), (p_b, hh, 0), (p_c, hh, hw)]
+    for path, y0, x0 in quads:
+        im = resize_nearest(load_image_top_down(path), hw, hh)
+        canvas[y0:y0 + hh, x0:x0 + hw, :] = im
+    canvas[hh - 2:hh + 2, :, :] = (0.88, 0.90, 0.94)
+    canvas[:, hw - 2:hw + 2, :] = (0.88, 0.90, 0.94)
+    save_image_top_down(canvas, out_path)
+    print("SAVED_LOCAL_2X2:", out_path)
+
+
+def render_cam(scene, cam_name, filepath, res_x=1920, res_y=1080, samples=22):
     cam = bpy.data.objects.get(cam_name)
     if cam is None:
         raise RuntimeError(f"Camera not found: {cam_name}")
@@ -109,7 +118,7 @@ def render_cam(scene, cam_name, filepath, res_x=1920, res_y=1080, samples=16):
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.035
+    scene.cycles.adaptive_threshold = 0.025
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 4
     scene.cycles.diffuse_bounces = 2
@@ -132,6 +141,7 @@ def main():
     p_b = os.path.join(OUT_DIR, "Style_B.png")
     p_c = os.path.join(OUT_DIR, "Style_C.png")
     p_abc = os.path.join(OUT_DIR, "Style_ABC_Comparison.png")
+    p_local_2x2 = os.path.join(OUT_DIR, "LocalOnly_RefVsStyleABC_Match.png")
 
     p_rock_after = os.path.join(OUT_DIR, "_tmp_rock_after.png")
     p_rock_ba = os.path.join(OUT_DIR, "Rock_Before_After.png")
@@ -144,36 +154,37 @@ def main():
     p_ruin = os.path.join(OUT_DIR, "Ruin_Material.png")
     p_snow = os.path.join(OUT_DIR, "Snow_Material.png")
 
-    # 1. Render Style A, Style B, Style C in the EXACT SAME scene, camera, lighting & exposure!
+    # 1. Render Style A, Style B, Style C in the EXACT SAME scene, camera, lighting, exposure & samples!
     b2a1.apply_style_preset("StyleA")
-    render_cam(scene, "CAM_RefMatch", p_a, 1920, 1080, samples=16)
+    render_cam(scene, "CAM_RefMatch", p_a, 1920, 1080, samples=22)
 
     b2a1.apply_style_preset("StyleB")
-    render_cam(scene, "CAM_RefMatch", p_b, 1920, 1080, samples=16)
+    render_cam(scene, "CAM_RefMatch", p_b, 1920, 1080, samples=22)
 
     b2a1.apply_style_preset("StyleC")
-    render_cam(scene, "CAM_RefMatch", p_c, 1920, 1080, samples=16)
+    render_cam(scene, "CAM_RefMatch", p_c, 1920, 1080, samples=22)
 
     make_3way_comparison(p_a, p_b, p_c, p_abc)
+    if os.path.exists(OFFICIAL_REF_IMG):
+        make_2x2_ref_vs_abc(OFFICIAL_REF_IMG, p_a, p_b, p_c, p_local_2x2)
 
-    # 2. Render detail shots using StyleB (balanced default)
-    b2a1.apply_style_preset("StyleB")
-    render_cam(scene, "CAM_Rock_Material", p_rock_after, 1920, 1080, samples=16)
-    render_cam(scene, "CAM_FarRidge", p_far_after, 1920, 1080, samples=16)
-    render_cam(scene, "CAM_SnowRock_Interface", p_sr, 1920, 1080, samples=16)
-    render_cam(scene, "CAM_Ruin_Material", p_ruin, 1920, 1080, samples=16)
-    render_cam(scene, "CAM_Snow_Material", p_snow, 1920, 1080, samples=16)
+    # 2. Render high-quality close-ups using StyleC (Genshin stylized + warm/cool harmony)
+    b2a1.apply_style_preset("StyleC")
+    render_cam(scene, "CAM_Rock_Material", p_rock_after, 1920, 1080, samples=24)
+    render_cam(scene, "CAM_FarRidge", p_far_after, 1920, 1080, samples=22)
+    render_cam(scene, "CAM_SnowRock_Interface", p_sr, 1920, 1080, samples=24)
+    render_cam(scene, "CAM_Ruin_Material", p_ruin, 1920, 1080, samples=24)
+    render_cam(scene, "CAM_Snow_Material", p_snow, 1920, 1080, samples=24)
 
     if os.path.exists(V2A_ROCK_BEFORE):
         make_2way_comparison(V2A_ROCK_BEFORE, p_rock_after, p_rock_ba)
 
-    # 3. Open frozen Stage 2A blend briefly to render exact same-camera FarRidge BEFORE baseline!
+    # 3. Render exact same-camera FarRidge BEFORE baseline from frozen Stage 2A blend
     if os.path.exists(V2A_BLEND):
         bpy.ops.wm.open_mainfile(filepath=V2A_BLEND)
-        render_cam(bpy.context.scene, "CAM_FarRidge", p_far_before, 1920, 1080, samples=14)
+        render_cam(bpy.context.scene, "CAM_FarRidge", p_far_before, 1920, 1080, samples=16)
         make_2way_comparison(p_far_before, p_far_after, p_far_ba)
 
-    # Clean up temporary intermediate frames so renders/stage_2a1/ stays tidy
     for tmp in (p_rock_after, p_far_before, p_far_after):
         if os.path.exists(tmp):
             os.remove(tmp)
