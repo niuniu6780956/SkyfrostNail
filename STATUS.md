@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-08  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 2E（核心资产升级、动态风雪与寒天之钉场景整合）已完成羽毛状真分枝雪松重构（3 种 Hero 变体 + 远景 LOD）、无缝枯树与地面点缀精修、冰晶去托盘与自然断裂嵌入、高山云层天空、三档动态风雪系统、冻结寒天之钉原封不动整合及三大终版构图；输出 10 张 1920×1080 验收图与 5 秒动态风雪测试视频；原版 `verify_snow_physics.py` 保持 19 / 19 PASS（`max_hover_gap = 0.0m`），重构资产接地审计 37 / 37 PASS，现停驻等待人工美术验收（未进入阶段 2F 或宣布最终完成）。**
+> **验收状态**：**阶段 2F（原作还原校准、最终美术精修与成片交付）已完成原作参考差异专项审计、寒天之钉垂直校准与暗青灰遗迹浮石重构、KDTree 锁雪区山体局部精修、雪松与冰晶内裂/雪堆融合精修、深青蓝高寒天空与五类终版镜头制作；输出 `2560×1440 @ 128 spp` 主视觉及全部 10 张公开验收图 + 5 秒 `480p` 动态风雪成片视频；原版 `verify_snow_physics.py` 保持 19 / 19 PASS（`max_hover_gap = 0.0m`），环境资产接地审计 55 / 55 PASS，现停驻等待最终人工美术验收（未自行宣布达到 92 分或项目完成）。**
 
 ---
 
@@ -128,21 +128,27 @@
 
 ---
 
-## 16. 阶段 2E 完成情况（核心资产升级、动态风雪与寒天之钉场景整合）
+## 16. 阶段 2E 验收归档（核心资产升级、动态风雪与寒天之钉整合 — Commit `1087ee7`，初评 85/100 有条件通过）
 
-- **状态**：已完成全部 7 项任务，输出 10 张 `1920×1080` 公开验收渲染图、5 秒（24fps / 120 帧）动态风雪测试视频 `Stage2E_WindSnow_Test.mp4` 及本地原作对照图；经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`），重构/新增环境资产接地审计 **37 / 37 PASS**，**停驻等待人工美术验收**。
-- **公开发布交付物（零第三方版权图，零外部缺失贴图）**：
-  - `dragonspine_final_env_v2e.blend`（Git LFS 托管，含打包松针贴图与原封不动追加的冻结寒天之钉）
-  - `build_final_env_v2e.py` · `render_stage_2e.py` · `textures_v2e/TEX_V2E_PineFrond_RGBA.png`
-  - `STAGE_2E_REPORT.md` · `renders/stage_2e/snow_physics_audit_v2e.json` · `renders/stage_2e/asset_grounding_audit_v2e.json`
-  - 10 张 `1920×1080` 验收图：`Stage2E_Pine_Before_After.png` · `Stage2E_Pine_Closeup.png` · `Stage2E_Ice_Closeup.png` · `Stage2E_Sky_Atmosphere.png` · `Stage2E_RefMatch_View.png` · `Stage2E_SnowCoveredPath.png` · `Stage2E_SkyfrostNail_Wide.png` · `Stage2E_SkyfrostNail_HeroShot.png` · `Stage2E_Weather_Comparison.png` · `Stage2E_vs_Stage2D_Comparison.png`
-  - 动态测试视频：`renders/stage_2e/Stage2E_WindSnow_Test.mp4`（5 秒 / 24fps / 120 帧）
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_2e/LocalOnly_RefVsStage2E_Match.png`
+- **人工验收结论**：**有条件通过（85/100）**，雪松重构、冰晶去托盘与寒天之钉场景整合达标，完整保留 `dragonspine_final_env_v2e.blend` 作为阶段 2F 最终精修基线。
 
 ---
 
-## 17. 工程保护与后续停驻
+## 17. 阶段 2F 完成情况（原作还原校准、最终美术精修与成片交付）
 
-- 寒天之钉原始模型与材质（原封不动自 `skyfrost_nail_final.blend` 追加）、阶段 1.6E 冻结地貌/积雪几何、原版 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B–1.6E / 2A / 2A.1 / 2B / 2C / 2D）均完整保留未覆盖。
-- 未进入阶段 2F，未宣布最终完成，**停驻等待阶段 2E 人工美术验收**。
+- **状态**：已完成全部 7 项任务，输出 10 张公开成片（主视觉 `2560×1440 @ 128 spp`、寒天之钉特写 `1920×1080 @ 96 spp`、其余 `1920×1080`）、5 秒（`854×480` / 24fps / 120 帧）真实连续动态风雪视频 `Stage2F_WindSnow_Final.mp4` 及本地原作对照图；经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`），环境资产接地审计 **55 / 55 PASS**，**停驻等待最终人工美术验收**。
+- **公开发布交付物（零第三方版权图，贴图全打包）**：
+  - `dragonspine_final_v2f.blend`（Git LFS 托管）
+  - `build_final_v2f.py` · `render_stage_2f.py`
+  - `STAGE_2F_REPORT.md` · `FINAL_ART_REVIEW.md` · `renders/stage_2f/snow_physics_audit_v2f.json` · `renders/stage_2f/asset_grounding_audit_v2f.json`
+  - 10 张公开验收图：`Stage2F_SkyfrostNail_HeroShot.png`（2.5K）· `Stage2F_SkyfrostNail_Wide.png` · `Stage2F_SkyfrostNail_Closeup.png` · `Stage2F_SnowCoveredPath.png` · `Stage2F_RefMatch_View.png` · `Stage2F_Valley_LookUp.png` · `Stage2F_Mountain_Detail.png` · `Stage2F_Pine_Detail.png` · `Stage2F_Ice_Detail.png` · `Stage2F_vs_Stage2E_Comparison.png`
+  - 动态视频：`renders/stage_2f/Stage2F_WindSnow_Final.mp4`（5 秒 / 24fps / 120 帧）
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_2f/LocalOnly_RefVsStage2F_Match.png`
+
+---
+
+## 18. 工程保护与最终停驻
+
+- 寒天之钉 8 件原始网格与 5 套原始材质、19 组实体积雪、原版 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1–2E）均完整保留未覆盖。
+- **未自行宣布达到 92 分，未自行宣布整个项目完成，停驻等待最终人工美术验收。**
