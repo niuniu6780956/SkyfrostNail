@@ -1,0 +1,490 @@
+{
+  "stage": "2E",
+  "total_audited": 37,
+  "pass_count": 37,
+  "fail_count": 0,
+  "overall": "PASS",
+  "assets": [
+    {
+      "name": "ENV_DeadTree_01",
+      "location": [
+        -8.2,
+        20.5,
+        18.982
+      ],
+      "mesh_min_z": 18.121,
+      "terrain_z": 19.332,
+      "gap_m": -1.211,
+      "surface": "GEO_C_Bench_RetainLedge_04",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_DeadTree_02",
+      "location": [
+        -14.5,
+        29.0,
+        18.023
+      ],
+      "mesh_min_z": 17.119,
+      "terrain_z": 18.373,
+      "gap_m": -1.254,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_DeadTree_03",
+      "location": [
+        12.2,
+        39.5,
+        10.058
+      ],
+      "mesh_min_z": 9.279,
+      "terrain_z": 10.408,
+      "gap_m": -1.129,
+      "surface": "SNOW_C_Basin_RightDriftBank",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_DeadTree_04",
+      "location": [
+        -6.5,
+        62.0,
+        10.575
+      ],
+      "mesh_min_z": 9.819,
+      "terrain_z": 10.925,
+      "gap_m": -1.106,
+      "surface": "GEO_Left_Mountain_Massif",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_DeadTree_05",
+      "location": [
+        19.0,
+        74.0,
+        7.504
+      ],
+      "mesh_min_z": 6.643,
+      "terrain_z": 7.854,
+      "gap_m": -1.211,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_DeadTree_06",
+      "location": [
+        2.5,
+        98.0,
+        4.14
+      ],
+      "mesh_min_z": 3.335,
+      "terrain_z": 4.49,
+      "gap_m": -1.155,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_01",
+      "location": [
+        4.5,
+        51.5,
+        8.448
+      ],
+      "mesh_min_z": 7.403,
+      "terrain_z": 8.588,
+      "gap_m": -1.185,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_02",
+      "location": [
+        9.2,
+        54.0,
+        8.193
+      ],
+      "mesh_min_z": 7.061,
+      "terrain_z": 8.333,
+      "gap_m": -1.272,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_03",
+      "location": [
+        14.5,
+        57.5,
+        9.42
+      ],
+      "mesh_min_z": 8.494,
+      "terrain_z": 9.56,
+      "gap_m": -1.066,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_04",
+      "location": [
+        -10.8,
+        43.0,
+        12.493
+      ],
+      "mesh_min_z": 11.4,
+      "terrain_z": 12.633,
+      "gap_m": -1.233,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_05",
+      "location": [
+        22.5,
+        42.0,
+        15.313
+      ],
+      "mesh_min_z": 14.019,
+      "terrain_z": 15.453,
+      "gap_m": -1.434,
+      "surface": "SNOW_C_RightFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_IceCrystal_06",
+      "location": [
+        11.5,
+        78.0,
+        8.202
+      ],
+      "mesh_min_z": 7.178,
+      "terrain_z": 8.342,
+      "gap_m": -1.164,
+      "surface": "SNOW_E_MidOutcrop_Main",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_01",
+      "location": [
+        3.6,
+        31.2,
+        10.039
+      ],
+      "mesh_min_z": 9.086,
+      "terrain_z": 10.184,
+      "gap_m": -1.098,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_02",
+      "location": [
+        13.5,
+        22.0,
+        11.709
+      ],
+      "mesh_min_z": 10.656,
+      "terrain_z": 12.159,
+      "gap_m": -1.502,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_03",
+      "location": [
+        18.5,
+        31.5,
+        14.509
+      ],
+      "mesh_min_z": 13.498,
+      "terrain_z": 14.959,
+      "gap_m": -1.461,
+      "surface": "SNOW_C_RightFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_04",
+      "location": [
+        20.0,
+        48.0,
+        13.88
+      ],
+      "mesh_min_z": 12.927,
+      "terrain_z": 14.33,
+      "gap_m": -1.403,
+      "surface": "SNOW_C_Basin_RightDriftBank",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_05",
+      "location": [
+        25.0,
+        61.0,
+        12.144
+      ],
+      "mesh_min_z": 11.119,
+      "terrain_z": 12.594,
+      "gap_m": -1.475,
+      "surface": "SNOW_C_RightFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_06",
+      "location": [
+        15.5,
+        68.0,
+        8.112
+      ],
+      "mesh_min_z": 7.239,
+      "terrain_z": 8.562,
+      "gap_m": -1.323,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_07",
+      "location": [
+        -13.5,
+        21.0,
+        18.394
+      ],
+      "mesh_min_z": 17.414,
+      "terrain_z": 18.844,
+      "gap_m": -1.43,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_08",
+      "location": [
+        -15.0,
+        36.0,
+        15.53
+      ],
+      "mesh_min_z": 14.597,
+      "terrain_z": 15.98,
+      "gap_m": -1.384,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_09",
+      "location": [
+        -11.5,
+        52.0,
+        16.059
+      ],
+      "mesh_min_z": 15.214,
+      "terrain_z": 16.509,
+      "gap_m": -1.295,
+      "surface": "GEO_Left_Mountain_Massif",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_10",
+      "location": [
+        -4.5,
+        76.0,
+        7.578
+      ],
+      "mesh_min_z": 6.672,
+      "terrain_z": 8.028,
+      "gap_m": -1.355,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_11",
+      "location": [
+        24.0,
+        82.0,
+        7.857
+      ],
+      "mesh_min_z": 6.816,
+      "terrain_z": 8.307,
+      "gap_m": -1.491,
+      "surface": "SNOW_E_MidOutcrop_Main",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_12",
+      "location": [
+        30.5,
+        96.0,
+        11.951
+      ],
+      "mesh_min_z": 10.974,
+      "terrain_z": 12.401,
+      "gap_m": -1.428,
+      "surface": "SNOW_E_MidOutcrop_Main",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_13",
+      "location": [
+        -12.0,
+        92.0,
+        6.547
+      ],
+      "mesh_min_z": 5.533,
+      "terrain_z": 6.997,
+      "gap_m": -1.464,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_Pine_14",
+      "location": [
+        8.5,
+        108.0,
+        5.577
+      ],
+      "mesh_min_z": 4.626,
+      "terrain_z": 6.027,
+      "gap_m": -1.401,
+      "surface": "SNOW_E_MidOutcrop_Main",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FallenLog_01",
+      "location": [
+        10.2,
+        25.5,
+        10.961
+      ],
+      "mesh_min_z": 10.746,
+      "terrain_z": 10.941,
+      "gap_m": -0.195,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FallenLog_02",
+      "location": [
+        -9.5,
+        31.0,
+        17.237
+      ],
+      "mesh_min_z": 17.021,
+      "terrain_z": 17.217,
+      "gap_m": -0.195,
+      "surface": "SNOW_C_LeftFoothill_Apron",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FallenLog_03",
+      "location": [
+        8.4,
+        49.0,
+        8.636
+      ],
+      "mesh_min_z": 8.42,
+      "terrain_z": 8.616,
+      "gap_m": -0.195,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_01",
+      "location": [
+        5.4,
+        24.5,
+        10.654
+      ],
+      "mesh_min_z": 10.572,
+      "terrain_z": 10.694,
+      "gap_m": -0.122,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_02",
+      "location": [
+        9.2,
+        27.8,
+        10.67
+      ],
+      "mesh_min_z": 10.578,
+      "terrain_z": 10.71,
+      "gap_m": -0.132,
+      "surface": "SNOW_C_Basin_RightDriftBank",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_03",
+      "location": [
+        -6.8,
+        22.0,
+        18.287
+      ],
+      "mesh_min_z": 18.21,
+      "terrain_z": 18.327,
+      "gap_m": -0.118,
+      "surface": "SNOW_C_Basin_ArchwaySlopeDrift",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_04",
+      "location": [
+        1.2,
+        36.0,
+        10.226
+      ],
+      "mesh_min_z": 10.129,
+      "terrain_z": 10.266,
+      "gap_m": -0.138,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_05",
+      "location": [
+        10.8,
+        41.0,
+        9.753
+      ],
+      "mesh_min_z": 9.662,
+      "terrain_z": 9.793,
+      "gap_m": -0.131,
+      "surface": "SNOW_C_Basin_RightDriftBank",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_06",
+      "location": [
+        -4.2,
+        46.5,
+        10.276
+      ],
+      "mesh_min_z": 10.207,
+      "terrain_z": 10.316,
+      "gap_m": -0.109,
+      "surface": "SNOW_C_Basin_ArchwaySlopeDrift",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_07",
+      "location": [
+        6.5,
+        52.0,
+        8.385
+      ],
+      "mesh_min_z": 8.284,
+      "terrain_z": 8.425,
+      "gap_m": -0.141,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V2E_FrostGrass_08",
+      "location": [
+        12.2,
+        55.5,
+        8.727
+      ],
+      "mesh_min_z": 8.63,
+      "terrain_z": 8.767,
+      "gap_m": -0.137,
+      "surface": "GEO_Valley_Asymmetric_Basin",
+      "status": "PASS"
+    }
+  ]
+}
