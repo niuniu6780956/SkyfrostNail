@@ -1,0 +1,28 @@
+{
+  "stage": "2D",
+  "baseline_blend": "dragonspine_terrain_env_v2c.blend",
+  "output_blend": "dragonspine_lighting_env_v2d.blend",
+  "key_sun_energy": 3.65,
+  "key_sun_elevation_deg": 27.0,
+  "rim_sun_energy": 0.36,
+  "brazier_light_watts": [
+    1050.0,
+    900.0,
+    950.0
+  ],
+  "mist_start_m": 58.0,
+  "mist_depth_m": 390.0,
+  "mist_max_factor": 0.36,
+  "chill_mist_wisps": 3,
+  "drifting_snow_motes": 155,
+  "pines_upgraded_tiers": [
+    11,
+    10,
+    9
+  ],
+  "ice_crystal_scale_boost": 1.38,
+  "external_textures_count": 0,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.18000000715255737
+}

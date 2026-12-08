@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-08  
 > **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
 > **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 2C（环境资产制作、左侧岩壁裂纹修复与场景整合）已完成 Voronoi 闭合裂纹替换、5 大类共 58 组射线贴地环境资产（雪松/枯树/冰晶/冰挂/碎石/古遗迹暖火盆与残碑）场景整合及全部 10 张 1080p 渲染图；原版 `verify_snow_physics.py` 继续保持 19 / 19 PASS（`max_hover_gap = 0.0m`），现停驻等待人工美术验收（未进入阶段 2D）。**
+> **验收状态**：**阶段 2D（灯光、环境氛围与场景统一）已完成高寒日间三点环境灯光系统、火盆暖光视觉锚点、无缝远景空气透视、155 颗微粒飘雪及 2C 遗留优化（11 层密实雪松、高折射冰晶+暗岩基座、岩壁裂纹克制微调），输出全部 10 张 1080p 渲染图；原版 `verify_snow_physics.py` 继续保持 19 / 19 PASS（`max_hover_gap = 0.0m`），现停驻等待人工美术验收（未进入阶段 2E）。**
 
 ---
 
@@ -116,20 +116,26 @@
 
 ---
 
-## 14. 阶段 2C 完成情况（环境资产制作、裂纹修复与场景整合）
+## 14. 阶段 2C 验收归档（环境资产制作与整合 — Commit `bf8de28`，88/100 通过）
 
-- **状态**：已完成左侧岩壁 Voronoi 闭合裂纹修复（改为方向性折脊裂隙）、5 大类 58 组贴地环境资产集成及 10 张 1920×1080 公开渲染图，经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`, 135 对自交零漂移），**停驻等待人工美术验收**。
-- **公开发布交付物（零第三方版权图，零外部缺失贴图）**：
-  - `dragonspine_terrain_env_v2c.blend`（Git LFS 托管）
-  - `build_terrain_env_v2c.py` · `render_stage_2c.py`
-  - `STAGE_2C_REPORT.md` · `renders/stage_2c/snow_physics_audit_v2c.json` · `renders/stage_2c/stage_2c_assets_metadata.json`
-  - 10 张 `1920×1080` 验收图：`Stage2C_Panorama.png` · `Stage2C_RefMatch_View.png` · `Stage2C_LeftCliff_CrackFix.png` · `Stage2C_Pine_And_DeadTree.png` · `Stage2C_Ice_And_Icicles.png` · `Stage2C_Ruin_And_Brazier.png` · `Stage2C_ValleyRoad_Env.png` · `Stage2C_Asset_Lineup.png` · `Stage2C_vs_Stage2B_Comparison.png` · `Stage2C_CrackFix_Before_After.png`
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_2c/LocalOnly_RefVsStage2C_Match.png`
+- **人工验收结论**：**通过（88/100）**，环境资产达到推进标准，作为阶段 2D 灯光与氛围统一基线完整保留。
 
 ---
 
-## 15. 工程保护与后续停驻
+## 15. 阶段 2D 完成情况（灯光、环境氛围与场景统一）
 
-- 寒天之钉本体及材质、物理验收引擎 `verify_snow_physics.py`、A/B/C/2B 材质预设及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B–1.6E / 2A / 2A.1 / 2B）均完整保留未覆盖。
-- 未进入阶段 2D，**停驻等待阶段 2C 人工美术验收**。
+- **状态**：已完成 6 项灯光/氛围/构图任务与 4 项 2C 遗留顺手优化，输出全部 10 张 1920×1080 公开验收渲染图及本地原作对照图；经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`, 135 对自交零漂移），**停驻等待人工美术验收**。
+- **公开发布交付物（零第三方版权图，零外部缺失贴图）**：
+  - `dragonspine_lighting_env_v2d.blend`（Git LFS 托管）
+  - `build_lighting_env_v2d.py` · `render_stage_2d.py`
+  - `STAGE_2D_REPORT.md` · `renders/stage_2d/snow_physics_audit_v2d.json` · `renders/stage_2d/stage_2d_lighting_metadata.json`
+  - 10 张 `1920×1080` 验收图：`Stage2D_Panorama.png` · `Stage2D_RefMatch_View.png` · `Stage2D_Lighting_Overview.png` · `Stage2D_Ruin_Brazier_Light.png` · `Stage2D_ValleyRoad_Atmosphere.png` · `Stage2D_LeftCliff_Atmosphere.png` · `Stage2D_IceCrystal_Light.png` · `Stage2D_Midground_Depth.png` · `Stage2D_vs_Stage2C_Comparison.png` · `Stage2D_HeroShot.png`
+- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
+  - `renders/stage_2d/LocalOnly_RefVsStage2D_Match.png`
+
+---
+
+## 16. 工程保护与后续停驻
+
+- 寒天之钉本体及材质、物理验收引擎 `verify_snow_physics.py`、历史预设及全部历史工程（V5–V8、阶段 1 / 1.5 / 1.5.1 / 1.6B–1.6E / 2A / 2A.1 / 2B / 2C）均完整保留未覆盖。
+- 未进入阶段 2E，**停驻等待阶段 2D 人工美术验收**。
