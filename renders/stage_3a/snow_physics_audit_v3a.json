@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "engine": "unmodified verify_snow_physics.verify_snow_object",
+    "blend_file": "dragonspine_high_fidelity_prototype_v3a.blend",
+    "total_snow_meshes": 5,
+    "passed_count": 5,
+    "failed_count": 0,
+    "max_hover_gap_scene_m": 0.0,
+    "total_floating_regions": 0,
+    "failed_mesh_names": []
+  },
+  "per_mesh": {
+    "SNOW_V3A_LeftCliff_Ledges": {
+      "problem_mesh_name": "SNOW_V3A_LeftCliff_Ledges",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 39,
+      "deg_faces": 0,
+      "self_intersections": 75,
+      "bottom_face_count": 9573,
+      "total_sample_count": 10707,
+      "total_bottom_area_m2": 1439.196,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "HERO_V3A_LeftCliff_Massif",
+        "HERO_V3A_ValleyFloor"
+      ]
+    },
+    "SNOW_V3A_RightCliff_Ledges": {
+      "problem_mesh_name": "SNOW_V3A_RightCliff_Ledges",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 15,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 5559,
+      "total_sample_count": 6386,
+      "total_bottom_area_m2": 1033.198,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "HERO_V3A_RightCliff_Buttress",
+        "HERO_V3A_ValleyFloor"
+      ]
+    },
+    "SNOW_V3A_FarRidge_L1": {
+      "problem_mesh_name": "SNOW_V3A_FarRidge_L1",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 11,
+      "deg_faces": 0,
+      "self_intersections": 188,
+      "bottom_face_count": 1090,
+      "total_sample_count": 3550,
+      "total_bottom_area_m2": 1072.532,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "HERO_V3A_FarRidge_L1"
+      ]
+    },
+    "SNOW_V3A_FarRidge_L2": {
+      "problem_mesh_name": "SNOW_V3A_FarRidge_L2",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 7,
+      "deg_faces": 0,
+      "self_intersections": 196,
+      "bottom_face_count": 1334,
+      "total_sample_count": 5258,
+      "total_bottom_area_m2": 2380.686,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "HERO_V3A_FarRidge_L2"
+      ]
+    },
+    "SNOW_V3A_FarRidge_L3": {
+      "problem_mesh_name": "SNOW_V3A_FarRidge_L3",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 15,
+      "deg_faces": 0,
+      "self_intersections": 199,
+      "bottom_face_count": 1155,
+      "total_sample_count": 4962,
+      "total_bottom_area_m2": 3291.819,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "HERO_V3A_FarRidge_L3_Summit"
+      ]
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "stage": "3A",
+  "total": 32,
+  "pass": 32,
+  "fail": 0,
+  "assets": [
+    {
+      "name": "ENV_V3A_Brazier_01",
+      "mesh_min_z": -0.675,
+      "terrain_z": 3.826,
+      "gap_m": -4.501,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Brazier_02",
+      "mesh_min_z": -0.675,
+      "terrain_z": 2.166,
+      "gap_m": -2.841,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_DeadTree_01",
+      "mesh_min_z": -0.82,
+      "terrain_z": 12.244,
+      "gap_m": -13.064,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_DeadTree_02",
+      "mesh_min_z": -0.822,
+      "terrain_z": 3.066,
+      "gap_m": -3.888,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_DeadTree_03",
+      "mesh_min_z": -0.82,
+      "terrain_z": 4.083,
+      "gap_m": -4.903,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_01",
+      "mesh_min_z": -0.08,
+      "terrain_z": 4.541,
+      "gap_m": -4.621,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_02",
+      "mesh_min_z": -0.08,
+      "terrain_z": 4.032,
+      "gap_m": -4.112,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_03",
+      "mesh_min_z": -0.08,
+      "terrain_z": 3.526,
+      "gap_m": -3.606,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_04",
+      "mesh_min_z": -0.08,
+      "terrain_z": 3.432,
+      "gap_m": -3.512,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_05",
+      "mesh_min_z": -0.08,
+      "terrain_z": 2.399,
+      "gap_m": -2.479,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_06",
+      "mesh_min_z": -0.08,
+      "terrain_z": 2.208,
+      "gap_m": -2.288,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_FrostGrass_07",
+      "mesh_min_z": -0.08,
+      "terrain_z": 1.922,
+      "gap_m": -2.002,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCollar_01",
+      "mesh_min_z": -0.45,
+      "terrain_z": 3.279,
+      "gap_m": -3.729,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCollar_02",
+      "mesh_min_z": -0.45,
+      "terrain_z": 2.589,
+      "gap_m": -3.039,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCollar_03",
+      "mesh_min_z": -0.45,
+      "terrain_z": 1.367,
+      "gap_m": -1.817,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCrystal_01",
+      "mesh_min_z": -0.689,
+      "terrain_z": 3.279,
+      "gap_m": -3.968,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCrystal_02",
+      "mesh_min_z": -0.781,
+      "terrain_z": 2.589,
+      "gap_m": -3.37,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_IceCrystal_03",
+      "mesh_min_z": -0.689,
+      "terrain_z": 1.367,
+      "gap_m": -2.055,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_01",
+      "mesh_min_z": -0.908,
+      "terrain_z": 10.255,
+      "gap_m": -11.162,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_02",
+      "mesh_min_z": -0.915,
+      "terrain_z": 4.06,
+      "gap_m": -4.975,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_03",
+      "mesh_min_z": -0.919,
+      "terrain_z": 4.386,
+      "gap_m": -5.305,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_04",
+      "mesh_min_z": -0.908,
+      "terrain_z": 14.876,
+      "gap_m": -15.783,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_05",
+      "mesh_min_z": -0.915,
+      "terrain_z": 2.415,
+      "gap_m": -3.33,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_06",
+      "mesh_min_z": -0.919,
+      "terrain_z": 12.695,
+      "gap_m": -13.614,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_Pine_07",
+      "mesh_min_z": -0.908,
+      "terrain_z": 2.996,
+      "gap_m": -3.903,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_01",
+      "mesh_min_z": -0.184,
+      "terrain_z": 4.509,
+      "gap_m": -4.693,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_02",
+      "mesh_min_z": -0.184,
+      "terrain_z": 3.575,
+      "gap_m": -3.759,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_03",
+      "mesh_min_z": -0.184,
+      "terrain_z": 3.392,
+      "gap_m": -3.576,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_04",
+      "mesh_min_z": -0.184,
+      "terrain_z": 2.911,
+      "gap_m": -3.095,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_05",
+      "mesh_min_z": -0.184,
+      "terrain_z": 2.175,
+      "gap_m": -2.359,
+      "status": "PASS"
+    },
+    {
+      "name": "ENV_V3A_RoadScree_06",
+      "mesh_min_z": -0.184,
+      "terrain_z": 1.652,
+      "gap_m": -1.836,
+      "status": "PASS"
+    },
+    {
+      "name": "PH_Ruin_Archway",
+      "mesh_min_z": -3.95,
+      "terrain_z": 5.261,
+      "gap_m": -9.211,
+      "status": "PASS"
+    }
+  ]
+}

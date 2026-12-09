@@ -1,9 +1,9 @@
 # 项目开发状态（STATUS）
 
-> **最后更新**：2026-12-08  
-> **当前开发分支**：`stage-1.6-blockout`（基线 `main / 134a130`）  
-> **交付规范**：自阶段 1.6 起，每个子阶段完成后均单独提交并推送 GitHub，不再等待整个大阶段统一上传。  
-> **验收状态**：**阶段 2F（原作还原校准、最终美术精修与成片交付）已完成原作参考差异专项审计、寒天之钉垂直校准与暗青灰遗迹浮石重构、KDTree 锁雪区山体局部精修、雪松与冰晶内裂/雪堆融合精修、深青蓝高寒天空与五类终版镜头制作；输出 `2560×1440 @ 128 spp` 主视觉及全部 10 张公开验收图 + 5 秒 `480p` 动态风雪成片视频；原版 `verify_snow_physics.py` 保持 19 / 19 PASS（`max_hover_gap = 0.0m`），环境资产接地审计 55 / 55 PASS，现停驻等待最终人工美术验收（未自行宣布达到 92 分或项目完成）。**
+> **最后更新**：2026-12-09  
+> **当前开发分支**：`stage-3-high-fidelity`（基于 `fe35745` 创建，完整归档 2F 及历史分支 `stage-1.6-blockout`）  
+> **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至全场景。  
+> **验收状态**：**阶段 3A（高质量地貌重建样板与原作空间校准）已完成原作空间结构分析、体素融合+平面削切高精主景岩体样板、新适配实体积雪（原版物理引擎独立检测 5 / 5 PASS，0.0m 最大悬空）、覆雪之路峡谷空间样板（32 / 32 资产接地 PASS）及全部 6 张统一机位 1080p 对照验收图；现停驻等待人工样板验收（未推广至全场景，未进入阶段 3B）。**
 
 ---
 
@@ -134,21 +134,26 @@
 
 ---
 
-## 17. 阶段 2F 完成情况（原作还原校准、最终美术精修与成片交付）
+## 17. 阶段 2F 验收归档（Commit `fe35745`，工程有条件通过，最终美术评分 78/100）
 
-- **状态**：已完成全部 7 项任务，输出 10 张公开成片（主视觉 `2560×1440 @ 128 spp`、寒天之钉特写 `1920×1080 @ 96 spp`、其余 `1920×1080`）、5 秒（`854×480` / 24fps / 120 帧）真实连续动态风雪视频 `Stage2F_WindSnow_Final.mp4` 及本地原作对照图；经**未经修改**的 `verify_snow_physics.py` 复测继续达成 **19 / 19 PASS**（`max_hover_gap_scene_m = 0.0m`, `regions = 0`），环境资产接地审计 **55 / 55 PASS**，**停驻等待最终人工美术验收**。
-- **公开发布交付物（零第三方版权图，贴图全打包）**：
-  - `dragonspine_final_v2f.blend`（Git LFS 托管）
-  - `build_final_v2f.py` · `render_stage_2f.py`
-  - `STAGE_2F_REPORT.md` · `FINAL_ART_REVIEW.md` · `renders/stage_2f/snow_physics_audit_v2f.json` · `renders/stage_2f/asset_grounding_audit_v2f.json`
-  - 10 张公开验收图：`Stage2F_SkyfrostNail_HeroShot.png`（2.5K）· `Stage2F_SkyfrostNail_Wide.png` · `Stage2F_SkyfrostNail_Closeup.png` · `Stage2F_SnowCoveredPath.png` · `Stage2F_RefMatch_View.png` · `Stage2F_Valley_LookUp.png` · `Stage2F_Mountain_Detail.png` · `Stage2F_Pine_Detail.png` · `Stage2F_Ice_Detail.png` · `Stage2F_vs_Stage2E_Comparison.png`
-  - 动态视频：`renders/stage_2f/Stage2F_WindSnow_Final.mp4`（5 秒 / 24fps / 120 帧）
-- **仅本地评审材料（已 `.gitignore`，不上传公共仓库）**：
-  - `renders/stage_2f/LocalOnly_RefVsStage2F_Match.png`
+- **人工验收结论**：工程专项有条件通过，但因冻结 1.6E 低模地貌成为最终画质天花板（78/100 未达 92 分目标），完整归档 `dragonspine_final_v2f.blend`，正式切出独立分支 `stage-3-high-fidelity` 启动阶段 3 高质量地貌重建样板。
 
 ---
 
-## 18. 工程保护与最终停驻
+## 18. 阶段 3A 完成情况（高质量地貌重建样板与原作空间校准 — 分支 `stage-3-high-fidelity`）
 
-- 寒天之钉 8 件原始网格与 5 套原始材质、19 组实体积雪、原版 `verify_snow_physics.py` 及全部历史工程（V5–V8、阶段 1–2E）均完整保留未覆盖。
-- **未自行宣布达到 92 分，未自行宣布整个项目完成，停驻等待最终人工美术验收。**
+- **状态**：已完成 5 项任务（原作空间分析、体素融合+平面削切高精主景岩体、新岩体实体积雪适配、覆雪之路峡谷空间样板、三组统一光照/无雾对照验收），输出全部 6 张 `1920×1080` 公开验收图及本地对照图；原版 `verify_snow_physics.py` 核心引擎独立复测 5 组新积雪达成 **5 / 5 PASS（`max_hover_gap = 0.0m`）**，32 件场景资产接地 **32 / 32 PASS**，**停驻等待人工样板验收**。
+- **公开发布交付物（零第三方版权图，贴图全打包）**：
+  - `dragonspine_high_fidelity_prototype_v3a.blend`（Git LFS 托管）
+  - `build_high_fidelity_v3a.py` · `render_stage_3a.py` · `verify_snow_physics_v3a.py`
+  - `STAGE_3A_REFERENCE_ANALYSIS.md` · `STAGE_3A_REPORT.md` · `renders/stage_3a/snow_physics_audit_v3a.json` · `renders/stage_3a/asset_grounding_audit_v3a.json`
+  - 6 张 `1920×1080` 验收图：`Stage3A_Rock_Clay.png` · `Stage3A_Rock_Material.png` · `Stage3A_SnowRock_Detail.png` · `Stage3A_Valley_Prototype.png` · `Stage3A_Rock_Before_After.png` · `Stage3A_Valley_Before_After.png`
+- **仅本地评审材料（不上传公共仓库）**：
+  - `renders/stage_3a/LocalOnly_RefVsStage3A_Match.png`
+
+---
+
+## 19. 工程保护与停驻声明
+
+- 2F 及全部历史工程（V5–V8、阶段 1–2F）、冻结寒天之钉主体与材质、原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
+- **未将新地貌推广至全场景，未自行进入阶段 3B，停驻等待阶段 3A 人工样板验收。**
