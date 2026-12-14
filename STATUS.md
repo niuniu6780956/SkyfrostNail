@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-09  
 > **当前开发分支**：`stage-3-high-fidelity`（基于 `fe35745` 创建，完整归档 2F 及历史分支 `stage-1.6-blockout`）  
 > **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至全场景。  
-> **验收状态**：**阶段 3A（高质量地貌重建样板与原作空间校准）已完成原作空间结构分析、体素融合+平面削切高精主景岩体样板、新适配实体积雪（原版物理引擎独立检测 5 / 5 PASS，0.0m 最大悬空）、覆雪之路峡谷空间样板（32 / 32 资产接地 PASS）及全部 6 张统一机位 1080p 对照验收图；现停驻等待人工样板验收（未推广至全场景，未进入阶段 3B）。**
+> **验收状态**：**阶段 3A.1（高质量岩石资产库与建模技术路线重构）已基于 6 款 Poly Haven CC0 公共领域花岗岩扫描基底完成风格化精简与硬棱重制（A01–A06 独立资产，含 1.75m 人物尺度参考与正面/侧面/斜侧面三视图）、30m 局部岩壁组合样板及无锯齿平滑实体积雪测试（原版 `verify_snow_physics.verify_snow_object` 核心校验 PASS，`maxGap = 0.0m`、`floatArea = 0.0%`、`regions = 0`）；输出全部 7 张中性白模/材质验收图与资产清单，现停驻等待人工岩石资产专项验收（未重建完整峡谷，未进入阶段 3B）。**
 
 ---
 
@@ -140,20 +140,24 @@
 
 ---
 
-## 18. 阶段 3A 完成情况（高质量地貌重建样板与原作空间校准 — 分支 `stage-3-high-fidelity`）
+## 18. 阶段 3A 验收归档（Commit `390b523`，65/100 未通过）
 
-- **状态**：已完成 5 项任务（原作空间分析、体素融合+平面削切高精主景岩体、新岩体实体积雪适配、覆雪之路峡谷空间样板、三组统一光照/无雾对照验收），输出全部 6 张 `1920×1080` 公开验收图及本地对照图；原版 `verify_snow_physics.py` 核心引擎独立复测 5 组新积雪达成 **5 / 5 PASS（`max_hover_gap = 0.0m`）**，32 件场景资产接地 **32 / 32 PASS**，**停驻等待人工样板验收**。
-- **公开发布交付物（零第三方版权图，贴图全打包）**：
-  - `dragonspine_high_fidelity_prototype_v3a.blend`（Git LFS 托管）
-  - `build_high_fidelity_v3a.py` · `render_stage_3a.py` · `verify_snow_physics_v3a.py`
-  - `STAGE_3A_REFERENCE_ANALYSIS.md` · `STAGE_3A_REPORT.md` · `renders/stage_3a/snow_physics_audit_v3a.json` · `renders/stage_3a/asset_grounding_audit_v3a.json`
-  - 6 张 `1920×1080` 验收图：`Stage3A_Rock_Clay.png` · `Stage3A_Rock_Material.png` · `Stage3A_SnowRock_Detail.png` · `Stage3A_Valley_Prototype.png` · `Stage3A_Rock_Before_After.png` · `Stage3A_Valley_Before_After.png`
-- **仅本地评审材料（不上传公共仓库）**：
-  - `renders/stage_3a/LocalOnly_RefVsStage3A_Match.png`
+- **人工验收结论**：**未通过（65/100）**，存在体素圆角积木感、远景雪包感、峡谷封闭、雪缘锯齿与岩壁流纹问题；完整保留不推广，切换至资产化制作路线进入阶段 3A.1。
 
 ---
 
-## 19. 工程保护与停驻声明
+## 19. 阶段 3A.1 完成情况（高质量岩石资产库与建模技术路线重构 — 分支 `stage-3-high-fidelity`）
 
-- 2F 及全部历史工程（V5–V8、阶段 1–2F）、冻结寒天之钉主体与材质、原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
-- **未将新地貌推广至全场景，未自行进入阶段 3B，停驻等待阶段 3A 人工样板验收。**
+- **状态**：已完成 6 款 CC0 风格化独立岩石资产（`A01–A06`）、30m 局部岩壁组合样板、局部岩台无锯齿平滑积雪测试与全部 7 张中性影棚验收图；经原版 `verify_snow_physics.verify_snow_object` 核心检测达成 **PASS（`samples = 1288`、`maxGap = 0.0m`、`floatArea = 0.0%`、`regions = 0`）**，**停驻等待人工岩石资产专项验收**。
+- **公开发布交付物（100% CC0 合法来源已登记，零第三方版权提取）**：
+  - `dragonspine_rock_library_v3a1.blend`（Git LFS 托管）
+  - `build_rock_library_v3a1.py` · `render_stage_3a1.py`
+  - `STAGE_3A1_REPORT.md` · `ROCK_ASSET_MANIFEST.md` · `renders/stage_3a1/snow_physics_audit_v3a1.json` · `renders/stage_3a1/rock_library_metrics_v3a1.json`
+  - 7 张 `1920×1080` 中性验收图：`Rock_Asset_Lineup_Clay.png` · `Rock_Asset_Lineup_Material.png` · `Hero_Rock_MultiView.png` · `Cliff_Assembly_Clay.png` · `Cliff_Assembly_Material.png` · `SnowRock_Closeup.png` · `Stage3A_vs_Stage3A1_Comparison.png`
+
+---
+
+## 20. 工程保护与停驻声明
+
+- 3A、2F 及全部历史工程（V5–V8、阶段 1–3A）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
+- **未重建完整峡谷，未替换全场景岩体，未自行进入阶段 3B，未自行宣称美术达标，停驻等待人工岩石资产专项验收。**

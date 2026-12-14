@@ -1,0 +1,39 @@
+{
+  "engine": "unmodified verify_snow_physics.verify_snow_object",
+  "blend_file": "dragonspine_rock_library_v3a1.blend",
+  "result": {
+    "problem_mesh_name": "SNOW_V3A1_LedgeTest",
+    "status": "PASS",
+    "failure_reasons": [],
+    "nm_edges": 0,
+    "deg_faces": 0,
+    "self_intersections": 0,
+    "bottom_face_count": 1288,
+    "total_sample_count": 1288,
+    "total_bottom_area_m2": 19.718,
+    "embedded_or_contact_area_ratio": 1.0,
+    "floating_area_ratio": 0.0,
+    "max_hover_gap_m": 0.0,
+    "is_whole_floating": false,
+    "has_local_floating": false,
+    "contiguous_floating_region_count": 0,
+    "worst_floating_world_coords": null,
+    "floating_regions": [],
+    "legal_supports_checked": [
+      "ASM_01_A03",
+      "ASM_02_A01",
+      "ASM_03_A03",
+      "ASM_04_A01",
+      "ASM_05_A01",
+      "ASM_06_A05",
+      "ASM_07_A05",
+      "ASM_08_A02",
+      "ASM_09_A02",
+      "ASM_10_A04",
+      "ASM_11_A04",
+      "ASM_12_A06",
+      "ASM_13_A06",
+      "ASM_14_A06"
+    ]
+  }
+}

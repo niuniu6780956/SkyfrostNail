@@ -1,0 +1,62 @@
+{
+  "A01": {
+    "name": "ROCK_A01_TiltedFaultWall",
+    "verts": 3675,
+    "faces": 6499,
+    "dims_m": [
+      12.82,
+      12.39,
+      12.79
+    ]
+  },
+  "A02": {
+    "name": "ROCK_A02_SteppedTerrace",
+    "verts": 12511,
+    "faces": 19366,
+    "dims_m": [
+      5.66,
+      11.5,
+      5.8
+    ]
+  },
+  "A03": {
+    "name": "ROCK_A03_JaggedRidgePeak",
+    "verts": 3869,
+    "faces": 7000,
+    "dims_m": [
+      9.03,
+      7.89,
+      13.2
+    ]
+  },
+  "A04": {
+    "name": "ROCK_A04_FracturedBoulder",
+    "verts": 4263,
+    "faces": 5499,
+    "dims_m": [
+      7.77,
+      3.44,
+      4.78
+    ]
+  },
+  "A05": {
+    "name": "ROCK_A05_ErodedPillar",
+    "verts": 33583,
+    "faces": 26772,
+    "dims_m": [
+      4.3,
+      5.96,
+      10.6
+    ]
+  },
+  "A06": {
+    "name": "ROCK_A06_TalusScreeCluster",
+    "verts": 6604,
+    "faces": 10199,
+    "dims_m": [
+      8.81,
+      6.0,
+      2.42
+    ]
+  }
+}
