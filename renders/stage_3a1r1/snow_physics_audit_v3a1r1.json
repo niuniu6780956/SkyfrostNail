@@ -1,0 +1,74 @@
+{
+  "stage": "3A.1R.1",
+  "blend_file": "dragonspine_rock_library_v3a1r1.blend",
+  "blend_sha256": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490",
+  "summary": {
+    "engine": "unmodified verify_snow_physics.verify_snow_object",
+    "verify_snow_physics_sha256": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
+    "total_snow_meshes": 2,
+    "passed_count": 2,
+    "failed_count": 0,
+    "overall": "PASS"
+  },
+  "per_mesh": {
+    "SNOW_V3A1R1_A02_Standalone": {
+      "problem_mesh_name": "SNOW_V3A1R1_A02_Standalone",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 1176,
+      "total_sample_count": 1176,
+      "total_bottom_area_m2": 7.598,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "ROCK_A02_SteppedTerrace"
+      ]
+    },
+    "SNOW_V3A1R1_ASM_A02_Ledge": {
+      "problem_mesh_name": "SNOW_V3A1R1_ASM_A02_Ledge",
+      "status": "PASS",
+      "failure_reasons": [],
+      "nm_edges": 0,
+      "deg_faces": 0,
+      "self_intersections": 0,
+      "bottom_face_count": 1176,
+      "total_sample_count": 1176,
+      "total_bottom_area_m2": 7.903,
+      "embedded_or_contact_area_ratio": 1.0,
+      "floating_area_ratio": 0.0,
+      "max_hover_gap_m": 0.0,
+      "is_whole_floating": false,
+      "has_local_floating": false,
+      "contiguous_floating_region_count": 0,
+      "worst_floating_world_coords": null,
+      "floating_regions": [],
+      "legal_supports_checked": [
+        "ASM_01_A03",
+        "ASM_02_A01",
+        "ASM_03_A03",
+        "ASM_04_A01",
+        "ASM_05_A01",
+        "ASM_06_A02",
+        "ASM_07_A05",
+        "ASM_08_A05",
+        "ASM_09_A02",
+        "ASM_10_A02",
+        "ASM_11_A04",
+        "ASM_12_A04",
+        "ASM_13_A04",
+        "ASM_14_A06",
+        "ASM_15_A06",
+        "ASM_16_A06"
+      ]
+    }
+  }
+}

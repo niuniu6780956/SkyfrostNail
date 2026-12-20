@@ -3,7 +3,7 @@
 > **最后更新**：2026-12-20  
 > **当前开发分支**：`stage-3a1-refinement`（基于 `stage-3-high-fidelity` 基线 `2dfdaad7e8f409275540a2fd5d347bdfe6974b7b` 创建，未合并）  
 > **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至全场景。  
-> **验收状态**：**阶段 3A.1 独立人工验收未通过；现已完成阶段 3A.1R（岩石资产库与局部岩壁精修）全部修复、独立拓扑/BVH 接触/原版雪层物理审计与 17 张全新 1920×1080 中性验收图渲染，并推送至独立修复分支 `stage-3a1-refinement`。技术检测通过不代表人工美术验收通过，现停驻等待第二轮独立人工审查（未合并分支，未进入 3A.2）。**
+> **验收状态**：**阶段 3A.1R.1（岩石资产收尾与生产准入验收）已完成全部残余拓扑清零（6/6 全闭合、`open=0, nm=0, deg=0, incN=0`、`A01–A05` 同壳自交 0）、A01/A03/A05 锐利高山节理精修、30m 主岩壁最终重组（`29.39m H`，`16/16` BVH PASS）、新增 `56.19m × 25.78m` 复用扩展测试（`24/24` BVH PASS）、原版双 A02 积雪回归 PASS 及 14 张全新 1920×1080 验收图，继续推送至 `stage-3a1-refinement`。现停驻等待独立人工美术验收（未合并分支，未进入 3A.2）。**
 
 ---
 
@@ -152,19 +152,25 @@
 
 ---
 
-## 20. 阶段 3A.1R 完成情况（岩石资产库与局部岩壁精修 — 分支 `stage-3a1-refinement`）
+## 20. 阶段 3A.1R 归档（Commit `180681ab` — 独立审查条件推进至 3A.1R.1 收尾）
 
-- **状态**：已完成 4 大核心修复项、独立网格拓扑与真实 BVH 接触审计、原版 `verify_snow_physics.verify_snow_object` 双雪层物理校验（`SNOW_V3A1R_A02_Standalone` 与 `SNOW_V3A1R_ASM_A02_Ledge` 均 **PASS**，`maxGap = 0.0m`、`floatArea = 0.0%`、`regions = 0`）及 17 张全新 1920×1080 中性验收图，**停驻等待第二轮独立人工审查**。
-- **公开发布交付物（100% CC0 合法源，全相对路径可移植脚本，`.blend` SHA-256 与渲染清单严格匹配）**：
-  - `dragonspine_rock_library_v3a1r.blend`（Git LFS 托管，SHA-256：`e7d75b9ed581ca62cb91b813b794784f3f5366bed60fd719ed2765d01b9c2f60`）
-  - `build_rock_library_v3a1r.py` · `verify_rock_library_v3a1r.py` · `render_stage_3a1r.py`
-  - `STAGE_3A1R_REPORT.md` · `ROCK_ASSET_MANIFEST_V3A1R.md`
-  - `renders/stage_3a1r/rock_library_audit_v3a1r.json` · `renders/stage_3a1r/snow_physics_audit_v3a1r.json` · `renders/stage_3a1r/render_manifest_v3a1r.json`
-  - 17 张 `1920×1080` 中性验收图（六款资产排布白模/材质、六款资产各自 4 视图白模、30m 岩壁正面/斜侧/背面/俯视/人物高度白模与材质、A02 积雪特写与侧视、A05 修复前后对比、3A.1 vs 3A.1R 同机位对比）
+- **审查结论**：相较 3A.1 取得实质进步（面数收敛、A05 去噪、A02 承雪建立、双雪层 PASS、30m 岩壁层次改善），但仍存在 `A06` 4 开口/非流形边、`A05` 5 法线边、扫描自交对、部分轮廓偏圆润及断层连续性不足问题；完整保留全部 3A.1R 资产与渲染，进入最终一轮计划内收尾 3A.1R.1。
 
 ---
 
-## 21. 工程保护与停驻声明
+## 21. 阶段 3A.1R.1 完成情况（岩石资产收尾与生产准入验收 — 分支 `stage-3a1-refinement`）
 
-- 3A.1、3A、2F 及全部历史工程（V5–V8、阶段 1–3A.1）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
-- **未合并分支，未重建完整峡谷，未替换全场景岩体，未自行进入 3A.2，技术检测通过不代表人工美术验收通过，停驻等待第二轮独立人工审查。**
+- **状态**：已完成 6/6 全闭合零阻断拓扑修复、A01/A03/A05 高山棱角精修、30m 岩壁最终重组（`39.53m W × 29.39m H`，`16/16` 真实 BVH PASS）、新增 `56.19m W × 25.78m H` 资产复用能力样板（`24/24` 真实 BVH PASS）、原版 `verify_snow_physics.verify_snow_object` 双 A02 积雪回归 PASS（`maxGap=0.0m, floatArea=0.0%, regions=0`）及全部 14 张全新 1920×1080 中性验收图，**停驻等待独立人工美术准入验收**。
+- **公开发布交付物（100% CC0 合法源，全相对路径可移植，`.blend` SHA-256 与清单 100% 一致）**：
+  - `dragonspine_rock_library_v3a1r1.blend`（Git LFS 托管，SHA-256：`ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490`）
+  - `build_rock_library_v3a1r1.py` · `verify_rock_library_v3a1r1.py` · `render_stage_3a1r1.py`
+  - `STAGE_3A1R1_REPORT.md` · `ROCK_ASSET_MANIFEST_V3A1R1.md`
+  - `renders/stage_3a1r1/rock_library_audit_v3a1r1.json` · `renders/stage_3a1r1/snow_physics_audit_v3a1r1.json` · `renders/stage_3a1r1/render_manifest_v3a1r1.json`
+  - 14 张 `1920×1080` 中性验收图（六款资产排布白模/材质、A01/A03/A05 精修前后对照、A06 底部与多视图、30m 岩壁五视角白模与材质、A02 积雪特写与侧视、3A.1R vs 3A.1R.1 同机位对比、56m 复用能力样板正面与斜侧白模）
+
+---
+
+## 22. 工程保护与停驻声明
+
+- 3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8、阶段 1–3A.1R）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
+- **未合并分支，未强推，未提前开始完整峡谷建设或 3A.2，停驻等待独立人工美术验收。**

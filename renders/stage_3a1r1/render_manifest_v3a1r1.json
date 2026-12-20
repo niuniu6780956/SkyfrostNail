@@ -1,0 +1,22 @@
+{
+  "stage": "3A.1R.1",
+  "blend_file": "dragonspine_rock_library_v3a1r1.blend",
+  "blend_sha256": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490",
+  "generated_utc": "2026-12-20T12:59:27Z",
+  "rendered_files": [
+    "Rock_Asset_Lineup_Clay.png",
+    "Rock_Asset_Lineup_Material.png",
+    "Asset_A06_Bottom_And_MultiView_Clay.png",
+    "Cliff_Assembly_Front_Clay.png",
+    "Cliff_Assembly_Oblique_Clay.png",
+    "Cliff_Assembly_Back_Clay.png",
+    "Cliff_Assembly_Top_Clay.png",
+    "Cliff_Assembly_HumanEye_Clay.png",
+    "Cliff_Assembly_Material.png",
+    "A02_SnowRock_Closeup_And_Side.png",
+    "Reusability_Cliff_Front_Clay.png",
+    "Reusability_Cliff_Oblique_Clay.png",
+    "Assets_A01_A03_A05_Before_After.png",
+    "Stage3A1R_vs_Stage3A1R1_Cliff_Comparison.png"
+  ]
+}
