@@ -1,0 +1,609 @@
+{
+  "stage": "3A.1R",
+  "blend_file": "dragonspine_rock_library_v3a1r.blend",
+  "blend_sha256": "e7d75b9ed581ca62cb91b813b794784f3f5366bed60fd719ed2765d01b9c2f60",
+  "assets": {
+    "A01": {
+      "name": "ROCK_A01_TiltedFaultWall",
+      "verts": 3083,
+      "faces": 6022,
+      "triangles": 6164,
+      "dims_xyz_m": [
+        18.365,
+        13.97,
+        12.8
+      ],
+      "height_z_m": 12.8,
+      "max_bbox_dim_m": 18.365,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "self_intersection_pairs": 1
+    },
+    "A02": {
+      "name": "ROCK_A02_SteppedTerrace",
+      "verts": 3132,
+      "faces": 6262,
+      "triangles": 6262,
+      "dims_xyz_m": [
+        11.115,
+        12.4,
+        3.868
+      ],
+      "height_z_m": 3.868,
+      "max_bbox_dim_m": 12.4,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "self_intersection_pairs": 14
+    },
+    "A03": {
+      "name": "ROCK_A03_JaggedRidgePeak",
+      "verts": 3170,
+      "faces": 6171,
+      "triangles": 6336,
+      "dims_xyz_m": [
+        11.521,
+        11.987,
+        13.4
+      ],
+      "height_z_m": 13.4,
+      "max_bbox_dim_m": 13.4,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "self_intersection_pairs": 0
+    },
+    "A04": {
+      "name": "ROCK_A04_FracturedBoulder",
+      "verts": 2695,
+      "faces": 5402,
+      "triangles": 5402,
+      "dims_xyz_m": [
+        11.051,
+        4.908,
+        4.956
+      ],
+      "height_z_m": 4.956,
+      "max_bbox_dim_m": 11.051,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "self_intersection_pairs": 212
+    },
+    "A05": {
+      "name": "ROCK_A05_ErodedPillar",
+      "verts": 2371,
+      "faces": 4625,
+      "triangles": 4754,
+      "dims_xyz_m": [
+        9.167,
+        8.259,
+        10.6
+      ],
+      "height_z_m": 10.6,
+      "max_bbox_dim_m": 10.6,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 5,
+      "self_intersection_pairs": 94
+    },
+    "A06": {
+      "name": "ROCK_A06_TalusScreeCluster",
+      "verts": 2704,
+      "faces": 5404,
+      "triangles": 5404,
+      "dims_xyz_m": [
+        8.969,
+        5.68,
+        2.626
+      ],
+      "height_z_m": 2.626,
+      "max_bbox_dim_m": 8.969,
+      "connected_components": 5,
+      "open_boundary_edges": 4,
+      "non_manifold_edges": 4,
+      "is_closed_manifold": false,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "self_intersection_pairs": 622
+    }
+  },
+  "cliff_assembly_contacts": [
+    {
+      "instance": "ASM_01_A03",
+      "mesh_min_z_m": 2.906,
+      "grounded_on_floor": false,
+      "real_mesh_contacts": 5,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 665
+        },
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 435
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 109
+        },
+        {
+          "neighbor": "ASM_05_A01",
+          "intersecting_face_pairs": 492
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 475
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_02_A01",
+      "mesh_min_z_m": -2.469,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 13,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_01_A03",
+          "intersecting_face_pairs": 665
+        },
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 396
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 715
+        },
+        {
+          "neighbor": "ASM_05_A01",
+          "intersecting_face_pairs": 501
+        },
+        {
+          "neighbor": "ASM_06_A02",
+          "intersecting_face_pairs": 411
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 625
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 593
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 510
+        },
+        {
+          "neighbor": "ASM_10_A02",
+          "intersecting_face_pairs": 297
+        },
+        {
+          "neighbor": "ASM_11_A04",
+          "intersecting_face_pairs": 268
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 155
+        },
+        {
+          "neighbor": "ASM_13_A06",
+          "intersecting_face_pairs": 180
+        },
+        {
+          "neighbor": "ASM_14_A06",
+          "intersecting_face_pairs": 175
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_03_A03",
+      "mesh_min_z_m": -1.42,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 6,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_01_A03",
+          "intersecting_face_pairs": 435
+        },
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 396
+        },
+        {
+          "neighbor": "ASM_05_A01",
+          "intersecting_face_pairs": 426
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 595
+        },
+        {
+          "neighbor": "ASM_10_A02",
+          "intersecting_face_pairs": 431
+        },
+        {
+          "neighbor": "ASM_15_A06",
+          "intersecting_face_pairs": 403
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_04_A01",
+      "mesh_min_z_m": -2.488,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 7,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_01_A03",
+          "intersecting_face_pairs": 109
+        },
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 715
+        },
+        {
+          "neighbor": "ASM_05_A01",
+          "intersecting_face_pairs": 321
+        },
+        {
+          "neighbor": "ASM_06_A02",
+          "intersecting_face_pairs": 561
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 370
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 306
+        },
+        {
+          "neighbor": "ASM_11_A04",
+          "intersecting_face_pairs": 544
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_05_A01",
+      "mesh_min_z_m": -2.175,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 5,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_01_A03",
+          "intersecting_face_pairs": 492
+        },
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 501
+        },
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 426
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 321
+        },
+        {
+          "neighbor": "ASM_06_A02",
+          "intersecting_face_pairs": 377
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_06_A02",
+      "mesh_min_z_m": -1.155,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 4,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 411
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 561
+        },
+        {
+          "neighbor": "ASM_05_A01",
+          "intersecting_face_pairs": 377
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 409
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_07_A05",
+      "mesh_min_z_m": -1.388,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 7,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_01_A03",
+          "intersecting_face_pairs": 475
+        },
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 625
+        },
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 595
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 249
+        },
+        {
+          "neighbor": "ASM_10_A02",
+          "intersecting_face_pairs": 895
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 560
+        },
+        {
+          "neighbor": "ASM_15_A06",
+          "intersecting_face_pairs": 604
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_08_A05",
+      "mesh_min_z_m": -1.393,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 6,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 593
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 370
+        },
+        {
+          "neighbor": "ASM_06_A02",
+          "intersecting_face_pairs": 409
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 743
+        },
+        {
+          "neighbor": "ASM_11_A04",
+          "intersecting_face_pairs": 428
+        },
+        {
+          "neighbor": "ASM_13_A06",
+          "intersecting_face_pairs": 106
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_09_A02",
+      "mesh_min_z_m": -0.64,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 8,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 510
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 306
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 249
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 743
+        },
+        {
+          "neighbor": "ASM_11_A04",
+          "intersecting_face_pairs": 153
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 288
+        },
+        {
+          "neighbor": "ASM_13_A06",
+          "intersecting_face_pairs": 570
+        },
+        {
+          "neighbor": "ASM_14_A06",
+          "intersecting_face_pairs": 281
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_10_A02",
+      "mesh_min_z_m": -0.737,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 5,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 297
+        },
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 431
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 895
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 235
+        },
+        {
+          "neighbor": "ASM_15_A06",
+          "intersecting_face_pairs": 735
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_11_A04",
+      "mesh_min_z_m": -0.962,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 4,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 268
+        },
+        {
+          "neighbor": "ASM_04_A01",
+          "intersecting_face_pairs": 544
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 428
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 153
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_12_A04",
+      "mesh_min_z_m": -0.811,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 6,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 155
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 560
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 288
+        },
+        {
+          "neighbor": "ASM_10_A02",
+          "intersecting_face_pairs": 235
+        },
+        {
+          "neighbor": "ASM_14_A06",
+          "intersecting_face_pairs": 191
+        },
+        {
+          "neighbor": "ASM_15_A06",
+          "intersecting_face_pairs": 168
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_13_A06",
+      "mesh_min_z_m": -0.376,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 3,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 180
+        },
+        {
+          "neighbor": "ASM_08_A05",
+          "intersecting_face_pairs": 106
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 570
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_14_A06",
+      "mesh_min_z_m": -0.367,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 3,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_02_A01",
+          "intersecting_face_pairs": 175
+        },
+        {
+          "neighbor": "ASM_09_A02",
+          "intersecting_face_pairs": 281
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 191
+        }
+      ],
+      "support_status": "PASS"
+    },
+    {
+      "instance": "ASM_15_A06",
+      "mesh_min_z_m": -0.373,
+      "grounded_on_floor": true,
+      "real_mesh_contacts": 4,
+      "contacted_neighbors": [
+        {
+          "neighbor": "ASM_03_A03",
+          "intersecting_face_pairs": 403
+        },
+        {
+          "neighbor": "ASM_07_A05",
+          "intersecting_face_pairs": 604
+        },
+        {
+          "neighbor": "ASM_10_A02",
+          "intersecting_face_pairs": 735
+        },
+        {
+          "neighbor": "ASM_12_A04",
+          "intersecting_face_pairs": 168
+        }
+      ],
+      "support_status": "PASS"
+    }
+  ],
+  "assembly_all_supported": true
+}
