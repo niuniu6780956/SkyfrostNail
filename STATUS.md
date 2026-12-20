@@ -1,9 +1,9 @@
 # 项目开发状态（STATUS）
 
 > **最后更新**：2026-12-20  
-> **当前开发分支**：`stage-3a1-refinement`（基于 `stage-3-high-fidelity` 基线 `2dfdaad7e8f409275540a2fd5d347bdfe6974b7b` 创建，未合并）  
-> **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至全场景。  
-> **验收状态**：**阶段 3A.1R.1（岩石资产收尾与生产准入验收）已完成全部残余拓扑清零（6/6 全闭合、`open=0, nm=0, deg=0, incN=0`、`A01–A05` 同壳自交 0）、A01/A03/A05 锐利高山节理精修、30m 主岩壁最终重组（`29.39m H`，`16/16` BVH PASS）、新增 `56.19m × 25.78m` 复用扩展测试（`24/24` BVH PASS）、原版双 A02 积雪回归 PASS 及 14 张全新 1920×1080 验收图，继续推送至 `stage-3a1-refinement`。现停驻等待独立人工美术验收（未合并分支，未进入 3A.2）。**
+> **当前开发分支**：`stage-3a2a-canyon-blockout`（基于 3A.1R.1 基线 `8ce3eb81fc2dfb3dedbf226c7ec8381c91b0d22c` 独立创建，未合并）  
+> **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至后续阶段。  
+> **验收状态**：**阶段 3A.1R.1 已获阶段性有条件通过；现已完成 Stage 3A.2A（高山峡谷空间白模验证）——完成 `A06` 唯一微自交局部清零（6/6 共享岩石资产全闭合 0 自交）、220m 纵深非对称 S 型高山峡谷白模（86 岩石共享实例，0 悬空）、双 A02 局部积雪原版物理回归 PASS 及 12 张全新 1920×1080 中性白模验收图（含 Rev 2 架构重排消除首轮平行岩墙与黑屏问题），推送至 `stage-3a2a-canyon-blockout`。现停驻等待人工空间白模验收，未进入 3A.2B。**
 
 ---
 
@@ -158,19 +158,25 @@
 
 ---
 
-## 21. 阶段 3A.1R.1 完成情况（岩石资产收尾与生产准入验收 — 分支 `stage-3a1-refinement`）
+## 21. 阶段 3A.1R.1 归档（Commit `8ce3eb81` — 阶段性有条件通过，推进至 3A.2A 峡谷空间验证）
 
-- **状态**：已完成 6/6 全闭合零阻断拓扑修复、A01/A03/A05 高山棱角精修、30m 岩壁最终重组（`39.53m W × 29.39m H`，`16/16` 真实 BVH PASS）、新增 `56.19m W × 25.78m H` 资产复用能力样板（`24/24` 真实 BVH PASS）、原版 `verify_snow_physics.verify_snow_object` 双 A02 积雪回归 PASS（`maxGap=0.0m, floatArea=0.0%, regions=0`）及全部 14 张全新 1920×1080 中性验收图，**停驻等待独立人工美术准入验收**。
-- **公开发布交付物（100% CC0 合法源，全相对路径可移植，`.blend` SHA-256 与清单 100% 一致）**：
-  - `dragonspine_rock_library_v3a1r1.blend`（Git LFS 托管，SHA-256：`ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490`）
-  - `build_rock_library_v3a1r1.py` · `verify_rock_library_v3a1r1.py` · `render_stage_3a1r1.py`
-  - `STAGE_3A1R1_REPORT.md` · `ROCK_ASSET_MANIFEST_V3A1R1.md`
-  - `renders/stage_3a1r1/rock_library_audit_v3a1r1.json` · `renders/stage_3a1r1/snow_physics_audit_v3a1r1.json` · `renders/stage_3a1r1/render_manifest_v3a1r1.json`
-  - 14 张 `1920×1080` 中性验收图（六款资产排布白模/材质、A01/A03/A05 精修前后对照、A06 底部与多视图、30m 岩壁五视角白模与材质、A02 积雪特写与侧视、3A.1R vs 3A.1R.1 同机位对比、56m 复用能力样板正面与斜侧白模）
+- **审查结论**：6/6 岩石资产达到可进入空间验证的生产准入基础，完整保留 `dragonspine_rock_library_v3a1r1.blend` 与全部 14 张验收图，切出独立分支 `stage-3a2a-canyon-blockout` 启动 Stage 3A.2A。
 
 ---
 
-## 22. 工程保护与停驻声明
+## 22. Stage 3A.2A 完成情况（高山峡谷空间白模验证 — 分支 `stage-3a2a-canyon-blockout`）
 
-- 3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8、阶段 1–3A.1R）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留未覆盖。
-- **未合并分支，未强推，未提前开始完整峡谷建设或 3A.2，停驻等待独立人工美术验收。**
+- **状态**：已完成最小范围 `A06` 局部自交清零（6/6 共享岩石资产 `closed=True, open=0, nm=0, deg=0, incN=0, trueIntra=0`）、220m 纵深非对称 S 弯原创高山峡谷白模（近景 33.15m / 中景 67.60m / 远景 109.32m，86 共享岩石实例 `Floating=0`）、双 A02 局部积雪原版物理回归 PASS（`maxGap=0.0m, floatArea=0.0%, regions=0`）及 12 张全新 1920×1080 中性白模验收图，**停驻等待人工验收**。
+- **公开发布交付物（100% 复用 6 款 CC0 共享网格，全相对路径，`.blend` SHA-256 与审计清单严格一致）**：
+  - `dragonspine_canyon_blockout_v3a2a.blend`（Git LFS 托管，SHA-256：`95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e`）
+  - `build_canyon_v3a2a.py` · `verify_canyon_v3a2a.py` · `render_stage_3a2a.py`
+  - `STAGE_3A2A_REPORT.md` · `CANYON_LAYOUT_MANIFEST.md`
+  - `renders/stage_3a2a/canyon_geometry_audit.json` · `renders/stage_3a2a/snow_physics_audit.json` · `renders/stage_3a2a/render_manifest.json`
+  - 12 张 `1920×1080` 中性白模验收图（鸟瞰、正交俯视、入口/中段/出口人物视角、反向检查、左/右岩壁、远景山脊剪影、岩体连接近景、局部岩雪测试、人物与山体比例）
+
+---
+
+## 23. 工程保护与停驻声明
+
+- 3A.1R.1、3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留零覆盖。
+- **未合并分支，未强推，未进入 3A.2B、全峡谷积雪、植被或最终材质灯光阶段，停驻等待人工验收。**

@@ -1,0 +1,1897 @@
+{
+  "stage": "3A.2A",
+  "blend_file": "dragonspine_canyon_blockout_v3a2a.blend",
+  "blend_sha256": "95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e",
+  "shared_rock_assets_topology": {
+    "A01": {
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "verts": 2841,
+      "faces": 5680,
+      "triangles": 5680,
+      "dims_xyz_m": [
+        14.008,
+        13.253,
+        12.712
+      ],
+      "height_z_m": 12.712,
+      "max_bbox_dim_m": 14.008,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 0,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A02": {
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "verts": 3101,
+      "faces": 6200,
+      "triangles": 6200,
+      "dims_xyz_m": [
+        11.107,
+        12.38,
+        3.858
+      ],
+      "height_z_m": 3.858,
+      "max_bbox_dim_m": 12.38,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 0,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A03": {
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "verts": 3001,
+      "faces": 5998,
+      "triangles": 5998,
+      "dims_xyz_m": [
+        10.925,
+        9.637,
+        13.427
+      ],
+      "height_z_m": 13.427,
+      "max_bbox_dim_m": 13.427,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 0,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A04": {
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "verts": 2696,
+      "faces": 5396,
+      "triangles": 5396,
+      "dims_xyz_m": [
+        14.555,
+        6.745,
+        4.936
+      ],
+      "height_z_m": 4.936,
+      "max_bbox_dim_m": 14.555,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 0,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A05": {
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "verts": 2348,
+      "faces": 4700,
+      "triangles": 4700,
+      "dims_xyz_m": [
+        9.867,
+        9.215,
+        10.526
+      ],
+      "height_z_m": 10.526,
+      "max_bbox_dim_m": 10.526,
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 0,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A06": {
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "verts": 2705,
+      "faces": 5400,
+      "triangles": 5400,
+      "dims_xyz_m": [
+        8.464,
+        5.786,
+        2.09
+      ],
+      "height_z_m": 2.09,
+      "max_bbox_dim_m": 8.464,
+      "connected_components": 5,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "bvh_nonadj_candidates": 479,
+      "true_intra_self_intersections": 0,
+      "inter_component_contacts": 479,
+      "bvh_false_positives_non_piercing": 0
+    }
+  },
+  "canyon_spatial_summary": {
+    "canyon_pass_depth_m": 220.0,
+    "corridor_width_min_m": 17.7,
+    "corridor_width_max_m": 120.0,
+    "corridor_width_avg_m": 46.13,
+    "road_ascent_z_m": 13.12,
+    "max_heights_above_terrain_m": {
+      "FOREGROUND_ROCKS": 33.15,
+      "MIDGROUND_ROCKS": 67.6,
+      "BACKGROUND_RIDGES": 109.32
+    },
+    "instance_counts_by_group": {
+      "FOREGROUND_ROCKS": 30,
+      "MIDGROUND_ROCKS": 40,
+      "BACKGROUND_RIDGES": 16
+    },
+    "total_rock_instances": 86,
+    "floating_instance_count": 0,
+    "floating_instances": [],
+    "all_rocks_supported": true,
+    "corridor_profile_samples": [
+      {
+        "y_m": 10,
+        "path_x_m": -10.86,
+        "path_z_m": 0.68,
+        "left_wall_dist_m": 5.48,
+        "right_wall_dist_m": 12.22,
+        "clear_corridor_width_m": 17.7
+      },
+      {
+        "y_m": 20,
+        "path_x_m": -8.64,
+        "path_z_m": 1.38,
+        "left_wall_dist_m": 6.12,
+        "right_wall_dist_m": 15.08,
+        "clear_corridor_width_m": 21.2
+      },
+      {
+        "y_m": 30,
+        "path_x_m": -6.27,
+        "path_z_m": 2.09,
+        "left_wall_dist_m": 8.57,
+        "right_wall_dist_m": 19.16,
+        "clear_corridor_width_m": 27.73
+      },
+      {
+        "y_m": 40,
+        "path_x_m": -3.69,
+        "path_z_m": 2.77,
+        "left_wall_dist_m": 12.3,
+        "right_wall_dist_m": 21.2,
+        "clear_corridor_width_m": 33.5
+      },
+      {
+        "y_m": 50,
+        "path_x_m": -0.89,
+        "path_z_m": 3.43,
+        "left_wall_dist_m": 8.76,
+        "right_wall_dist_m": 18.32,
+        "clear_corridor_width_m": 27.08
+      },
+      {
+        "y_m": 60,
+        "path_x_m": 2.11,
+        "path_z_m": 4.06,
+        "left_wall_dist_m": 5.23,
+        "right_wall_dist_m": 21.46,
+        "clear_corridor_width_m": 26.69
+      },
+      {
+        "y_m": 70,
+        "path_x_m": 5.27,
+        "path_z_m": 4.64,
+        "left_wall_dist_m": 10.5,
+        "right_wall_dist_m": 11.82,
+        "clear_corridor_width_m": 22.31
+      },
+      {
+        "y_m": 80,
+        "path_x_m": 8.49,
+        "path_z_m": 5.19,
+        "left_wall_dist_m": 15.37,
+        "right_wall_dist_m": 16.61,
+        "clear_corridor_width_m": 31.97
+      },
+      {
+        "y_m": 90,
+        "path_x_m": 11.65,
+        "path_z_m": 5.71,
+        "left_wall_dist_m": 60.0,
+        "right_wall_dist_m": 60.0,
+        "clear_corridor_width_m": 120.0
+      },
+      {
+        "y_m": 100,
+        "path_x_m": 14.61,
+        "path_z_m": 6.2,
+        "left_wall_dist_m": 14.33,
+        "right_wall_dist_m": 11.33,
+        "clear_corridor_width_m": 25.65
+      },
+      {
+        "y_m": 110,
+        "path_x_m": 17.19,
+        "path_z_m": 6.68,
+        "left_wall_dist_m": 14.97,
+        "right_wall_dist_m": 6.81,
+        "clear_corridor_width_m": 21.78
+      },
+      {
+        "y_m": 120,
+        "path_x_m": 19.25,
+        "path_z_m": 7.14,
+        "left_wall_dist_m": 17.07,
+        "right_wall_dist_m": 4.58,
+        "clear_corridor_width_m": 21.65
+      },
+      {
+        "y_m": 130,
+        "path_x_m": 20.61,
+        "path_z_m": 7.6,
+        "left_wall_dist_m": 14.04,
+        "right_wall_dist_m": 60.0,
+        "clear_corridor_width_m": 74.04
+      },
+      {
+        "y_m": 140,
+        "path_x_m": 21.15,
+        "path_z_m": 8.07,
+        "left_wall_dist_m": 60.0,
+        "right_wall_dist_m": 11.5,
+        "clear_corridor_width_m": 71.5
+      },
+      {
+        "y_m": 150,
+        "path_x_m": 20.78,
+        "path_z_m": 8.57,
+        "left_wall_dist_m": 60.0,
+        "right_wall_dist_m": 5.82,
+        "clear_corridor_width_m": 65.82
+      },
+      {
+        "y_m": 160,
+        "path_x_m": 19.43,
+        "path_z_m": 9.1,
+        "left_wall_dist_m": 60.0,
+        "right_wall_dist_m": 8.42,
+        "clear_corridor_width_m": 68.42
+      },
+      {
+        "y_m": 170,
+        "path_x_m": 17.1,
+        "path_z_m": 9.66,
+        "left_wall_dist_m": 38.78,
+        "right_wall_dist_m": 15.04,
+        "clear_corridor_width_m": 53.81
+      },
+      {
+        "y_m": 180,
+        "path_x_m": 13.84,
+        "path_z_m": 10.27,
+        "left_wall_dist_m": 60.0,
+        "right_wall_dist_m": 11.76,
+        "clear_corridor_width_m": 71.76
+      },
+      {
+        "y_m": 190,
+        "path_x_m": 9.74,
+        "path_z_m": 10.92,
+        "left_wall_dist_m": 31.22,
+        "right_wall_dist_m": 24.14,
+        "clear_corridor_width_m": 55.36
+      },
+      {
+        "y_m": 200,
+        "path_x_m": 4.95,
+        "path_z_m": 11.61,
+        "left_wall_dist_m": 26.99,
+        "right_wall_dist_m": 17.74,
+        "clear_corridor_width_m": 44.73
+      },
+      {
+        "y_m": 210,
+        "path_x_m": -0.34,
+        "path_z_m": 12.35,
+        "left_wall_dist_m": 26.99,
+        "right_wall_dist_m": 39.14,
+        "clear_corridor_width_m": 66.13
+      }
+    ]
+  },
+  "scene_integrity_and_stats": {
+    "blend_reopen_ok": true,
+    "missing_external_dependencies": [],
+    "missing_dependency_count": 0,
+    "total_mesh_objects": 95,
+    "unique_mesh_datablocks": 12,
+    "instanced_total_polygons": 509832,
+    "instanced_total_triangles": 527152,
+    "verify_snow_physics_sha256": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
+    "rock_library_v3a1r1_sha256": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490"
+  },
+  "rock_instance_support_audit": [
+    {
+      "instance": "FG_L01_EntrySpur_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.2,
+        1.95,
+        2.15
+      ],
+      "local_terrain_z_m": 3.66,
+      "mesh_min_z_m": -1.07,
+      "mesh_max_z_m": 27.54,
+      "height_above_local_terrain_m": 23.88,
+      "terrain_contact_pairs": 258,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L02_MainFaultWall_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.15,
+        1.85,
+        2.4
+      ],
+      "local_terrain_z_m": 5.34,
+      "mesh_min_z_m": -1.84,
+      "mesh_max_z_m": 33.33,
+      "height_above_local_terrain_m": 27.99,
+      "terrain_contact_pairs": 275,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L03_CrestPeak_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.45,
+        2.15,
+        2.55
+      ],
+      "local_terrain_z_m": 7.35,
+      "mesh_min_z_m": 3.04,
+      "mesh_max_z_m": 36.16,
+      "height_above_local_terrain_m": 28.82,
+      "terrain_contact_pairs": 515,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L04_VerticalRib_A05",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.55,
+        1.42,
+        1.82
+      ],
+      "local_terrain_z_m": 1.63,
+      "mesh_min_z_m": -1.83,
+      "mesh_max_z_m": 18.63,
+      "height_above_local_terrain_m": 17.0,
+      "terrain_contact_pairs": 250,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L05_AngleCrag_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.15,
+        1.9,
+        2.45
+      ],
+      "local_terrain_z_m": 7.1,
+      "mesh_min_z_m": 1.61,
+      "mesh_max_z_m": 33.84,
+      "height_above_local_terrain_m": 26.74,
+      "terrain_contact_pairs": 241,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L06_CliffButtress_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.25,
+        1.95,
+        2.55
+      ],
+      "local_terrain_z_m": 9.89,
+      "mesh_min_z_m": 2.94,
+      "mesh_max_z_m": 40.6,
+      "height_above_local_terrain_m": 30.71,
+      "terrain_contact_pairs": 307,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L07_FissureRib_A05",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.5,
+        1.38,
+        1.88
+      ],
+      "local_terrain_z_m": 7.73,
+      "mesh_min_z_m": 3.55,
+      "mesh_max_z_m": 24.5,
+      "height_above_local_terrain_m": 16.77,
+      "terrain_contact_pairs": 228,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L08_HeroTerrace_A02",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.55,
+        1.48,
+        1.55
+      ],
+      "local_terrain_z_m": 4.2,
+      "mesh_min_z_m": 2.4,
+      "mesh_max_z_m": 8.97,
+      "height_above_local_terrain_m": 4.77,
+      "terrain_contact_pairs": 269,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L09_OuterSpur_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.85,
+        2.5,
+        2.45
+      ],
+      "local_terrain_z_m": 8.06,
+      "mesh_min_z_m": 1.16,
+      "mesh_max_z_m": 37.93,
+      "height_above_local_terrain_m": 29.87,
+      "terrain_contact_pairs": 246,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L10_OuterRidge_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.15,
+        2.75,
+        2.85
+      ],
+      "local_terrain_z_m": 13.22,
+      "mesh_min_z_m": 6.28,
+      "mesh_max_z_m": 44.32,
+      "height_above_local_terrain_m": 31.1,
+      "terrain_contact_pairs": 255,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L11_FarWestToe_A02",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        3.1,
+        2.8,
+        2.65
+      ],
+      "local_terrain_z_m": 13.44,
+      "mesh_min_z_m": 7.6,
+      "mesh_max_z_m": 18.24,
+      "height_above_local_terrain_m": 4.81,
+      "terrain_contact_pairs": 301,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L12_FootWedge_A04",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.28,
+        1.18,
+        1.24
+      ],
+      "local_terrain_z_m": 2.0,
+      "mesh_min_z_m": -0.64,
+      "mesh_max_z_m": 5.89,
+      "height_above_local_terrain_m": 3.9,
+      "terrain_contact_pairs": 404,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L13_FootWedge_A04",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.25,
+        1.16,
+        1.22
+      ],
+      "local_terrain_z_m": 3.67,
+      "mesh_min_z_m": 0.97,
+      "mesh_max_z_m": 7.56,
+      "height_above_local_terrain_m": 3.89,
+      "terrain_contact_pairs": 418,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L14_Talus_A06",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.42,
+        1.32,
+        1.28
+      ],
+      "local_terrain_z_m": 2.84,
+      "mesh_min_z_m": 1.84,
+      "mesh_max_z_m": 4.52,
+      "height_above_local_terrain_m": 1.67,
+      "terrain_contact_pairs": 292,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L15_Talus_A06",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.36,
+        1.26,
+        1.22
+      ],
+      "local_terrain_z_m": 2.42,
+      "mesh_min_z_m": 1.08,
+      "mesh_max_z_m": 3.63,
+      "height_above_local_terrain_m": 1.2,
+      "terrain_contact_pairs": 314,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_L16_Talus_A06",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.38,
+        1.28,
+        1.24
+      ],
+      "local_terrain_z_m": 7.76,
+      "mesh_min_z_m": 6.29,
+      "mesh_max_z_m": 8.88,
+      "height_above_local_terrain_m": 1.12,
+      "terrain_contact_pairs": 201,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R01_EntryTerrace_A02",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.65,
+        1.55,
+        1.65
+      ],
+      "local_terrain_z_m": 4.15,
+      "mesh_min_z_m": 2.02,
+      "mesh_max_z_m": 8.43,
+      "height_above_local_terrain_m": 4.28,
+      "terrain_contact_pairs": 214,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R02_BrokenWall_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        1.88,
+        1.68,
+        1.85
+      ],
+      "local_terrain_z_m": 6.92,
+      "mesh_min_z_m": -0.65,
+      "mesh_max_z_m": 25.09,
+      "height_above_local_terrain_m": 18.18,
+      "terrain_contact_pairs": 275,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R03_AngledCrag_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.05,
+        1.85,
+        2.05
+      ],
+      "local_terrain_z_m": 7.78,
+      "mesh_min_z_m": 2.38,
+      "mesh_max_z_m": 34.07,
+      "height_above_local_terrain_m": 26.29,
+      "terrain_contact_pairs": 273,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R04_MidBench_A02",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.65,
+        1.55,
+        1.6
+      ],
+      "local_terrain_z_m": 7.37,
+      "mesh_min_z_m": 5.3,
+      "mesh_max_z_m": 11.25,
+      "height_above_local_terrain_m": 3.88,
+      "terrain_contact_pairs": 289,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R05_SteppedWall_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.15,
+        1.88,
+        2.25
+      ],
+      "local_terrain_z_m": 9.32,
+      "mesh_min_z_m": 1.2,
+      "mesh_max_z_m": 32.55,
+      "height_above_local_terrain_m": 23.23,
+      "terrain_contact_pairs": 266,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R06_RibPillar_A05",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.45,
+        1.35,
+        1.68
+      ],
+      "local_terrain_z_m": 8.5,
+      "mesh_min_z_m": 4.62,
+      "mesh_max_z_m": 23.22,
+      "height_above_local_terrain_m": 14.72,
+      "terrain_contact_pairs": 256,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R07_GorgeApproach_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.25,
+        2.0,
+        2.4
+      ],
+      "local_terrain_z_m": 10.75,
+      "mesh_min_z_m": 3.85,
+      "mesh_max_z_m": 40.38,
+      "height_above_local_terrain_m": 29.63,
+      "terrain_contact_pairs": 290,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R08_OuterSpur_A01",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.75,
+        2.4,
+        2.25
+      ],
+      "local_terrain_z_m": 10.87,
+      "mesh_min_z_m": 2.29,
+      "mesh_max_z_m": 32.91,
+      "height_above_local_terrain_m": 22.03,
+      "terrain_contact_pairs": 233,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R09_OuterCrag_A03",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.05,
+        2.7,
+        2.75
+      ],
+      "local_terrain_z_m": 14.14,
+      "mesh_min_z_m": 7.32,
+      "mesh_max_z_m": 47.29,
+      "height_above_local_terrain_m": 33.15,
+      "terrain_contact_pairs": 259,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R10_FarEastBench_A02",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        3.0,
+        2.75,
+        2.5
+      ],
+      "local_terrain_z_m": 14.59,
+      "mesh_min_z_m": 9.21,
+      "mesh_max_z_m": 19.95,
+      "height_above_local_terrain_m": 5.35,
+      "terrain_contact_pairs": 217,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R11_FootWedge_A04",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.28,
+        1.2,
+        1.18
+      ],
+      "local_terrain_z_m": 5.8,
+      "mesh_min_z_m": 3.3,
+      "mesh_max_z_m": 10.21,
+      "height_above_local_terrain_m": 4.41,
+      "terrain_contact_pairs": 428,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R12_FootWedge_A04",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.3,
+        1.22,
+        1.24
+      ],
+      "local_terrain_z_m": 8.27,
+      "mesh_min_z_m": 5.63,
+      "mesh_max_z_m": 12.96,
+      "height_above_local_terrain_m": 4.68,
+      "terrain_contact_pairs": 414,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R13_Talus_A06",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.38,
+        1.28,
+        1.22
+      ],
+      "local_terrain_z_m": 4.21,
+      "mesh_min_z_m": 3.07,
+      "mesh_max_z_m": 5.62,
+      "height_above_local_terrain_m": 1.41,
+      "terrain_contact_pairs": 469,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "FG_R14_Talus_A06",
+      "group": "FOREGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.42,
+        1.32,
+        1.24
+      ],
+      "local_terrain_z_m": 6.77,
+      "mesh_min_z_m": 5.41,
+      "mesh_max_z_m": 8.0,
+      "height_above_local_terrain_m": 1.23,
+      "terrain_contact_pairs": 360,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L01_GorgeInner_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.45,
+        2.15,
+        2.85
+      ],
+      "local_terrain_z_m": 11.46,
+      "mesh_min_z_m": 3.28,
+      "mesh_max_z_m": 44.61,
+      "height_above_local_terrain_m": 33.15,
+      "terrain_contact_pairs": 295,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 5,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L02_ButtressRib_A05",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.95,
+        1.82,
+        2.55
+      ],
+      "local_terrain_z_m": 11.16,
+      "mesh_min_z_m": 6.32,
+      "mesh_max_z_m": 34.71,
+      "height_above_local_terrain_m": 23.55,
+      "terrain_contact_pairs": 256,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 5,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L03_MidWall_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.85,
+        2.5,
+        3.35
+      ],
+      "local_terrain_z_m": 13.99,
+      "mesh_min_z_m": 6.84,
+      "mesh_max_z_m": 50.6,
+      "height_above_local_terrain_m": 36.61,
+      "terrain_contact_pairs": 286,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L04_BastionCore_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        3.25,
+        2.85,
+        3.85
+      ],
+      "local_terrain_z_m": 14.89,
+      "mesh_min_z_m": 8.67,
+      "mesh_max_z_m": 63.64,
+      "height_above_local_terrain_m": 48.75,
+      "terrain_contact_pairs": 232,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L05_BastionPeak1_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.65,
+        3.2,
+        4.95
+      ],
+      "local_terrain_z_m": 16.04,
+      "mesh_min_z_m": 10.04,
+      "mesh_max_z_m": 74.7,
+      "height_above_local_terrain_m": 58.66,
+      "terrain_contact_pairs": 340,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L06_BastionPeak2_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.85,
+        3.35,
+        5.25
+      ],
+      "local_terrain_z_m": 18.39,
+      "mesh_min_z_m": 12.15,
+      "mesh_max_z_m": 79.68,
+      "height_above_local_terrain_m": 61.29,
+      "terrain_contact_pairs": 366,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L07_MidTerrace_A02",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.72,
+        1.62,
+        1.82
+      ],
+      "local_terrain_z_m": 12.34,
+      "mesh_min_z_m": 10.23,
+      "mesh_max_z_m": 17.9,
+      "height_above_local_terrain_m": 5.56,
+      "terrain_contact_pairs": 233,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L08_TerraceBase_A04",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.48,
+        1.38,
+        1.48
+      ],
+      "local_terrain_z_m": 11.8,
+      "mesh_min_z_m": 8.88,
+      "mesh_max_z_m": 16.65,
+      "height_above_local_terrain_m": 4.86,
+      "terrain_contact_pairs": 417,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L09_UpperBend_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.75,
+        2.4,
+        3.2
+      ],
+      "local_terrain_z_m": 16.51,
+      "mesh_min_z_m": 8.01,
+      "mesh_max_z_m": 54.46,
+      "height_above_local_terrain_m": 37.95,
+      "terrain_contact_pairs": 300,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L10_ExitWall_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.25,
+        2.85,
+        3.85
+      ],
+      "local_terrain_z_m": 17.08,
+      "mesh_min_z_m": 10.07,
+      "mesh_max_z_m": 60.64,
+      "height_above_local_terrain_m": 43.56,
+      "terrain_contact_pairs": 316,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L11_ExitShoulder_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        3.15,
+        2.75,
+        3.45
+      ],
+      "local_terrain_z_m": 17.67,
+      "mesh_min_z_m": 9.13,
+      "mesh_max_z_m": 59.17,
+      "height_above_local_terrain_m": 41.5,
+      "terrain_contact_pairs": 266,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L12_ExitTerrace_A02",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.95,
+        1.82,
+        1.95
+      ],
+      "local_terrain_z_m": 16.14,
+      "mesh_min_z_m": 13.63,
+      "mesh_max_z_m": 21.3,
+      "height_above_local_terrain_m": 5.17,
+      "terrain_contact_pairs": 259,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L13_WestFlank1_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        3.9,
+        3.45,
+        3.95
+      ],
+      "local_terrain_z_m": 19.15,
+      "mesh_min_z_m": 11.51,
+      "mesh_max_z_m": 67.84,
+      "height_above_local_terrain_m": 48.69,
+      "terrain_contact_pairs": 328,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L14_WestFlank2_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        4.1,
+        3.6,
+        4.35
+      ],
+      "local_terrain_z_m": 22.19,
+      "mesh_min_z_m": 14.63,
+      "mesh_max_z_m": 72.43,
+      "height_above_local_terrain_m": 50.24,
+      "terrain_contact_pairs": 293,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L15_WestSpur_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        4.2,
+        3.65,
+        4.45
+      ],
+      "local_terrain_z_m": 22.02,
+      "mesh_min_z_m": 12.8,
+      "mesh_max_z_m": 76.93,
+      "height_above_local_terrain_m": 54.92,
+      "terrain_contact_pairs": 295,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L16_FarWestRidge_A02",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        3.9,
+        3.5,
+        3.6
+      ],
+      "local_terrain_z_m": 22.37,
+      "mesh_min_z_m": 15.83,
+      "mesh_max_z_m": 30.12,
+      "height_above_local_terrain_m": 7.76,
+      "terrain_contact_pairs": 290,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L17_FootWedge_A04",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.38,
+        1.28,
+        1.34
+      ],
+      "local_terrain_z_m": 9.95,
+      "mesh_min_z_m": 6.86,
+      "mesh_max_z_m": 14.1,
+      "height_above_local_terrain_m": 4.16,
+      "terrain_contact_pairs": 289,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L18_FootWedge_A04",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.45,
+        1.35,
+        1.4
+      ],
+      "local_terrain_z_m": 15.03,
+      "mesh_min_z_m": 12.38,
+      "mesh_max_z_m": 19.76,
+      "height_above_local_terrain_m": 4.73,
+      "terrain_contact_pairs": 423,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L19_Talus_A06",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.48,
+        1.38,
+        1.32
+      ],
+      "local_terrain_z_m": 10.49,
+      "mesh_min_z_m": 9.23,
+      "mesh_max_z_m": 11.99,
+      "height_above_local_terrain_m": 1.5,
+      "terrain_contact_pairs": 450,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_L20_Talus_A06",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.52,
+        1.42,
+        1.36
+      ],
+      "local_terrain_z_m": 15.44,
+      "mesh_min_z_m": 13.88,
+      "mesh_max_z_m": 16.72,
+      "height_above_local_terrain_m": 1.29,
+      "terrain_contact_pairs": 207,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R01_SpurWall_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.55,
+        2.25,
+        2.85
+      ],
+      "local_terrain_z_m": 11.1,
+      "mesh_min_z_m": 2.03,
+      "mesh_max_z_m": 40.67,
+      "height_above_local_terrain_m": 29.57,
+      "terrain_contact_pairs": 223,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R02_SpurNose_A05",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.95,
+        1.82,
+        2.6
+      ],
+      "local_terrain_z_m": 8.82,
+      "mesh_min_z_m": 5.23,
+      "mesh_max_z_m": 33.67,
+      "height_above_local_terrain_m": 24.85,
+      "terrain_contact_pairs": 317,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R03_SpurPeak_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.45,
+        3.05,
+        4.35
+      ],
+      "local_terrain_z_m": 11.65,
+      "mesh_min_z_m": 5.92,
+      "mesh_max_z_m": 68.49,
+      "height_above_local_terrain_m": 56.84,
+      "terrain_contact_pairs": 356,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R04_BendCliff_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        2.7,
+        2.4,
+        3.25
+      ],
+      "local_terrain_z_m": 12.67,
+      "mesh_min_z_m": 5.09,
+      "mesh_max_z_m": 51.66,
+      "height_above_local_terrain_m": 38.98,
+      "terrain_contact_pairs": 303,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R05_MidBridge_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.75,
+        2.4,
+        3.2
+      ],
+      "local_terrain_z_m": 11.81,
+      "mesh_min_z_m": 3.31,
+      "mesh_max_z_m": 46.33,
+      "height_above_local_terrain_m": 34.52,
+      "terrain_contact_pairs": 212,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 5,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R06_RightTerrace_A02",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        1.8,
+        1.7,
+        1.85
+      ],
+      "local_terrain_z_m": 10.87,
+      "mesh_min_z_m": 8.72,
+      "mesh_max_z_m": 16.25,
+      "height_above_local_terrain_m": 5.38,
+      "terrain_contact_pairs": 209,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R07_ExitCliff_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        2.95,
+        2.55,
+        3.45
+      ],
+      "local_terrain_z_m": 16.33,
+      "mesh_min_z_m": 4.63,
+      "mesh_max_z_m": 51.41,
+      "height_above_local_terrain_m": 35.08,
+      "terrain_contact_pairs": 245,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R08_EastBastion_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.85,
+        3.4,
+        5.15
+      ],
+      "local_terrain_z_m": 17.24,
+      "mesh_min_z_m": 9.03,
+      "mesh_max_z_m": 84.84,
+      "height_above_local_terrain_m": 67.6,
+      "terrain_contact_pairs": 227,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R09_ExitWall_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        3.2,
+        2.85,
+        3.9
+      ],
+      "local_terrain_z_m": 18.32,
+      "mesh_min_z_m": 10.41,
+      "mesh_max_z_m": 66.77,
+      "height_above_local_terrain_m": 48.44,
+      "terrain_contact_pairs": 284,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R10_ExitSpire_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        3.75,
+        3.3,
+        4.45
+      ],
+      "local_terrain_z_m": 22.94,
+      "mesh_min_z_m": 11.52,
+      "mesh_max_z_m": 70.39,
+      "height_above_local_terrain_m": 47.45,
+      "terrain_contact_pairs": 255,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R11_ExitRib_A05",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "scale_xyz": [
+        1.95,
+        1.82,
+        2.55
+      ],
+      "local_terrain_z_m": 15.18,
+      "mesh_min_z_m": 10.23,
+      "mesh_max_z_m": 37.89,
+      "height_above_local_terrain_m": 22.71,
+      "terrain_contact_pairs": 237,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R12_EastFlank1_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        3.85,
+        3.4,
+        3.85
+      ],
+      "local_terrain_z_m": 16.54,
+      "mesh_min_z_m": 5.78,
+      "mesh_max_z_m": 56.33,
+      "height_above_local_terrain_m": 39.78,
+      "terrain_contact_pairs": 210,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R13_EastFlank2_A03",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        4.15,
+        3.65,
+        4.4
+      ],
+      "local_terrain_z_m": 21.94,
+      "mesh_min_z_m": 13.31,
+      "mesh_max_z_m": 76.2,
+      "height_above_local_terrain_m": 54.26,
+      "terrain_contact_pairs": 337,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R14_EastSpur_A01",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        4.3,
+        3.75,
+        4.55
+      ],
+      "local_terrain_z_m": 25.31,
+      "mesh_min_z_m": 12.6,
+      "mesh_max_z_m": 74.2,
+      "height_above_local_terrain_m": 48.88,
+      "terrain_contact_pairs": 258,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R15_FarEastRidge_A02",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        3.85,
+        3.45,
+        3.55
+      ],
+      "local_terrain_z_m": 21.19,
+      "mesh_min_z_m": 14.78,
+      "mesh_max_z_m": 30.34,
+      "height_above_local_terrain_m": 9.15,
+      "terrain_contact_pairs": 229,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R16_FootWedge_A04",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.38,
+        1.28,
+        1.34
+      ],
+      "local_terrain_z_m": 9.84,
+      "mesh_min_z_m": 6.77,
+      "mesh_max_z_m": 14.76,
+      "height_above_local_terrain_m": 4.92,
+      "terrain_contact_pairs": 408,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R17_FootWedge_A04",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "scale_xyz": [
+        1.42,
+        1.32,
+        1.38
+      ],
+      "local_terrain_z_m": 11.89,
+      "mesh_min_z_m": 9.22,
+      "mesh_max_z_m": 17.16,
+      "height_above_local_terrain_m": 5.26,
+      "terrain_contact_pairs": 453,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R18_Talus_A06",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.45,
+        1.35,
+        1.3
+      ],
+      "local_terrain_z_m": 9.13,
+      "mesh_min_z_m": 7.5,
+      "mesh_max_z_m": 10.21,
+      "height_above_local_terrain_m": 1.08,
+      "terrain_contact_pairs": 150,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R19_Talus_A06",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.48,
+        1.38,
+        1.34
+      ],
+      "local_terrain_z_m": 10.09,
+      "mesh_min_z_m": 8.99,
+      "mesh_max_z_m": 11.8,
+      "height_above_local_terrain_m": 1.71,
+      "terrain_contact_pairs": 536,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "MG_R20_Talus_A06",
+      "group": "MIDGROUND_ROCKS",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "scale_xyz": [
+        1.52,
+        1.42,
+        1.38
+      ],
+      "local_terrain_z_m": 16.6,
+      "mesh_min_z_m": 15.28,
+      "mesh_max_z_m": 18.16,
+      "height_above_local_terrain_m": 1.56,
+      "terrain_contact_pairs": 320,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_C01_SaddleSlopeL_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        5.1,
+        4.4,
+        4.8
+      ],
+      "local_terrain_z_m": 23.03,
+      "mesh_min_z_m": 5.29,
+      "mesh_max_z_m": 67.83,
+      "height_above_local_terrain_m": 44.8,
+      "terrain_contact_pairs": 287,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_C02_SaddleSlopeR_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        5.0,
+        4.3,
+        4.65
+      ],
+      "local_terrain_z_m": 44.68,
+      "mesh_min_z_m": 28.36,
+      "mesh_max_z_m": 99.25,
+      "height_above_local_terrain_m": 54.57,
+      "terrain_contact_pairs": 305,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_C03_PassFloor_A02",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        5.2,
+        4.6,
+        4.2
+      ],
+      "local_terrain_z_m": 23.23,
+      "mesh_min_z_m": 15.99,
+      "mesh_max_z_m": 33.2,
+      "height_above_local_terrain_m": 9.97,
+      "terrain_contact_pairs": 167,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_C04_FarHorizonPeak_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        5.6,
+        4.8,
+        5.2
+      ],
+      "local_terrain_z_m": 27.2,
+      "mesh_min_z_m": 14.86,
+      "mesh_max_z_m": 84.3,
+      "height_above_local_terrain_m": 57.1,
+      "terrain_contact_pairs": 312,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L01_ConnectSpur_A01",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        4.6,
+        4.0,
+        4.9
+      ],
+      "local_terrain_z_m": 18.63,
+      "mesh_min_z_m": 8.49,
+      "mesh_max_z_m": 80.07,
+      "height_above_local_terrain_m": 61.44,
+      "terrain_contact_pairs": 372,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L02_MainSummit_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        6.4,
+        5.4,
+        9.2
+      ],
+      "local_terrain_z_m": 35.01,
+      "mesh_min_z_m": 23.66,
+      "mesh_max_z_m": 143.56,
+      "height_above_local_terrain_m": 108.55,
+      "terrain_contact_pairs": 396,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L03_InnerSpire_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        4.85,
+        4.2,
+        6.45
+      ],
+      "local_terrain_z_m": 19.74,
+      "mesh_min_z_m": 8.28,
+      "mesh_max_z_m": 91.31,
+      "height_above_local_terrain_m": 71.57,
+      "terrain_contact_pairs": 324,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L04_WestRange_A01",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        5.4,
+        4.7,
+        5.8
+      ],
+      "local_terrain_z_m": 36.65,
+      "mesh_min_z_m": 26.25,
+      "mesh_max_z_m": 108.73,
+      "height_above_local_terrain_m": 72.08,
+      "terrain_contact_pairs": 266,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L05_StepShoulder_A02",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        4.1,
+        3.65,
+        4.1
+      ],
+      "local_terrain_z_m": 17.44,
+      "mesh_min_z_m": 10.82,
+      "mesh_max_z_m": 30.02,
+      "height_above_local_terrain_m": 12.59,
+      "terrain_contact_pairs": 241,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_L06_BackRange_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        5.8,
+        5.0,
+        7.6
+      ],
+      "local_terrain_z_m": 46.62,
+      "mesh_min_z_m": 35.7,
+      "mesh_max_z_m": 134.89,
+      "height_above_local_terrain_m": 88.27,
+      "terrain_contact_pairs": 328,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R01_ConnectSpur_A01",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        4.65,
+        4.05,
+        4.95
+      ],
+      "local_terrain_z_m": 28.82,
+      "mesh_min_z_m": 12.92,
+      "mesh_max_z_m": 80.7,
+      "height_above_local_terrain_m": 51.88,
+      "terrain_contact_pairs": 254,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R02_MainSummit_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        6.1,
+        5.2,
+        8.6
+      ],
+      "local_terrain_z_m": 45.93,
+      "mesh_min_z_m": 33.57,
+      "mesh_max_z_m": 155.25,
+      "height_above_local_terrain_m": 109.32,
+      "terrain_contact_pairs": 238,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R03_InnerSpire_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        4.75,
+        4.1,
+        6.1
+      ],
+      "local_terrain_z_m": 39.98,
+      "mesh_min_z_m": 24.82,
+      "mesh_max_z_m": 115.54,
+      "height_above_local_terrain_m": 75.56,
+      "terrain_contact_pairs": 295,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R04_EastRange_A01",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "scale_xyz": [
+        5.3,
+        4.6,
+        5.65
+      ],
+      "local_terrain_z_m": 42.71,
+      "mesh_min_z_m": 29.42,
+      "mesh_max_z_m": 104.87,
+      "height_above_local_terrain_m": 62.16,
+      "terrain_contact_pairs": 379,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R05_StepShoulder_A02",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "scale_xyz": [
+        4.0,
+        3.55,
+        4.0
+      ],
+      "local_terrain_z_m": 30.31,
+      "mesh_min_z_m": 24.22,
+      "mesh_max_z_m": 39.38,
+      "height_above_local_terrain_m": 9.07,
+      "terrain_contact_pairs": 355,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "BG_R06_BackRange_A03",
+      "group": "BACKGROUND_RIDGES",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "scale_xyz": [
+        5.6,
+        4.85,
+        7.2
+      ],
+      "local_terrain_z_m": 52.34,
+      "mesh_min_z_m": 39.38,
+      "mesh_max_z_m": 144.85,
+      "height_above_local_terrain_m": 92.51,
+      "terrain_contact_pairs": 298,
+      "grounded_on_terrain": true,
+      "neighbor_rock_contacts": 0,
+      "support_status": "PASS"
+    }
+  ]
+}

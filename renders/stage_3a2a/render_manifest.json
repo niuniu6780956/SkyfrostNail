@@ -1,0 +1,20 @@
+{
+  "stage": "3A.2A",
+  "blend_file": "dragonspine_canyon_blockout_v3a2a.blend",
+  "blend_sha256": "95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e",
+  "generated_utc": "2026-12-20T17:03:22Z",
+  "rendered_files": [
+    "Canyon_Overview_Clay.png",
+    "Canyon_Top_View.png",
+    "Canyon_Entrance_HumanEye.png",
+    "Canyon_Midpoint_HumanEye.png",
+    "Canyon_Exit_HumanEye.png",
+    "Canyon_Reverse_View.png",
+    "Canyon_Left_Cliff_Clay.png",
+    "Canyon_Right_Cliff_Clay.png",
+    "Canyon_Far_Ridge_Silhouette.png",
+    "Canyon_Rock_Connection_Closeup.png",
+    "Canyon_SnowRock_Test.png",
+    "Canyon_Scale_Reference.png"
+  ]
+}
