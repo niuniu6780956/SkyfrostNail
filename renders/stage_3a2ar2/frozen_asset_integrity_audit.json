@@ -1,0 +1,55 @@
+{
+  "stage": "3A.2A-R.2",
+  "blend_file": "dragonspine_geology_refinement_v3a2ar2.blend",
+  "blend_sha256": "f2dcc078dfada32f71055b24459e2819992c27d52858f1e4bb3b2ac5ad073698",
+  "baseline_r1_blend": "dragonspine_geology_fusion_v3a2ar1.blend",
+  "baseline_r1_sha256": "746ba8b1f8c0438925c935fb49e644a829a302d984ca2dc48b5fdc706ff15471",
+  "frozen_landmark_integrity": {
+    "object": "BLOCKOUT_Landmark_Vista_Placeholder",
+    "transform_and_geometry_100pct_unchanged": true
+  },
+  "shared_rock_source_meshes_8_hash_check": {
+    "all_8_source_meshes_100pct_unchanged": true,
+    "diffs": {},
+    "verified_sha256": {
+      "A01": "f9f8fe050c0a5a6e5470f3f02db1f84762206145db1e464feb6158ca141af547",
+      "A02": "08359b256d25cdc680e0fe852a4933ecf24c4793126b59f1e6619603447d54b3",
+      "A03": "a374cee707d9022b0301c4c78712ba6da4d400cc025361d21062c784c51a56fb",
+      "A04": "9b961f422dcef03576de49cf370cd6d573d90514e888be9adbe6ccec4bb1433f",
+      "A05": "5ec1b642838dd00ebb5d36a7e648ef03c5296c8f842988ccef9a526efd58e5b2",
+      "A06": "df2e7e88d20b45bbacce5683639a37b32653a05aa0110f7b439fa098a49c4e4e",
+      "D01": "8eefdc4332220f697463f3ad52bc0bc4aac5bc2f256c8992a09155a21f94eb22",
+      "D02": "d9f99f0bf30459db90361d57e1121556ade04c03147f702dfc61ea14d86bf73a"
+    }
+  },
+  "outside_test_region_objects_and_geometry_hash_check": {
+    "external_objects_verified_count": 154,
+    "missing_external_objects": [],
+    "external_transform_drifts": [],
+    "external_geometry_hash_drifts": [],
+    "outside_region_100pct_unchanged": true
+  },
+  "existing_formal_cameras_integrity": {
+    "formal_cameras_checked_count": 25,
+    "camera_parameter_drifts": [],
+    "all_existing_formal_cameras_100pct_unchanged": true
+  },
+  "protected_files_sha256": {
+    "verify_snow_physics.py": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
+    "dragonspine_geology_fusion_v3a2ar1.blend": "746ba8b1f8c0438925c935fb49e644a829a302d984ca2dc48b5fdc706ff15471",
+    "dragonspine_canyon_blockout_v3a2ar.blend": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
+    "dragonspine_canyon_blockout_v3a2a.blend": "95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e",
+    "dragonspine_rock_library_v3a1r1.blend": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490",
+    "dragonspine_final_v2f.blend": "004aabebb9f8d85393d281e28a9f906c3919aac8c1a9231d5ea4dbeb97c6373b"
+  },
+  "protected_files_all_unchanged": true,
+  "protected_checks": {
+    "verify_snow_physics_unchanged": true,
+    "v3a2ar1_baseline_unchanged": true,
+    "v3a2ar_baseline_unchanged": true,
+    "v3a2a_baseline_unchanged": true,
+    "rock_library_unchanged": true,
+    "v2f_archive_unchanged": true
+  },
+  "overall_frozen_integrity": true
+}
