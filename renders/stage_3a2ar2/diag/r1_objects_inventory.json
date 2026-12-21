@@ -1,0 +1,994 @@
+[
+  {
+    "name": "R1_GEO_Core_ExitEast_Sculpted",
+    "col": "R1_GEOLOGY_CORE",
+    "mesh": "R1_GEO_Core_ExitEast_Sculpted",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      10.0,
+      80.0
+    ],
+    "y_range": [
+      204.0,
+      262.0
+    ],
+    "z_range": [
+      -2.6,
+      119.2
+    ]
+  },
+  {
+    "name": "R1_PRIM_01_SouthFaultWall_D02",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "loc": [
+      32.5,
+      213.5,
+      14.98
+    ],
+    "rot_deg": [
+      -5.0,
+      -22.0,
+      -118.0
+    ],
+    "scale": [
+      1.72,
+      1.54,
+      1.98
+    ],
+    "x_range": [
+      15.4,
+      59.2
+    ],
+    "y_range": [
+      194.4,
+      243.6
+    ],
+    "z_range": [
+      7.9,
+      57.3
+    ]
+  },
+  {
+    "name": "R1_PRIM_02_CentralProw_D02",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "loc": [
+      36.5,
+      234.0,
+      28.57
+    ],
+    "rot_deg": [
+      -6.0,
+      -24.0,
+      -26.0
+    ],
+    "scale": [
+      1.82,
+      1.62,
+      2.05
+    ],
+    "x_range": [
+      4.0,
+      56.4
+    ],
+    "y_range": [
+      216.5,
+      262.3
+    ],
+    "z_range": [
+      20.4,
+      72.7
+    ]
+  },
+  {
+    "name": "R1_PRIM_03_NorthExitWall_A01",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "loc": [
+      38.5,
+      250.5,
+      48.51
+    ],
+    "rot_deg": [
+      -5.0,
+      -24.0,
+      -124.0
+    ],
+    "scale": [
+      2.15,
+      1.88,
+      2.25
+    ],
+    "x_range": [
+      20.7,
+      64.7
+    ],
+    "y_range": [
+      231.7,
+      277.3
+    ],
+    "z_range": [
+      41.2,
+      81.5
+    ]
+  },
+  {
+    "name": "R1_PRIM_04_MidStrataTurn_A01",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "loc": [
+      47.0,
+      221.0,
+      39.74
+    ],
+    "rot_deg": [
+      -6.0,
+      -26.0,
+      -52.0
+    ],
+    "scale": [
+      2.25,
+      1.98,
+      2.2
+    ],
+    "x_range": [
+      22.5,
+      66.4
+    ],
+    "y_range": [
+      202.2,
+      251.1
+    ],
+    "z_range": [
+      31.4,
+      72.7
+    ]
+  },
+  {
+    "name": "R1_PRIM_05_UpperBastion_D01",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "loc": [
+      51.5,
+      239.5,
+      56.26
+    ],
+    "rot_deg": [
+      -5.0,
+      -24.0,
+      -36.0
+    ],
+    "scale": [
+      1.76,
+      1.56,
+      1.82
+    ],
+    "x_range": [
+      19.3,
+      73.3
+    ],
+    "y_range": [
+      218.9,
+      271.7
+    ],
+    "z_range": [
+      47.9,
+      98.8
+    ]
+  },
+  {
+    "name": "R1_PRIM_06_RidgeCrestHorn_A03",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "loc": [
+      64.0,
+      246.0,
+      95.56
+    ],
+    "rot_deg": [
+      -4.0,
+      -22.0,
+      -62.0
+    ],
+    "scale": [
+      2.25,
+      1.98,
+      2.35
+    ],
+    "x_range": [
+      46.5,
+      77.9
+    ],
+    "y_range": [
+      231.6,
+      271.6
+    ],
+    "z_range": [
+      90.1,
+      129.7
+    ]
+  },
+  {
+    "name": "R1_PRIM_07_SouthRidgeSpur_A03",
+    "col": "R1_PRIMARY_STRATA",
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "loc": [
+      59.5,
+      218.5,
+      75.17
+    ],
+    "rot_deg": [
+      -5.0,
+      -20.0,
+      134.0
+    ],
+    "scale": [
+      2.1,
+      1.85,
+      2.15
+    ],
+    "x_range": [
+      45.4,
+      78.6
+    ],
+    "y_range": [
+      196.0,
+      232.3
+    ],
+    "z_range": [
+      70.3,
+      106.6
+    ]
+  },
+  {
+    "name": "R1_SEC_01_SnowTerrace_A02",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "loc": [
+      25.5,
+      224.0,
+      17.67
+    ],
+    "rot_deg": [
+      -2.0,
+      -4.0,
+      -52.0
+    ],
+    "scale": [
+      1.75,
+      1.64,
+      1.75
+    ],
+    "x_range": [
+      11.4,
+      39.5
+    ],
+    "y_range": [
+      210.1,
+      238.4
+    ],
+    "z_range": [
+      16.4,
+      25.2
+    ]
+  },
+  {
+    "name": "R1_SEC_02_SouthBench_A02",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "loc": [
+      27.5,
+      209.5,
+      15.62
+    ],
+    "rot_deg": [
+      -2.0,
+      -5.0,
+      32.0
+    ],
+    "scale": [
+      1.68,
+      1.56,
+      1.68
+    ],
+    "x_range": [
+      14.0,
+      40.5
+    ],
+    "y_range": [
+      196.3,
+      222.6
+    ],
+    "z_range": [
+      14.2,
+      23.0
+    ]
+  },
+  {
+    "name": "R1_SEC_03_MidShelf_A02",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "loc": [
+      41.5,
+      229.5,
+      39.79
+    ],
+    "rot_deg": [
+      -3.0,
+      -8.0,
+      -74.0
+    ],
+    "scale": [
+      1.82,
+      1.68,
+      1.8
+    ],
+    "x_range": [
+      28.7,
+      54.3
+    ],
+    "y_range": [
+      217.0,
+      242.9
+    ],
+    "z_range": [
+      37.6,
+      48.4
+    ]
+  },
+  {
+    "name": "R1_SEC_04_NorthGateLedge_A02",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "loc": [
+      30.5,
+      253.5,
+      21.6
+    ],
+    "rot_deg": [
+      -2.0,
+      -4.0,
+      -64.0
+    ],
+    "scale": [
+      1.88,
+      1.75,
+      1.88
+    ],
+    "x_range": [
+      16.2,
+      44.8
+    ],
+    "y_range": [
+      239.4,
+      268.1
+    ],
+    "z_range": [
+      20.2,
+      29.7
+    ]
+  },
+  {
+    "name": "R1_SEC_05_DihedralRib1_A05",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A05_ErodedPillar",
+    "loc": [
+      34.5,
+      224.5,
+      30.41
+    ],
+    "rot_deg": [
+      -5.0,
+      -18.0,
+      -42.0
+    ],
+    "scale": [
+      1.62,
+      1.48,
+      2.02
+    ],
+    "x_range": [
+      20.6,
+      44.8
+    ],
+    "y_range": [
+      214.4,
+      240.2
+    ],
+    "z_range": [
+      27.2,
+      53.4
+    ]
+  },
+  {
+    "name": "R1_SEC_06_DihedralRib2_A05",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A05_ErodedPillar",
+    "loc": [
+      43.5,
+      246.0,
+      65.2
+    ],
+    "rot_deg": [
+      -4.0,
+      -20.0,
+      -138.0
+    ],
+    "scale": [
+      1.68,
+      1.54,
+      2.08
+    ],
+    "x_range": [
+      33.1,
+      60.4
+    ],
+    "y_range": [
+      235.4,
+      260.4
+    ],
+    "z_range": [
+      61.7,
+      88.9
+    ]
+  },
+  {
+    "name": "R1_SEC_07_FractureBlock1_A04",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "loc": [
+      35.5,
+      241.5,
+      43.47
+    ],
+    "rot_deg": [
+      -3.0,
+      -12.0,
+      118.0
+    ],
+    "scale": [
+      1.65,
+      1.52,
+      1.68
+    ],
+    "x_range": [
+      25.4,
+      46.0
+    ],
+    "y_range": [
+      227.1,
+      254.3
+    ],
+    "z_range": [
+      40.5,
+      54.1
+    ]
+  },
+  {
+    "name": "R1_SEC_08_FractureBlock2_A04",
+    "col": "R1_SECONDARY_FRACTURES",
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "loc": [
+      55.5,
+      232.0,
+      66.09
+    ],
+    "rot_deg": [
+      -4.0,
+      -14.0,
+      -48.0
+    ],
+    "scale": [
+      1.85,
+      1.68,
+      1.85
+    ],
+    "x_range": [
+      41.5,
+      68.5
+    ],
+    "y_range": [
+      218.5,
+      247.4
+    ],
+    "z_range": [
+      62.2,
+      78.3
+    ]
+  },
+  {
+    "name": "R1_CONN_01_Collar_SouthWall",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_01_Collar_SouthWall",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      17.4,
+      44.6
+    ],
+    "y_range": [
+      202.9,
+      228.1
+    ],
+    "z_range": [
+      9.6,
+      64.6
+    ]
+  },
+  {
+    "name": "R1_CONN_02_Collar_CentralProw",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_02_Collar_CentralProw",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      18.7,
+      52.3
+    ],
+    "y_range": [
+      219.6,
+      250.4
+    ],
+    "z_range": [
+      15.2,
+      85.6
+    ]
+  },
+  {
+    "name": "R1_CONN_03_Collar_NorthWall",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_03_Collar_NorthWall",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      21.4,
+      53.6
+    ],
+    "y_range": [
+      235.0,
+      265.0
+    ],
+    "z_range": [
+      18.2,
+      94.2
+    ]
+  },
+  {
+    "name": "R1_CONN_04_Collar_UpperRidge",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_04_Collar_UpperRidge",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      40.0,
+      73.0
+    ],
+    "y_range": [
+      226.1,
+      256.9
+    ],
+    "z_range": [
+      43.6,
+      117.4
+    ]
+  },
+  {
+    "name": "R1_CONN_05_TalusCone_MainCouloir",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_05_TalusCone_MainCouloir",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      9.7,
+      31.8
+    ],
+    "y_range": [
+      205.7,
+      227.3
+    ],
+    "z_range": [
+      10.5,
+      25.9
+    ]
+  },
+  {
+    "name": "R1_CONN_06_TalusCone_NorthCouloir",
+    "col": "R1_CONNECTION_GEOMETRY",
+    "mesh": "R1_CONN_06_TalusCone_NorthCouloir",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      12.7,
+      32.9
+    ],
+    "y_range": [
+      229.9,
+      250.1
+    ],
+    "z_range": [
+      14.2,
+      28.2
+    ]
+  },
+  {
+    "name": "R1_TAL_01_CouloirBlock_A04",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "loc": [
+      26.5,
+      219.5,
+      18.69
+    ],
+    "rot_deg": [
+      -2.0,
+      -13.0,
+      -44.0
+    ],
+    "scale": [
+      1.36,
+      1.24,
+      1.24
+    ],
+    "x_range": [
+      15.8,
+      36.4
+    ],
+    "y_range": [
+      209.8,
+      230.3
+    ],
+    "z_range": [
+      16.1,
+      26.8
+    ]
+  },
+  {
+    "name": "R1_TAL_02_ProwFootBlock_A04",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "loc": [
+      26.8,
+      233.5,
+      17.9
+    ],
+    "rot_deg": [
+      2.0,
+      -12.0,
+      126.0
+    ],
+    "scale": [
+      1.32,
+      1.22,
+      1.2
+    ],
+    "x_range": [
+      17.9,
+      36.5
+    ],
+    "y_range": [
+      222.6,
+      243.6
+    ],
+    "z_range": [
+      15.6,
+      25.7
+    ]
+  },
+  {
+    "name": "R1_TAL_03_NorthBlock_A04",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "loc": [
+      28.5,
+      244.5,
+      22.18
+    ],
+    "rot_deg": [
+      -3.0,
+      -13.0,
+      52.0
+    ],
+    "scale": [
+      1.38,
+      1.26,
+      1.22
+    ],
+    "x_range": [
+      18.1,
+      37.9
+    ],
+    "y_range": [
+      233.3,
+      254.9
+    ],
+    "z_range": [
+      19.5,
+      30.3
+    ]
+  },
+  {
+    "name": "R1_TAL_04_FanScree1_A06",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "loc": [
+      21.0,
+      214.0,
+      15.48
+    ],
+    "rot_deg": [
+      -1.0,
+      -11.0,
+      72.0
+    ],
+    "scale": [
+      1.46,
+      1.34,
+      1.24
+    ],
+    "x_range": [
+      15.5,
+      26.8
+    ],
+    "y_range": [
+      205.3,
+      219.8
+    ],
+    "z_range": [
+      13.8,
+      18.8
+    ]
+  },
+  {
+    "name": "R1_TAL_05_FanScree2_A06",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "loc": [
+      18.8,
+      220.5,
+      17.04
+    ],
+    "rot_deg": [
+      -2.0,
+      -12.0,
+      -38.0
+    ],
+    "scale": [
+      1.42,
+      1.3,
+      1.2
+    ],
+    "x_range": [
+      10.3,
+      24.6
+    ],
+    "y_range": [
+      214.1,
+      227.6
+    ],
+    "z_range": [
+      15.2,
+      20.5
+    ]
+  },
+  {
+    "name": "R1_TAL_06_RoadShoulder_A06",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "loc": [
+      22.5,
+      231.0,
+      17.6
+    ],
+    "rot_deg": [
+      -1.0,
+      -10.0,
+      114.0
+    ],
+    "scale": [
+      1.44,
+      1.32,
+      1.22
+    ],
+    "x_range": [
+      17.6,
+      29.6
+    ],
+    "y_range": [
+      222.8,
+      237.3
+    ],
+    "z_range": [
+      16.1,
+      20.8
+    ]
+  },
+  {
+    "name": "R1_TAL_07_NorthFan1_A06",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "loc": [
+      22.8,
+      242.5,
+      20.23
+    ],
+    "rot_deg": [
+      -2.0,
+      -11.0,
+      -62.0
+    ],
+    "scale": [
+      1.48,
+      1.36,
+      1.24
+    ],
+    "x_range": [
+      15.2,
+      28.1
+    ],
+    "y_range": [
+      235.9,
+      250.9
+    ],
+    "z_range": [
+      18.5,
+      23.7
+    ]
+  },
+  {
+    "name": "R1_TAL_08_NorthFan2_A06",
+    "col": "R1_TALUS_TRANSITION",
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "loc": [
+      25.5,
+      250.5,
+      20.33
+    ],
+    "rot_deg": [
+      -1.0,
+      -11.0,
+      28.0
+    ],
+    "scale": [
+      1.5,
+      1.38,
+      1.26
+    ],
+    "x_range": [
+      17.0,
+      32.2
+    ],
+    "y_range": [
+      242.7,
+      255.9
+    ],
+    "z_range": [
+      18.6,
+      23.8
+    ]
+  },
+  {
+    "name": "R1_SNOW_ExitTerrace",
+    "col": "R1_SNOW_TEST",
+    "mesh": "R1_SNOW_ExitTerrace",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x_range": [
+      17.2,
+      20.6
+    ],
+    "y_range": [
+      220.4,
+      224.1
+    ],
+    "z_range": [
+      19.0,
+      20.7
+    ]
+  }
+]
