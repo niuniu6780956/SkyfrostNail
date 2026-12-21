@@ -1,7 +1,7 @@
 {
   "stage": "3A.2A-R",
   "blend_file": "dragonspine_canyon_blockout_v3a2ar.blend",
-  "blend_sha256": "f973f5602657fb2cb6addf8582d79a4fe3c60cda1505dc5c2b0d2bfcc7b8116e",
+  "blend_sha256": "9022f602bb7650c826c850f39e9ff192f6df8893f4240d36bbc9ddbf14b91ea0",
   "base_rock_assets_topology": {
     "A01": {
       "mesh_name": "ROCK_A01_TiltedFaultWall",
@@ -193,16 +193,16 @@
   "partitioned_geology_cores_topology": {
     "GEO_Core_01_Left_FG_Massif": {
       "mesh_name": "GEO_Core_01_Left_FG_Massif",
-      "verts": 4992,
-      "faces": 9980,
-      "triangles": 9980,
+      "verts": 6032,
+      "faces": 12060,
+      "triangles": 12060,
       "dims_xyz_m": [
-        263.795,
-        240.487,
-        66.569
+        268.644,
+        245.336,
+        72.321
       ],
-      "height_z_m": 66.569,
-      "max_bbox_dim_m": 263.795,
+      "height_z_m": 72.321,
+      "max_bbox_dim_m": 268.644,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -216,16 +216,16 @@
     },
     "GEO_Core_02_Right_FG_Flank": {
       "mesh_name": "GEO_Core_02_Right_FG_Flank",
-      "verts": 4992,
-      "faces": 9980,
-      "triangles": 9980,
+      "verts": 6032,
+      "faces": 12060,
+      "triangles": 12060,
       "dims_xyz_m": [
-        268.245,
-        246.305,
-        61.266
+        273.193,
+        251.253,
+        64.741
       ],
-      "height_z_m": 61.266,
-      "max_bbox_dim_m": 268.245,
+      "height_z_m": 64.741,
+      "max_bbox_dim_m": 273.193,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -239,16 +239,16 @@
     },
     "GEO_Core_03_Left_MG_Bastion": {
       "mesh_name": "GEO_Core_03_Left_MG_Bastion",
-      "verts": 6264,
-      "faces": 12524,
-      "triangles": 12524,
+      "verts": 7424,
+      "faces": 14844,
+      "triangles": 14844,
       "dims_xyz_m": [
-        319.036,
-        288.226,
-        102.925
+        323.78,
+        292.971,
+        106.017
       ],
-      "height_z_m": 102.925,
-      "max_bbox_dim_m": 319.036,
+      "height_z_m": 106.017,
+      "max_bbox_dim_m": 323.78,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -262,16 +262,16 @@
     },
     "GEO_Core_04_Right_MG_FaultSpur": {
       "mesh_name": "GEO_Core_04_Right_MG_FaultSpur",
-      "verts": 6264,
-      "faces": 12524,
-      "triangles": 12524,
+      "verts": 7424,
+      "faces": 14844,
+      "triangles": 14844,
       "dims_xyz_m": [
-        324.895,
-        295.76,
-        104.04
+        329.744,
+        300.609,
+        104.374
       ],
-      "height_z_m": 104.04,
-      "max_bbox_dim_m": 324.895,
+      "height_z_m": 104.374,
+      "max_bbox_dim_m": 329.744,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -285,16 +285,16 @@
     },
     "GEO_Core_05_Back_West_PeakRange": {
       "mesh_name": "GEO_Core_05_Back_West_PeakRange",
-      "verts": 6720,
-      "faces": 13436,
-      "triangles": 13436,
+      "verts": 7680,
+      "faces": 15356,
+      "triangles": 15356,
       "dims_xyz_m": [
-        411.024,
-        385.342,
-        162.388
+        416.064,
+        390.383,
+        162.177
       ],
-      "height_z_m": 162.388,
-      "max_bbox_dim_m": 411.024,
+      "height_z_m": 162.177,
+      "max_bbox_dim_m": 416.064,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -308,16 +308,16 @@
     },
     "GEO_Core_06_Back_East_PeakRange": {
       "mesh_name": "GEO_Core_06_Back_East_PeakRange",
-      "verts": 6720,
-      "faces": 13436,
-      "triangles": 13436,
+      "verts": 7680,
+      "faces": 15356,
+      "triangles": 15356,
       "dims_xyz_m": [
-        411.024,
-        385.342,
-        165.723
+        416.064,
+        390.383,
+        162.348
       ],
-      "height_z_m": 165.723,
-      "max_bbox_dim_m": 411.024,
+      "height_z_m": 162.348,
+      "max_bbox_dim_m": 416.064,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -331,16 +331,16 @@
     },
     "GEO_Ext_07_Far_Saddle_Horizon": {
       "mesh_name": "GEO_Ext_07_Far_Saddle_Horizon",
-      "verts": 5120,
-      "faces": 10236,
-      "triangles": 10236,
+      "verts": 5544,
+      "faces": 11084,
+      "triangles": 11084,
       "dims_xyz_m": [
-        610.067,
-        306.448,
-        157.221
+        616.393,
+        310.955,
+        153.636
       ],
-      "height_z_m": 157.221,
-      "max_bbox_dim_m": 610.067,
+      "height_z_m": 153.636,
+      "max_bbox_dim_m": 616.393,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -354,16 +354,16 @@
     },
     "GEO_Ext_08_Outer_West_Slopes": {
       "mesh_name": "GEO_Ext_08_Outer_West_Slopes",
-      "verts": 5888,
-      "faces": 11772,
-      "triangles": 11772,
+      "verts": 6336,
+      "faces": 12668,
+      "triangles": 12668,
       "dims_xyz_m": [
-        387.764,
-        575.979,
-        130.817
+        392.835,
+        582.632,
+        132.209
       ],
-      "height_z_m": 130.817,
-      "max_bbox_dim_m": 575.979,
+      "height_z_m": 132.209,
+      "max_bbox_dim_m": 582.632,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -377,16 +377,16 @@
     },
     "GEO_Ext_09_Outer_East_Slopes": {
       "mesh_name": "GEO_Ext_09_Outer_East_Slopes",
-      "verts": 5888,
-      "faces": 11772,
-      "triangles": 11772,
+      "verts": 6336,
+      "faces": 12668,
+      "triangles": 12668,
       "dims_xyz_m": [
-        395.812,
-        579.128,
-        126.762
+        350.286,
+        557.943,
+        121.415
       ],
-      "height_z_m": 126.762,
-      "max_bbox_dim_m": 579.128,
+      "height_z_m": 121.415,
+      "max_bbox_dim_m": 557.943,
       "connected_components": 1,
       "open_boundary_edges": 0,
       "non_manifold_edges": 0,
@@ -403,10 +403,10 @@
     "blend_reopen_ok": true,
     "missing_external_dependencies": [],
     "missing_dependency_count": 0,
-    "total_mesh_objects": 125,
+    "total_mesh_objects": 149,
     "unique_mesh_datablocks": 22,
-    "instanced_total_polygons": 794166,
-    "instanced_total_triangles": 821102,
+    "instanced_total_polygons": 974297,
+    "instanced_total_triangles": 1003470,
     "protected_baseline_sha256": {
       "verify_snow_physics.py": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
       "dragonspine_rock_library_v3a1r1.blend": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490",

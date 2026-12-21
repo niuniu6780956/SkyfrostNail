@@ -78,7 +78,7 @@ def render_cam(cam_obj, out_path, w=1920, h=1080, samples=24):
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.06
+    scene.cycles.adaptive_threshold = 0.065
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = 'OPENIMAGEDENOISE'
     scene.cycles.max_bounces = 4
@@ -176,20 +176,20 @@ def main():
     # 1..14 rendered directly from saved dragonspine_canyon_blockout_v3a2ar.blend cameras!
     shots = [
         # (cam_name, filename, samples, show_rocks, show_snow, show_landmark)
-        ("CAM_01_Overview",          "Canyon_Overview_Clay.png",                24, True,  False, True),
-        ("CAM_02_TopView",           "Canyon_Top_View.png",                     22, True,  False, True),
-        ("CAM_03_SideOrtho",         "Canyon_Side_Orthographic.png",            22, True,  False, True),
-        ("CAM_04_EntranceEye",       "Canyon_Entrance_HumanEye.png",            26, True,  False, True),
-        ("CAM_05_MidpointEye",       "Canyon_Midpoint_HumanEye.png",            26, True,  False, True),
-        ("CAM_06_ExitEye",           "Canyon_Exit_HumanEye.png",                26, True,  False, True),
-        ("CAM_07_ReverseView",       "Canyon_Reverse_View.png",                 24, True,  False, False),
-        ("CAM_08_LeftMountain",      "Canyon_Left_Mountain_Clay.png",           24, True,  False, False),
-        ("CAM_09_RightMountain",     "Canyon_Right_Mountain_Clay.png",          24, True,  False, False),
-        ("CAM_10_FarSilhouette",     "Canyon_Far_Ridge_Silhouette.png",         26, True,  False, True),
-        ("CAM_11_GeologyCloseup",    "Canyon_Geology_Connection_Closeup.png",   28, True,  False, False),
-        ("CAM_12_TerrainTransition", "Canyon_Terrain_Transition_Closeup.png",   28, True,  False, False),
-        ("CAM_13_SnowRockTest",      "Canyon_SnowRock_Test.png",                32, True,  True,  False),
-        ("CAM_01_Overview",          "Canyon_Geology_Core_Only.png",            24, False, False, True),
+        ("CAM_01_Overview",          "Canyon_Overview_Clay.png",                20, True,  False, True),
+        ("CAM_02_TopView",           "Canyon_Top_View.png",                     18, True,  False, True),
+        ("CAM_03_SideOrtho",         "Canyon_Side_Orthographic.png",            18, True,  False, True),
+        ("CAM_04_EntranceEye",       "Canyon_Entrance_HumanEye.png",            20, True,  False, True),
+        ("CAM_05_MidpointEye",       "Canyon_Midpoint_HumanEye.png",            20, True,  False, True),
+        ("CAM_06_ExitEye",           "Canyon_Exit_HumanEye.png",                20, True,  False, True),
+        ("CAM_07_ReverseView",       "Canyon_Reverse_View.png",                 20, True,  False, False),
+        ("CAM_08_LeftMountain",      "Canyon_Left_Mountain_Clay.png",           20, True,  False, False),
+        ("CAM_09_RightMountain",     "Canyon_Right_Mountain_Clay.png",          20, True,  False, False),
+        ("CAM_10_FarSilhouette",     "Canyon_Far_Ridge_Silhouette.png",         20, True,  False, True),
+        ("CAM_11_GeologyCloseup",    "Canyon_Geology_Connection_Closeup.png",   22, True,  False, False),
+        ("CAM_12_TerrainTransition", "Canyon_Terrain_Transition_Closeup.png",   22, True,  False, False),
+        ("CAM_13_SnowRockTest",      "Canyon_SnowRock_Test.png",                26, True,  True,  False),
+        ("CAM_01_Overview",          "Canyon_Geology_Core_Only.png",            18, False, False, True),
     ]
 
     rendered = []
@@ -215,8 +215,8 @@ def main():
 
     # 15 & 16: Calibrated same-camera, same-focal-length, same-lighting 958x1080 horizontal-fit panels!
     comp_targets = [
-        ("Stage3A2A_vs_Stage3A2AR_Overview.png", "CAM_01_Overview",    ov_pose, 22),
-        ("Stage3A2A_vs_Stage3A2AR_HumanEye.png", "CAM_04_EntranceEye", ey_pose, 24),
+        ("Stage3A2A_vs_Stage3A2AR_Overview.png", "CAM_01_Overview",    ov_pose, 18),
+        ("Stage3A2A_vs_Stage3A2AR_HumanEye.png", "CAM_04_EntranceEye", ey_pose, 20),
     ]
     need_comp = [c for c in comp_targets if (not only_set or c[0] in only_set)]
     for c in comp_targets:

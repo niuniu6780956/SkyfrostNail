@@ -1,24 +1,25 @@
 """
-Stage 3A.2A-R — Continuous Mountain Massing, 3-Tier Geological Structure & Canyon Refinement
+Stage 3A.2A-R (V2) — Continuous Chiseled Mountain Massing, 3-Tier Geological Structure & Canyon Refinement
 
 Branch:   stage-3a2ar-geology-refinement (baseline 894b7d0ab3e66968de708fd55e8bb66dcaa96972)
 Source:   Appends verified A01..A06 shared meshes from <repo_root>/dragonspine_rock_library_v3a1r1.blend
           (NEVER regenerates or overwrites A01..A06 or dragonspine_canyon_blockout_v3a2a.blend!)
 Output:   <repo_root>/dragonspine_canyon_blockout_v3a2ar.blend
 
-3-Tier Geological Architecture:
-  - Tier 1 (CANYON_GEOLOGY_CORE + BACKGROUND_EXTENSION):
-      9 partitioned, hand-authored, watertight closed-manifold faceted tectonic mountain core meshes
-      built on oblique strike-aligned grids from explicit asymmetric ridge spines, branching diagonal
-      spurs, and continuous stepped tectonic strata benches (ZERO single global noise heightfield,
-      ZERO Voxel Remesh + Smooth, ZERO horizontal tile seams or grid-staircase teeth!).
-  - Tier 2 (PRIMARY_MOUNTAIN_MASSES + PRIMARY_FAULT_WALLS):
-      CC0 scan rock library (A01..A06, with A06 1-pair local fix) + 2 non-destructive derived multi-crag
-      variants (ROCK_D01_StratifiedRidgeMass, ROCK_D02_FracturedCliffEscarpment) embedded directly into
-      the geology core slopes along coherent tectonic strike (max scale <= 3.2x -> ZERO soapy blobs!).
-  - Tier 3 (SECONDARY_ROCK_LAYERS + GEOLOGY_CONNECTIONS + TALUS_TRANSITIONS + TERRAIN_PATH):
-      Sculpted natural canyon floor with irregular meandering trail edges, faceted colluvial scree fans
-      rising smoothly into cliff bases, fault-turn wedge connectors, and verified dual A02 snow regression.
+V2 Architectural Breakthrough (fixing all V1 visual inspection findings):
+  1. Recessed Chiseled Tier-1 Cores (CANYON_GEOLOGY_CORE + BACKGROUND_EXTENSION):
+     - Partitioned oblique-grid tectonic mountain massifs sit BEHIND & BENEATH the canyon cliff walls
+       (recessed behind rhw + 16m along the gorge), NEVER protruding in front of canyon cliffs as smooth grey walls!
+     - Strong angular dihedral buttress folds & stepped 24-deg tectonic strata benches with crisp faceted shading
+       (ZERO smooth clay domes, ZERO tabletop edges, ZERO solid-slab cutaway black gaps in Side Ortho!).
+  2. Ground-Seated Tier-2 Canyon Fault Walls (PRIMARY_FAULT_WALLS) & Interlocking Ridge Chains (PRIMARY_MOUNTAIN_MASSES):
+     - Lower canyon cliff walls & cliff-foot ledges (D02, A01, A03, A05, A02, A04) seat DIRECTLY INTO TERRAIN_PATH
+       from road level upward, seamlessly interlocking with upper rock tiers & the recessed mountain cores behind!
+     - Mountain massif rock outcrops (D01, A03, A01) form continuous multi-rock ridge chains along lateral spurs
+       and twin soaring summits (max scale <= 2.95x -> ZERO isolated rock pimples, ZERO soapy high-scale blobs!).
+  3. Ground-Seated Tier-3 Talus & Road Transitions (TALUS_TRANSITIONS + GEOLOGY_CONNECTIONS + SECONDARY_ROCK_LAYERS):
+     - ALL talus scree (A06), foot boulders (A04), and hero snow terraces (A02) seat STRICTLY onto TERRAIN_PATH
+       along the meandering road shoulders (ZERO mid-air diving-board shelves!).
 """
 import os
 import sys
@@ -27,7 +28,7 @@ import argparse
 from collections import deque
 import bpy
 import bmesh
-from mathutils import Vector, Euler, Matrix
+from mathutils import Vector, Euler
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import intersect_ray_tri
 
@@ -67,7 +68,7 @@ def _smoothstep(edge0, edge1, x):
 
 
 # ==============================================================================
-# CANYON PATH GEOMETRY & SCULPTED NATURAL VALLEY FLOOR (TERRAIN_PATH)
+# CANYON PATH GEOMETRY & SCULPTED SOLID VALLEY FLOOR (TERRAIN_PATH)
 # ==============================================================================
 def path_center_x(y):
     """Preserved 220m asymmetric S-curve alpine mountain pass (X=-13 -> +18.5 -> -9.5)."""
@@ -76,7 +77,7 @@ def path_center_x(y):
 
 
 def path_center_z(y):
-    """Continuous gradual mountain pass ascent with subtle natural grade swells (Z=0 -> +13.4m)."""
+    """Continuous gradual mountain pass ascent with natural grade swells (Z=0 -> +13.4m)."""
     if y <= 0.0:
         return max(-4.0, y * 0.042)
     if y <= 240.0:
@@ -86,25 +87,25 @@ def path_center_z(y):
 
 
 def road_half_width(y):
-    """Irregular meandering walkable mountain trail half-width (3.9m .. 5.8m -> 7.8..11.6m trail)."""
-    return 4.8 + 0.72 * math.sin(y * 0.056 + 0.5) + 0.40 * math.cos(y * 0.132 - 0.8)
+    """Irregular meandering walkable mountain trail half-width (4.0m .. 5.9m -> 8.0..11.8m trail)."""
+    return 4.9 + 0.72 * math.sin(y * 0.056 + 0.5) + 0.40 * math.cos(y * 0.132 - 0.8)
 
 
 def canyon_floor_half_width(y):
-    """Asymmetric passable canyon corridor half-width (narrows at midpoint gorge, widens at exit)."""
+    """Asymmetric passable canyon floor half-width (narrows at midpoint gorge, widens at exit)."""
     if y < 0.0:
-        return 16.5 + min(14.0, abs(y) * 0.14)
+        return 17.0 + min(14.0, abs(y) * 0.14)
     if y <= 220.0:
         t = y / 220.0
-        return 14.2 - 4.2 * math.exp(-((t - 0.48) / 0.20) ** 2) + 3.6 * (t ** 1.55) + 1.3 * math.sin(y * 0.072)
-    return 18.2 + min(36.0, (y - 220.0) * 0.24)
+        return 15.0 - 4.0 * math.exp(-((t - 0.48) / 0.20) ** 2) + 3.6 * (t ** 1.55) + 1.3 * math.sin(y * 0.072)
+    return 19.0 + min(36.0, (y - 220.0) * 0.24)
 
 
 def terrain_height_at(x, y):
     """
-    Sculpted alpine gorge floor & colluvial scree apron (NOT a noise mountain, NOT a flat tabletop!):
-      - Irregular winding mountain trail with subtle crown & natural rocky micro-relief
-      - Asymmetric talus/scree fan slopes rising smoothly into cliff bases & regional mountain cores
+    Sculpted alpine gorge floor & faceted colluvial scree apron:
+      - Irregular winding mountain trail with subtle crown, rocky wheel-track undulation & irregular borders
+      - Asymmetric talus/scree fan slopes rising smoothly into cliff bases & recessed mountain cores
     """
     cx = path_center_x(y)
     cz = path_center_z(y)
@@ -114,40 +115,40 @@ def terrain_height_at(x, y):
     dx = abs(sx)
 
     micro = (
-        0.16 * math.sin(x * 0.16 + y * 0.085) * math.cos(y * 0.12 - x * 0.055)
-        + 0.09 * math.sin(x * 0.34 - y * 0.21)
+        0.18 * math.sin(x * 0.17 + y * 0.09) * math.cos(y * 0.13 - x * 0.06)
+        + 0.10 * math.sin(x * 0.36 - y * 0.22)
     )
 
     if dx <= rhw:
         u = dx / max(0.5, rhw)
-        return cz + 0.18 * (1.0 - u * u) + micro * 0.55
+        return cz + 0.20 * (1.0 - u * u) + micro * 0.60
     elif dx <= chw:
         u = (dx - rhw) / max(0.5, chw - rhw)
         asym = 1.15 if sx < 0.0 else 0.90
-        talus_rib = 0.65 * abs(math.sin((x * 0.075 + y * 0.052) + (0.45 if sx < 0 else -0.55))) * (u ** 1.15)
-        return cz + (3.6 * asym) * (u ** 1.42) + talus_rib + micro
+        talus_rib = 0.80 * abs(math.sin((x * 0.08 + y * 0.055) + (0.45 if sx < 0 else -0.55))) * (u ** 1.15)
+        return cz + (3.2 * asym) * (u ** 1.45) + talus_rib + micro
     else:
         d_out = dx - chw
         asym = 1.15 if sx < 0.0 else 0.90
-        base_sh = 3.6 * asym
-        apron = 16.5 * (1.0 - math.exp(-d_out / 90.0))
+        base_sh = 3.2 * asym
+        apron = 14.5 * (1.0 - math.exp(-d_out / 95.0))
         s_coord = x * 0.89 + y * 0.45
-        strata_step = 1.05 * math.sin(s_coord * 0.055) * min(1.0, d_out / 35.0)
-        bg_lift = 16.0 * _smoothstep(245.0, 380.0, y) * _smoothstep(0.0, 45.0, d_out)
+        strata_step = 1.25 * math.sin(s_coord * 0.055) * min(1.0, d_out / 35.0)
+        bg_lift = 15.0 * _smoothstep(245.0, 385.0, y) * _smoothstep(0.0, 45.0, d_out)
         return cz + base_sh + apron + strata_step + bg_lift + micro
 
 
 def build_terrain_path_mesh(col_terrain, mat_ground):
-    """Build sculpted continuous alpine canyon floor & winding trail (upward normals, crisp road shoulders)."""
+    """Build solid closed-base alpine canyon floor & winding trail (no black hollow edge in Side Ortho!)."""
     bm = bmesh.new()
-    nx, ny = 136, 176
+    nx, ny = 140, 180
     x_min, x_max = -380.0, 380.0
     y_min, y_max = -120.0, 560.0
 
     xs = []
     for ix in range(nx):
         u = (ix / float(nx - 1)) * 2.0 - 1.0
-        x = (0.26 * u + 0.74 * (u ** 3)) * x_max
+        x = (0.25 * u + 0.75 * (u ** 3)) * x_max
         xs.append(x)
     ys = [y_min + (y_max - y_min) * (iy / float(ny - 1)) for iy in range(ny)]
 
@@ -163,15 +164,24 @@ def build_terrain_path_mesh(col_terrain, mat_ground):
             f = bm.faces.new((grid[iy][ix], grid[iy][ix + 1], grid[iy + 1][ix + 1], grid[iy + 1][ix]))
             f.smooth = True
 
+    # Add clean solid bedrock perimeter skirt down to Z=-35m so Side Ortho never sees an open black hollow underside!
+    z_skirt = -35.0
+    s_south = [bm.verts.new(Vector((xs[ix], y_min, z_skirt))) for ix in range(nx)]
+    s_north = [bm.verts.new(Vector((xs[ix], y_max, z_skirt))) for ix in range(nx)]
+    s_west  = [bm.verts.new(Vector((x_min, ys[iy], z_skirt))) for iy in range(ny)]
+    s_east  = [bm.verts.new(Vector((x_max, ys[iy], z_skirt))) for iy in range(ny)]
+    for ix in range(nx - 1):
+        bm.faces.new((s_south[ix], s_south[ix + 1], grid[0][ix + 1], grid[0][ix]))
+        bm.faces.new((s_north[ix + 1], s_north[ix], grid[ny - 1][ix], grid[ny - 1][ix + 1]))
+    for iy in range(ny - 1):
+        bm.faces.new((s_west[iy + 1], s_west[iy], grid[iy][0], grid[iy + 1][0]))
+        bm.faces.new((s_east[iy], s_east[iy + 1], grid[iy + 1][nx - 1], grid[iy][nx - 1]))
+
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    sharp_rad = math.radians(26.0)
+    sharp_rad = math.radians(22.0)
     for e in bm.edges:
         if len(e.link_faces) == 2:
             e.smooth = (e.calc_face_angle(0.0) < sharp_rad)
-    for f in bm.faces:
-        f.normal_update()
-        if f.normal.z < 0.0:
-            f.normal_flip()
 
     me = bpy.data.meshes.new("TERRAIN_Canyon_Road_And_Basin")
     me.materials.append(mat_ground)
@@ -183,7 +193,10 @@ def build_terrain_path_mesh(col_terrain, mat_ground):
 
 
 # ==============================================================================
-# TIER 1: PARTITIONED FACETED TECTONIC MOUNTAIN GEOLOGY CORES (R1)
+# TIER 1: CHISELED, ANGULAR, RECESSED PARTITIONED MOUNTAIN GEOLOGY CORES
+#   - Recessed behind canyon floor cliffs (rhw + 15m) so real scan rocks form 100% of canyon walls!
+#   - Strong angular dihedral buttress ribs + sharp stepped fault strata -> chiseled granite bedrock,
+#     NEVER smooth clay domes!
 # ==============================================================================
 def _point_to_segment_2d(px, py, ax, ay, bx, by):
     vx, vy = bx - ax, by - ay
@@ -195,18 +208,24 @@ def _point_to_segment_2d(px, py, ax, ay, bx, by):
     return math.hypot(px - qx, py - qy), t
 
 
-def _smax(a, b, k=4.5):
+def _smax(a, b, k=4.0):
     h = max(k - abs(a - b), 0.0) / k
     return max(a, b) + h * h * k * 0.25
 
 
-def _eval_faceted_ridge_height(x, y, ridge_spines, strike_deg=26.0):
+def _eval_chiseled_ridge_height(x, y, ridge_spines, strike_deg=26.0):
+    """
+    Evaluate crisp, chiseled, angular alpine mountain elevation with:
+      1. Explicit asymmetric tectonic ridge spines & branching spurs
+      2. Strong stepped directional fault-strata benches aligned with regional ±26-deg strike
+      3. Bold angular ridge-flank buttress ribs & erosion couloirs (faceted alpine granite, NOT smooth clay!)
+    """
     best_h = 0.0
     for sp in ridge_spines:
         pts = sp["pts"]
         wl = sp.get("w_left", 52.0)
         wr = sp.get("w_right", 72.0)
-        crest_r = sp.get("crest_r", 3.2)
+        crest_r = sp.get("crest_r", 2.6)
         concave = sp.get("concave", 1.18)
 
         seg_best = 0.0
@@ -230,7 +249,7 @@ def _eval_faceted_ridge_height(x, y, ridge_spines, strike_deg=26.0):
                 seg_best = h_seg
 
         if seg_best > 0.01:
-            best_h = _smax(best_h, seg_best, k=4.2) if best_h > 0.01 else seg_best
+            best_h = _smax(best_h, seg_best, k=3.8) if best_h > 0.01 else seg_best
 
     if best_h <= 0.05:
         return 0.0
@@ -239,13 +258,24 @@ def _eval_faceted_ridge_height(x, y, ridge_spines, strike_deg=26.0):
     along = x * math.cos(sa) + y * math.sin(sa)
     across = -x * math.sin(sa) + y * math.cos(sa)
 
-    phase = best_h * 0.115 + across * 0.022 + 0.22 * math.sin(along * 0.028)
-    strata_bench = -1.55 * math.sin(2.0 * math.pi * phase) / (2.0 * math.pi) * 2.9
-    rib1 = 2.15 * math.sin(along * 0.052 + across * 0.020) * math.cos(across * 0.038 - along * 0.016)
-    rib2 = 1.05 * math.sin(along * 0.105 - across * 0.055)
+    # Strong angular stepped fault-strata terraces (continuous 2-harmonic asymmetric ramp -> crisp ledges!)
+    phase = best_h * 0.105 + across * 0.020 + 0.18 * math.sin(along * 0.025)
+    strata_bench = (
+        -2.45 * math.sin(2.0 * math.pi * phase) / (2.0 * math.pi)
+        - 0.85 * math.sin(4.0 * math.pi * phase) / (4.0 * math.pi)
+    ) * 3.4
 
-    relief_w = _smoothstep(2.0, 18.0, best_h)
-    return max(0.0, best_h + (strata_bench + rib1 + rib2) * relief_w)
+    # Bold angular granite dihedral ribs & glacial couloir facets (triangle-wave fold = sharp planar facets!)
+    def _tri_fold(val):
+        f = (val / math.pi) % 2.0
+        return (2.0 * f - 1.0) if f < 1.0 else (3.0 - 2.0 * f)
+
+    buttress_1 = 3.2 * _tri_fold(along * 0.048 + across * 0.022) * _tri_fold(across * 0.034 - along * 0.015)
+    buttress_2 = 1.05 * _tri_fold(along * 0.092 - across * 0.054)
+    crag_ridge = 1.15 * abs(_tri_fold(along * 0.068 + across * 0.076))
+
+    relief_w = _smoothstep(2.5, 22.0, best_h)
+    return max(0.0, best_h + (strata_bench + buttress_1 + buttress_2 + crag_ridge) * relief_w)
 
 
 def build_partitioned_geology_core(
@@ -271,27 +301,32 @@ def build_partitioned_geology_core(
             wy = cy0 + u * sa + v * ca
 
             tz = terrain_height_at(wx, wy)
-            h_ridge = _eval_faceted_ridge_height(wx, wy, ridge_spines, strike_deg=strike_deg)
+            h_ridge = _eval_chiseled_ridge_height(wx, wy, ridge_spines, strike_deg=strike_deg)
             h_ridge *= min(eu, ev)
 
-            if canyon_keepout and -40.0 <= wy <= 246.0:
+            # CRITICAL V2 FIX: Keep Tier-1 cores RECESSED behind the inner canyon cliff rock walls!
+            # Canyon floor + inner cliff zone (rhw + 13m) stays clean for GROUND-SEATED scan rocks!
+            if canyon_keepout and -45.0 <= wy <= 248.0:
                 rcx = path_center_x(wy)
-                rhw = road_half_width(wy) + 1.8
+                # Recessed inner cliff line: 15..19m from road centerline so Tier-2 scan rocks own 100% of canyon wall!
+                inner_recess = road_half_width(wy) + 12.5
                 sx = wx - rcx
                 dx_road = abs(sx)
-                if side_sign < 0 and sx > -rhw:
+                if side_sign < 0 and sx > -inner_recess:
                     h_ridge = 0.0
-                elif side_sign > 0 and sx < rhw:
+                elif side_sign > 0 and sx < inner_recess:
                     h_ridge = 0.0
-                elif dx_road <= rhw:
+                elif dx_road <= inner_recess:
                     h_ridge = 0.0
-                elif dx_road < rhw + 16.5:
-                    w_clr = _smoothstep(rhw, rhw + 16.5, dx_road)
-                    h_ridge *= (w_clr ** 1.15)
+                elif dx_road < inner_recess + 15.0:
+                    w_clr = _smoothstep(inner_recess, inner_recess + 15.0, dx_road)
+                    h_ridge *= (w_clr ** 1.10)
 
-            skirt_dip = 0.85 * (1.0 - _smoothstep(0.0, 2.8, h_ridge))
+            # Sink perimeter edges cleanly below terrain so Side Ortho never sees any core slab wall!
+            edge_sink = 3.2 * (1.0 - min(eu, ev))
+            skirt_dip = 1.0 * (1.0 - _smoothstep(0.0, 2.5, h_ridge)) + edge_sink
             zt = tz + h_ridge - skirt_dip
-            zb = tz - 11.0
+            zb = tz - 12.0
             row_t.append(Vector((wx, wy, zt)))
             row_b.append(Vector((wx, wy, zb)))
         top_pts.append(row_t)
@@ -328,7 +363,8 @@ def build_partitioned_geology_core(
         bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    sharp_rad = math.radians(16.0)
+    # 24-deg geological shading: crisp arêtes & fault risers, ZERO diamond checkerboard on broad slopes!
+    sharp_rad = math.radians(24.0)
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
@@ -347,134 +383,134 @@ def build_partitioned_geology_core(
 def build_all_geology_cores(col_core, col_bg_ext, mat_core):
     cores = []
 
-    # 1. Left Foreground Mountain Massif
+    # 1. Left Foreground Mountain Massif (recessed cleanly behind left cliff rock wall!)
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_01_Left_FG_Massif", (-96.0, 34.0), (112.0, 96.0), grid_angle_deg=14.0, nu=52, nv=48,
+        "GEO_Core_01_Left_FG_Massif", (-102.0, 34.0), (114.0, 98.0), grid_angle_deg=14.0, nu=58, nv=52,
         ridge_spines=[
-            {"pts": [(-54, -46, 8), (-42, -14, 20), (-36, 22, 31), (-28, 56, 35), (-22, 92, 40), (-32, 118, 22)],
-             "w_left": 88, "w_right": 34, "crest_r": 3.0, "concave": 1.18},
-            {"pts": [(-36, 24, 30), (-82, -4, 28), (-136, -34, 18), (-182, -56, 6)],
-             "w_left": 62, "w_right": 56, "crest_r": 3.5, "concave": 1.15},
-            {"pts": [(-26, 64, 34), (-78, 82, 36), (-138, 66, 26), (-186, 46, 10)],
-             "w_left": 68, "w_right": 58, "crest_r": 3.5, "concave": 1.16},
+            {"pts": [(-60, -46, 10), (-48, -12, 22), (-42, 24, 33), (-36, 58, 37), (-30, 94, 42), (-40, 122, 22)],
+             "w_left": 92, "w_right": 34, "crest_r": 2.4, "concave": 1.18},
+            {"pts": [(-42, 26, 32), (-88, -4, 30), (-142, -34, 18), (-188, -56, 6)],
+             "w_left": 64, "w_right": 58, "crest_r": 2.8, "concave": 1.15},
+            {"pts": [(-34, 64, 36), (-84, 82, 38), (-144, 66, 26), (-192, 46, 10)],
+             "w_left": 70, "w_right": 60, "crest_r": 2.8, "concave": 1.16},
         ],
         strike_deg=28.0, col=col_core, mat_core=mat_core, canyon_keepout=True, side_sign=-1,
     ))
 
-    # 2. Right Foreground Stepped Flank
+    # 2. Right Foreground Stepped Flank (lower asymmetric broken ridge behind right cliff rock wall!)
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_02_Right_FG_Flank", (96.0, 38.0), (112.0, 96.0), grid_angle_deg=-16.0, nu=52, nv=48,
+        "GEO_Core_02_Right_FG_Flank", (102.0, 38.0), (114.0, 98.0), grid_angle_deg=-16.0, nu=58, nv=52,
         ridge_spines=[
-            {"pts": [(38, -42, 6), (34, -4, 14), (38, 30, 22), (44, 64, 28), (52, 96, 35), (64, 122, 18)],
-             "w_left": 32, "w_right": 84, "crest_r": 3.2, "concave": 1.16},
-            {"pts": [(42, 54, 26), (92, 76, 30), (146, 98, 22), (188, 112, 8)],
-             "w_left": 64, "w_right": 60, "crest_r": 3.5, "concave": 1.14},
-            {"pts": [(36, 18, 20), (88, -8, 20), (142, -26, 12), (182, -38, 5)],
-             "w_left": 56, "w_right": 58, "crest_r": 3.8, "concave": 1.12},
+            {"pts": [(42, -42, 6), (40, -2, 16), (44, 32, 24), (50, 66, 30), (58, 98, 36), (70, 124, 18)],
+             "w_left": 32, "w_right": 86, "crest_r": 2.6, "concave": 1.16},
+            {"pts": [(48, 56, 28), (98, 78, 32), (150, 100, 22), (192, 114, 8)],
+             "w_left": 64, "w_right": 62, "crest_r": 2.8, "concave": 1.14},
+            {"pts": [(42, 20, 22), (94, -8, 20), (148, -26, 12), (188, -38, 5)],
+             "w_left": 58, "w_right": 58, "crest_r": 3.0, "concave": 1.12},
         ],
         strike_deg=-24.0, col=col_core, mat_core=mat_core, canyon_keepout=True, side_sign=+1,
     ))
 
-    # 3. Left Midground Towering Bastion (explicitly encloses Y=135-165m!)
+    # 3. Left Midground Towering Bastion (recessed behind MG left rock walls, encloses Y=135-165m!)
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_03_Left_MG_Bastion", (-118.0, 168.0), (138.0, 118.0), grid_angle_deg=12.0, nu=58, nv=54,
+        "GEO_Core_03_Left_MG_Bastion", (-124.0, 168.0), (140.0, 120.0), grid_angle_deg=12.0, nu=64, nv=58,
         ridge_spines=[
-            {"pts": [(-28, 72, 24), (-22, 108, 48), (-24, 144, 56), (-32, 178, 54), (-44, 214, 62), (-58, 254, 48)],
-             "w_left": 96, "w_right": 34, "crest_r": 3.2, "concave": 1.20},
-            {"pts": [(-56, 86, 34), (-58, 126, 66), (-72, 166, 73), (-82, 210, 68), (-92, 256, 56)],
-             "w_left": 115, "w_right": 62, "crest_r": 3.6, "concave": 1.22},
-            {"pts": [(-68, 158, 71), (-128, 128, 56), (-188, 104, 36), (-236, 88, 14)],
-             "w_left": 82, "w_right": 74, "crest_r": 4.0, "concave": 1.16},
-            {"pts": [(-80, 206, 66), (-148, 224, 54), (-212, 232, 32)],
-             "w_left": 78, "w_right": 72, "crest_r": 4.0, "concave": 1.16},
+            {"pts": [(-36, 72, 26), (-32, 108, 48), (-34, 144, 56), (-42, 178, 56), (-52, 214, 62), (-64, 256, 48)],
+             "w_left": 98, "w_right": 34, "crest_r": 2.6, "concave": 1.20},
+            {"pts": [(-62, 88, 36), (-64, 128, 66), (-76, 168, 74), (-86, 212, 70), (-96, 258, 58)],
+             "w_left": 116, "w_right": 64, "crest_r": 3.0, "concave": 1.22},
+            {"pts": [(-74, 160, 72), (-134, 130, 56), (-194, 106, 36), (-242, 90, 14)],
+             "w_left": 84, "w_right": 76, "crest_r": 3.4, "concave": 1.16},
+            {"pts": [(-86, 208, 68), (-154, 226, 54), (-218, 234, 32)],
+             "w_left": 80, "w_right": 74, "crest_r": 3.4, "concave": 1.16},
         ],
         strike_deg=26.0, col=col_core, mat_core=mat_core, canyon_keepout=True, side_sign=-1,
     ))
 
     # 4. Right Midground Jutting Fault Promontory & East Massif
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_04_Right_MG_FaultSpur", (122.0, 170.0), (138.0, 118.0), grid_angle_deg=-14.0, nu=58, nv=54,
+        "GEO_Core_04_Right_MG_FaultSpur", (128.0, 170.0), (140.0, 120.0), grid_angle_deg=-14.0, nu=64, nv=58,
         ridge_spines=[
-            {"pts": [(48, 74, 24), (44, 112, 49), (52, 146, 48), (54, 182, 56), (52, 218, 62), (66, 256, 52)],
-             "w_left": 32, "w_right": 98, "crest_r": 3.2, "concave": 1.20},
-            {"pts": [(66, 98, 36), (72, 142, 62), (82, 196, 75), (92, 248, 64)],
-             "w_left": 62, "w_right": 115, "crest_r": 3.6, "concave": 1.22},
-            {"pts": [(76, 168, 68), (136, 134, 52), (196, 106, 32), (242, 88, 12)],
-             "w_left": 78, "w_right": 76, "crest_r": 4.0, "concave": 1.16},
-            {"pts": [(84, 208, 72), (154, 236, 56), (218, 256, 34)],
-             "w_left": 76, "w_right": 80, "crest_r": 4.0, "concave": 1.16},
+            {"pts": [(54, 74, 26), (52, 112, 50), (60, 146, 50), (62, 182, 58), (60, 218, 64), (72, 258, 52)],
+             "w_left": 32, "w_right": 100, "crest_r": 2.6, "concave": 1.20},
+            {"pts": [(72, 100, 38), (78, 144, 64), (88, 198, 76), (98, 250, 66)],
+             "w_left": 64, "w_right": 116, "crest_r": 3.0, "concave": 1.22},
+            {"pts": [(82, 170, 70), (142, 136, 52), (202, 108, 32), (248, 90, 12)],
+             "w_left": 80, "w_right": 78, "crest_r": 3.4, "concave": 1.16},
+            {"pts": [(90, 210, 74), (160, 238, 56), (224, 258, 34)],
+             "w_left": 78, "w_right": 82, "crest_r": 3.4, "concave": 1.16},
         ],
         strike_deg=-25.0, col=col_core, mat_core=mat_core, canyon_keepout=True, side_sign=+1,
     ))
 
     # 5. Back West Alpine Peak Range
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_05_Back_West_PeakRange", (-150.0, 340.0), (168.0, 148.0), grid_angle_deg=18.0, nu=60, nv=56,
+        "GEO_Core_05_Back_West_PeakRange", (-154.0, 340.0), (170.0, 150.0), grid_angle_deg=18.0, nu=64, nv=60,
         ridge_spines=[
-            {"pts": [(-48, 210, 48), (-64, 268, 92), (-96, 324, 128), (-138, 382, 110), (-196, 444, 72)],
-             "w_left": 142, "w_right": 78, "crest_r": 4.0, "concave": 1.24},
-            {"pts": [(-66, 272, 90), (-50, 304, 84), (-34, 342, 58), (-22, 376, 32)],
-             "w_left": 62, "w_right": 38, "crest_r": 3.4, "concave": 1.22},
-            {"pts": [(-96, 324, 126), (-168, 298, 94), (-238, 274, 58), (-296, 252, 22)],
-             "w_left": 102, "w_right": 94, "crest_r": 4.4, "concave": 1.18},
-            {"pts": [(-138, 382, 108), (-216, 408, 80), (-284, 424, 42)],
-             "w_left": 92, "w_right": 88, "crest_r": 4.4, "concave": 1.18},
+            {"pts": [(-54, 212, 48), (-68, 270, 92), (-98, 326, 126), (-140, 384, 108), (-198, 446, 70)],
+             "w_left": 144, "w_right": 78, "crest_r": 3.2, "concave": 1.24},
+            {"pts": [(-70, 274, 90), (-54, 306, 82), (-38, 344, 56), (-26, 378, 30)],
+             "w_left": 62, "w_right": 38, "crest_r": 2.8, "concave": 1.22},
+            {"pts": [(-98, 326, 124), (-170, 300, 92), (-240, 276, 56), (-298, 254, 22)],
+             "w_left": 102, "w_right": 94, "crest_r": 3.6, "concave": 1.18},
+            {"pts": [(-140, 384, 106), (-218, 410, 78), (-286, 426, 42)],
+             "w_left": 92, "w_right": 88, "crest_r": 3.6, "concave": 1.18},
         ],
         strike_deg=28.0, col=col_core, mat_core=mat_core, canyon_keepout=False, side_sign=0,
     ))
 
     # 6. Back East Alpine Peak Range
     cores.append(build_partitioned_geology_core(
-        "GEO_Core_06_Back_East_PeakRange", (152.0, 344.0), (168.0, 148.0), grid_angle_deg=-18.0, nu=60, nv=56,
+        "GEO_Core_06_Back_East_PeakRange", (156.0, 344.0), (170.0, 150.0), grid_angle_deg=-18.0, nu=64, nv=60,
         ridge_spines=[
-            {"pts": [(54, 212, 50), (70, 274, 88), (104, 338, 120), (146, 392, 102), (202, 448, 68)],
-             "w_left": 78, "w_right": 142, "crest_r": 4.0, "concave": 1.24},
-            {"pts": [(70, 276, 86), (54, 312, 78), (36, 348, 54), (22, 382, 30)],
-             "w_left": 38, "w_right": 62, "crest_r": 3.4, "concave": 1.22},
-            {"pts": [(104, 338, 118), (182, 312, 88), (248, 286, 54), (300, 266, 20)],
-             "w_left": 94, "w_right": 102, "crest_r": 4.4, "concave": 1.18},
-            {"pts": [(146, 392, 100), (222, 418, 76), (288, 434, 38)],
-             "w_left": 88, "w_right": 92, "crest_r": 4.4, "concave": 1.18},
+            {"pts": [(60, 214, 50), (74, 276, 88), (106, 340, 118), (148, 394, 100), (204, 450, 66)],
+             "w_left": 78, "w_right": 144, "crest_r": 3.2, "concave": 1.24},
+            {"pts": [(74, 278, 86), (58, 314, 76), (40, 350, 52), (26, 384, 28)],
+             "w_left": 38, "w_right": 62, "crest_r": 2.8, "concave": 1.22},
+            {"pts": [(106, 340, 116), (184, 314, 86), (250, 288, 52), (302, 268, 20)],
+             "w_left": 94, "w_right": 102, "crest_r": 3.6, "concave": 1.18},
+            {"pts": [(148, 394, 98), (224, 420, 74), (290, 436, 38)],
+             "w_left": 88, "w_right": 92, "crest_r": 3.6, "concave": 1.18},
         ],
         strike_deg=-26.0, col=col_core, mat_core=mat_core, canyon_keepout=False, side_sign=0,
     ))
 
     # 7. Far Central Alpine Saddle & Distant Backdrop Horizon Range
     cores.append(build_partitioned_geology_core(
-        "GEO_Ext_07_Far_Saddle_Horizon", (0.0, 442.0), (295.0, 128.0), grid_angle_deg=5.0, nu=64, nv=40,
+        "GEO_Ext_07_Far_Saddle_Horizon", (0.0, 444.0), (298.0, 130.0), grid_angle_deg=5.0, nu=66, nv=42,
         ridge_spines=[
-            {"pts": [(-92, 344, 68), (-42, 366, 44), (-4, 376, 32), (38, 372, 42), (96, 352, 66)],
-             "w_left": 72, "w_right": 64, "crest_r": 4.2, "concave": 1.16},
-            {"pts": [(-256, 464, 70), (-166, 492, 102), (-74, 502, 86), (12, 510, 74), (96, 498, 96), (186, 480, 88), (264, 462, 58)],
-             "w_left": 96, "w_right": 102, "crest_r": 4.8, "concave": 1.22},
+            {"pts": [(-92, 346, 66), (-42, 368, 42), (-4, 378, 30), (38, 374, 40), (96, 354, 64)],
+             "w_left": 72, "w_right": 64, "crest_r": 3.4, "concave": 1.16},
+            {"pts": [(-256, 466, 68), (-166, 494, 100), (-74, 504, 84), (12, 512, 72), (96, 500, 94), (186, 482, 86), (264, 464, 58)],
+             "w_left": 96, "w_right": 102, "crest_r": 4.0, "concave": 1.22},
         ],
         strike_deg=16.0, col=col_bg_ext, mat_core=mat_core, canyon_keepout=False, side_sign=0,
     ))
 
     # 8. Outer West Foothills & Slope Extension
     cores.append(build_partitioned_geology_core(
-        "GEO_Ext_08_Outer_West_Slopes", (-228.0, 140.0), (146.0, 265.0), grid_angle_deg=11.0, nu=46, nv=64,
+        "GEO_Ext_08_Outer_West_Slopes", (-230.0, 140.0), (148.0, 268.0), grid_angle_deg=11.0, nu=48, nv=66,
         ridge_spines=[
-            {"pts": [(-132, -88, 18), (-168, 4, 34), (-208, 106, 52), (-234, 212, 66), (-258, 318, 68)],
-             "w_left": 124, "w_right": 128, "crest_r": 4.8, "concave": 1.16},
-            {"pts": [(-176, 42, 38), (-256, 4, 36), (-328, -32, 22)],
-             "w_left": 98, "w_right": 92, "crest_r": 5.0, "concave": 1.14},
-            {"pts": [(-214, 152, 56), (-288, 178, 44), (-346, 198, 22)],
-             "w_left": 102, "w_right": 96, "crest_r": 5.0, "concave": 1.14},
+            {"pts": [(-136, -88, 18), (-172, 4, 34), (-212, 106, 52), (-238, 212, 66), (-262, 318, 68)],
+             "w_left": 124, "w_right": 128, "crest_r": 3.8, "concave": 1.16},
+            {"pts": [(-180, 42, 38), (-258, 4, 36), (-330, -32, 22)],
+             "w_left": 98, "w_right": 92, "crest_r": 4.0, "concave": 1.14},
+            {"pts": [(-218, 152, 56), (-290, 178, 44), (-348, 198, 22)],
+             "w_left": 102, "w_right": 96, "crest_r": 4.0, "concave": 1.14},
         ],
         strike_deg=24.0, col=col_bg_ext, mat_core=mat_core, canyon_keepout=False, side_sign=0,
     ))
 
-    # 9. Outer East Foothills & Slope Extension
+    # 9. Outer East Foothills & Slope Extension (perimeter stays strictly inside terrain X<=360m!)
     cores.append(build_partitioned_geology_core(
-        "GEO_Ext_09_Outer_East_Slopes", (230.0, 145.0), (146.0, 265.0), grid_angle_deg=-12.0, nu=46, nv=64,
+        "GEO_Ext_09_Outer_East_Slopes", (222.0, 145.0), (132.0, 260.0), grid_angle_deg=-10.0, nu=48, nv=66,
         ridge_spines=[
-            {"pts": [(138, -82, 16), (176, 14, 32), (216, 118, 50), (242, 224, 64), (264, 328, 66)],
-             "w_left": 128, "w_right": 124, "crest_r": 4.8, "concave": 1.16},
-            {"pts": [(182, 54, 36), (262, 18, 34), (332, -16, 20)],
-             "w_left": 92, "w_right": 98, "crest_r": 5.0, "concave": 1.14},
-            {"pts": [(222, 170, 54), (294, 198, 42), (348, 220, 20)],
-             "w_left": 96, "w_right": 102, "crest_r": 5.0, "concave": 1.14},
+            {"pts": [(142, -82, 16), (180, 14, 32), (220, 118, 50), (246, 224, 64), (268, 328, 66)],
+             "w_left": 128, "w_right": 124, "crest_r": 3.8, "concave": 1.16},
+            {"pts": [(186, 54, 36), (264, 18, 34), (334, -16, 20)],
+             "w_left": 92, "w_right": 98, "crest_r": 4.0, "concave": 1.14},
+            {"pts": [(226, 170, 54), (296, 198, 42), (350, 220, 20)],
+             "w_left": 96, "w_right": 102, "crest_r": 4.0, "concave": 1.14},
         ],
         strike_deg=-23.0, col=col_bg_ext, mat_core=mat_core, canyon_keepout=False, side_sign=0,
     ))
@@ -564,7 +600,6 @@ def untangle_mesh_self_intersections(mesh_data, step=0.012, max_iters=14, same_c
 
 
 def append_rock_library_meshes(rock_lib_blend, mat_clay):
-    """Append A01..A06 shared meshes without modifying dragonspine_rock_library_v3a1r1.blend."""
     if not os.path.exists(rock_lib_blend):
         raise FileNotFoundError(f"Rock library blend not found: {rock_lib_blend}")
     target_names = {
@@ -593,14 +628,12 @@ def append_rock_library_meshes(rock_lib_blend, mat_clay):
 
 
 def _clean_derived_manifold(mesh_data, sharp_deg=22.0):
-    """Ensure a Boolean-derived multi-crag mesh is a single closed manifold with 0 open/nm/deg/self-int."""
     bm = bmesh.new()
     bm.from_mesh(mesh_data)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.002)
     bmesh.ops.triangulate(bm, faces=bm.faces)
     bmesh.ops.dissolve_degenerate(bm, dist=0.002, edges=bm.edges)
 
-    # Keep only the largest connected manifold shell
     visited = set()
     comps = []
     for v in bm.verts:
@@ -623,7 +656,6 @@ def _clean_derived_manifold(mesh_data, sharp_deg=22.0):
         drop = [v for c in comps[1:] for v in c]
         bmesh.ops.delete(bm, geom=drop, context='VERTS')
 
-    # Collapse any >2-face pinch edges, then fill any tiny boundary holes
     for _ in range(4):
         nm_edges = [e for e in bm.edges if len(e.link_faces) > 2]
         if nm_edges:
@@ -636,7 +668,6 @@ def _clean_derived_manifold(mesh_data, sharp_deg=22.0):
         if not [e for e in bm.edges if len(e.link_faces) != 2]:
             break
 
-    # Normalize bottom-center origin (z_min = 0, xy_center = 0) for predictable slope embedding!
     xs = [v.co.x for v in bm.verts]
     ys = [v.co.y for v in bm.verts]
     zs = [v.co.z for v in bm.verts]
@@ -657,7 +688,6 @@ def _clean_derived_manifold(mesh_data, sharp_deg=22.0):
     mesh_data.update()
     b0, a0 = untangle_mesh_self_intersections(mesh_data, step=0.014, max_iters=14, same_component_only=True)
     if a0 > 0:
-        # Localized 1-ring relaxation ONLY on remaining piercing vertices, then re-untangle
         bm2 = bmesh.new()
         bm2.from_mesh(mesh_data)
         bm2.verts.ensure_lookup_table()
@@ -687,14 +717,6 @@ def _clean_derived_manifold(mesh_data, sharp_deg=22.0):
 
 
 def build_derived_multi_crag_assets(base_meshes, mat_clay):
-    """
-    Create 2 non-destructive composite multi-crag derived assets from copies of A01..A05:
-      - ROCK_D01_StratifiedRidgeMass (A03 + A01 + A02): multi-tiered alpine ridge crag (~22m wide @ 1x)
-        -> eliminates soapy >4x high-scale surfaces on mid/far mountain ridges!
-      - ROCK_D02_FracturedCliffEscarpment (A01 + A05 + A04): dipping fault-wall buttress (~19m wide @ 1x)
-        -> eliminates single-block domino appearance along primary canyon fault walls!
-    Original A01..A06 datablocks are NEVER modified!
-    """
     specs = [
         (
             "D01",
@@ -719,7 +741,6 @@ def build_derived_multi_crag_assets(base_meshes, mat_clay):
     derived = {}
     tmp_col = bpy.data.collections.new("_TMP_DERIVED_BOOL")
     bpy.context.scene.collection.children.link(tmp_col)
-    depsgraph = bpy.context.evaluated_depsgraph_get()
 
     for key, out_name, parts in specs:
         part_objs = []
@@ -730,13 +751,11 @@ def build_derived_multi_crag_assets(base_meshes, mat_clay):
             o.location = Vector(loc)
             o.rotation_euler = Euler(tuple(math.radians(a) for a in rot), 'XYZ')
             o.scale = Vector(scl)
-            # Gentle pre-decimation preserves crisp CC0 facets while keeping composite ~10k tris
             m_dec = o.modifiers.new("PreDec", 'DECIMATE')
             m_dec.decimate_type = 'COLLAPSE'
             m_dec.ratio = dec_ratio
             part_objs.append(o)
 
-        # Bake pre-decimation + transforms cleanly onto each part before exact boolean
         baked_objs = []
         for idx, o in enumerate(part_objs):
             bpy.context.view_layer.update()
@@ -748,7 +767,6 @@ def build_derived_multi_crag_assets(base_meshes, mat_clay):
             tmp_col.objects.link(ob)
             baked_objs.append(ob)
 
-        # Exact Boolean Union onto baked_objs[0]
         base_o = baked_objs[0]
         for other_o in baked_objs[1:]:
             mod = base_o.modifiers.new(f"Union_{other_o.name}", 'BOOLEAN')
@@ -765,7 +783,6 @@ def build_derived_multi_crag_assets(base_meshes, mat_clay):
         me_final.materials.append(mat_clay)
         _clean_derived_manifold(me_final, sharp_deg=22.0)
 
-        # Clean up temporary boolean objects
         for o in part_objs + baked_objs:
             m = o.data
             bpy.data.objects.remove(o, do_unlink=True)
@@ -784,11 +801,9 @@ def build_derived_multi_crag_assets(base_meshes, mat_clay):
 
 
 # ==============================================================================
-# SURFACE-EMBEDDED 3-TIER ROCK PLACEMENT (ZERO FLOATING, ZERO CAVE OVERHANGS!)
+# SURFACE SAMPLER + V2 GROUND-SEATED CANYON WALLS & CONTINUOUS RIDGE CHAINS
 # ==============================================================================
 class GeologySurfaceSampler:
-    """Combined BVH surface sampler over CANYON_GEOLOGY_CORE + BACKGROUND_EXTENSION + TERRAIN_PATH."""
-
     def __init__(self, objs):
         bm = bmesh.new()
         depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -798,7 +813,6 @@ class GeologySurfaceSampler:
             b_tmp = bmesh.new()
             b_tmp.from_mesh(me)
             b_tmp.transform(o.matrix_world)
-            # Merge into combined bmesh
             vmap = {}
             for v in b_tmp.verts:
                 vmap[v.index] = bm.verts.new(v.co)
@@ -814,15 +828,10 @@ class GeologySurfaceSampler:
 
     def surface_z(self, x, y):
         loc, _, _, _ = self.bvh.ray_cast(Vector((x, y, 420.0)), Vector((0.0, 0.0, -1.0)))
-        if loc is not None:
-            return loc.z
-        return terrain_height_at(x, y)
+        return loc.z if loc is not None else terrain_height_at(x, y)
 
-    def embedded_z(self, x, y, footprint_r, embed_depth):
-        """
-        Sample center + 8 footprint perimeter points on the geology core/terrain surface, and seat
-        at a weighted downhill anchor so steep-slope rocks NEVER overhang or leave dark cave seams!
-        """
+    def embedded_core_z(self, x, y, footprint_r, embed_depth):
+        """Anchor deeply into the steepest downhill point of the rock footprint so ZERO cliff/ridge rock overhangs!"""
         zc = self.surface_z(x, y)
         if footprint_r <= 0.5:
             return zc - embed_depth
@@ -831,192 +840,217 @@ class GeologySurfaceSampler:
             ang = 2.0 * math.pi * k / 8.0
             zs.append(self.surface_z(x + footprint_r * math.cos(ang), y + footprint_r * math.sin(ang)))
         zs.sort()
-        # Use 25th-percentile perimeter height so downhill edge embeds solidly without burying uphill peak!
-        z_anchor = zs[2]
-        return min(zc, z_anchor) - embed_depth
+        # Use 12th-percentile (minimum downhill perimeter) so rock NEVER sticks out of a slope!
+        return min(zc, zs[1]) - embed_depth
 
 
 def place_all_3tier_rocks(rock_meshes, sampler, cols):
     """
-    Place Tier-2 & Tier-3 rock assemblies directly embedded into the 9 partitioned mountain cores:
-      - PRIMARY_MOUNTAIN_MASSES:  D01 / A03 / A01 crest & ridge crags (max scale <= 3.2x -> ZERO soapy blobs!)
-      - PRIMARY_FAULT_WALLS:      D02 / A01 / A03 / A05 continuous diagonal canyon fault cliffs (closes Y=135-165!)
-      - SECONDARY_ROCK_LAYERS:    A02 / A05 / A04 stepped ledges, vertical ribs & hero snow terraces
-      - GEOLOGY_CONNECTIONS:      A04 / A02 / A01 directional wedges bridging turns & core junctions
-      - TALUS_TRANSITIONS:        A06 / A04 deeply seated scree aprons blending cliff feet into meandering trail
+    V2 3-Tier Geological Cladding:
+      - PRIMARY_FAULT_WALLS (lower tier): seated DIRECTLY ON TERRAIN_PATH right along the canyon floor,
+        forming continuous stratified granite walls from road level up to 35-55m (NO smooth grey core wall
+        facing the humans, NO mid-air diving boards!).
+      - PRIMARY_FAULT_WALLS (upper tier) & PRIMARY_MOUNTAIN_MASSES: embedded deeply into the recessed
+        chiseled geology cores along CONTINUOUS multi-rock ridge chains (ZERO lonely rock pimples!).
+      - SECONDARY_ROCK_LAYERS, GEOLOGY_CONNECTIONS, TALUS_TRANSITIONS: seated STRICTLY onto TERRAIN_PATH
+        along cliff feet and rock joints!
     """
     col_pm, col_fw, col_sec, col_conn, col_tal = cols
-
-    # Helper footprint radius per asset at 1x scale (for downhill slope-embedding anchor)
     base_rad = {
         "A01": 4.2, "A02": 3.4, "A03": 4.5, "A04": 2.4, "A05": 2.1, "A06": 2.4,
         "D01": 6.8, "D02": 5.6,
     }
 
     # --------------------------------------------------------------------------
-    # 1. PRIMARY_MOUNTAIN_MASSES (26 instances: mid/back mountain crests & flanks, max scale <= 2.45x!)
-    #    Deeply embedded into Tier-1 cores so jagged rock crags emerge seamlessly at 40m(FG)/80m(MG)/148m(BG)!
-    # --------------------------------------------------------------------------
-    pm_specs = [
-        # Left Foreground & Midground upper massif crests
-        ("PM_L01_FG_UpperSpur_D01",   "D01",  -44.0,   24.0, 11.5, (  4,  14,  34), (1.28, 1.18, 1.22)),
-        ("PM_L02_FG_WestShoulder_A03","A03",  -72.0,   64.0, 10.5, ( -3,  12, 122), (1.85, 1.65, 1.65)),
-        ("PM_L03_MG_BastionCrest_D01","D01",  -52.0,  118.0, 16.0, (  5,  16,  42), (1.65, 1.48, 1.55)),
-        ("PM_L04_MG_TwinPeak_D01",    "D01",  -68.0,  162.0, 18.0, ( -4,  15, 136), (1.78, 1.60, 1.68)),
-        ("PM_L05_MG_UpperRidge_A03",  "A03",  -76.0,  212.0, 14.5, (  3,  14, -46), (2.20, 1.95, 2.05)),
-        ("PM_L06_MG_WestButtress_A01","A01", -118.0,  132.0, 13.0, ( -4,  16, -72), (2.25, 1.98, 1.95)),
-        ("PM_L07_MG_WestFlank_D01",   "D01", -134.0,  204.0, 16.5, (  4,  12,  58), (1.78, 1.58, 1.58)),
-        # Back West Soaring Alpine Summit & Spire Range (total summit ~146-154m, max scale 2.45x -> ZERO soapy blobs!)
-        ("PM_L08_BG_JoinCrag_D01",    "D01",  -60.0,  262.0, 20.0, (  4,  18,  28), (1.95, 1.75, 1.85)),
-        ("PM_L09_BG_InnerSpire_A03",  "A03",  -50.0,  302.0, 17.5, ( -4,  16, 128), (2.35, 2.05, 2.25)),
-        ("PM_L10_BG_WestSummit_D01",  "D01",  -94.0,  324.0, 26.0, (  3,  15,  54), (2.20, 1.95, 2.15)),
-        ("PM_L11_BG_NorthArete_A03",  "A03", -136.0,  378.0, 20.0, ( -3,  14, -34), (2.45, 2.15, 2.30)),
-        ("PM_L12_BG_FarWest_A01",     "A01", -170.0,  302.0, 18.0, (  5,  14, -56), (2.35, 2.08, 2.10)),
-        ("PM_L13_BG_SaddleSpur_A03",  "A03",  -36.0,  346.0, 15.0, (  5,  18,  74), (2.10, 1.85, 1.95)),
-
-        # Right Foreground & Midground upper massif crests (asymmetric timing & angles!)
-        ("PM_R01_FG_EastBench_D01",   "D01",   56.0,   44.0, 11.0, ( -3, -12, -48), (1.22, 1.12, 1.15)),
-        ("PM_R02_FG_EastRidge_A03",   "A03",   84.0,   78.0, 10.5, (  3, -14, -128),(1.80, 1.62, 1.60)),
-        ("PM_R03_MG_SpurSummit_D01",  "D01",   64.0,  126.0, 15.5, ( -4, -15, -36), (1.60, 1.45, 1.52)),
-        ("PM_R04_MG_EastCrest_D01",   "D01",   78.0,  194.0, 18.5, (  4, -16, 142), (1.82, 1.62, 1.72)),
-        ("PM_R05_MG_ExitSpur_A03",    "A03",   68.0,  240.0, 15.0, ( -3, -14,  52), (2.15, 1.90, 2.00)),
-        ("PM_R06_MG_EastFlank_A01",   "A01",  126.0,  142.0, 13.0, (  4, -15,  68), (2.20, 1.95, 1.90)),
-        ("PM_R07_MG_FarEast_D01",     "D01",  142.0,  218.0, 16.5, ( -4, -12, -62), (1.75, 1.55, 1.55)),
-        # Back East Soaring Alpine Summit & Spire Range (total summit ~138-146m, max scale 2.40x!)
-        ("PM_R08_BG_JoinCrag_D01",    "D01",   66.0,  270.0, 20.0, ( -4, -18, -32), (1.90, 1.70, 1.80)),
-        ("PM_R09_BG_InnerSpire_A03",  "A03",   54.0,  310.0, 17.5, (  4, -16, -134),(2.28, 2.00, 2.18)),
-        ("PM_R10_BG_EastSummit_D01",  "D01",  102.0,  338.0, 25.5, ( -3, -15, -58), (2.15, 1.92, 2.08)),
-        ("PM_R11_BG_NorthArete_A03",  "A03",  144.0,  390.0, 19.5, (  3, -14,  38), (2.40, 2.10, 2.22)),
-        ("PM_R12_BG_FarEast_A01",     "A01",  178.0,  316.0, 17.5, ( -5, -14,  54), (2.30, 2.02, 2.05)),
-        ("PM_R13_BG_SaddleSpur_A03",  "A03",   38.0,  352.0, 14.5, ( -5, -18, -76), (2.05, 1.80, 1.88)),
-    ]
-
-    # --------------------------------------------------------------------------
-    # 2. PRIMARY_FAULT_WALLS (26 instances: continuous diagonal canyon walls cladding cores!)
+    # 1. PRIMARY_FAULT_WALLS (34 instances: 100% ground-seated lower cliffs + interlocked upper cliff tier!)
+    #    Mode "T" = seated directly into TERRAIN_PATH; Mode "C" = deeply embedded into core behind lower cliff!
     # --------------------------------------------------------------------------
     fw_specs = [
-        # Left Canyon Wall (Y=4..225m, steep +24-deg diagonal dip, solidly closes Y=135..165m!)
-        ("FW_L01_EntryEscarp_D02",    "D02",  -31.0,    8.0,  7.5, (  5,  14,  28), (1.28, 1.15, 1.32)),
-        ("FW_L02_MainFault_D02",      "D02",  -25.0,   30.0,  8.5, (  5,  18,  98), (1.32, 1.18, 1.42)),
-        ("FW_L03_MidButtress_A01",    "A01",  -18.5,   54.0,  7.0, (  6,  20, 146), (1.72, 1.54, 1.82)),
-        ("FW_L04_BendCliff_D02",      "D02",  -16.5,   78.0,  9.5, (  5,  18,  42), (1.42, 1.28, 1.52)),
-        ("FW_L05_GorgeWall_A01",      "A01",  -11.5,  102.0,  8.5, (  6,  20, 128), (1.88, 1.68, 2.02)),
-        ("FW_L06_BastionFace_D02",    "D02",  -12.5,  124.0, 10.5, (  4,  18, -32), (1.58, 1.42, 1.72)),
-        ("FW_L07_GapSealNorth_D02",   "D02",  -16.5,  148.0, 11.0, (  5,  20,  64), (1.68, 1.50, 1.82)),
-        ("FW_L08_GapSealUpper_A03",   "A03",  -22.5,  168.0, 10.0, (  4,  18, 148), (2.05, 1.82, 2.15)),
-        ("FW_L09_UpperBend_D02",      "D02",  -28.5,  190.0, 11.5, (  5,  18,  26), (1.72, 1.54, 1.88)),
-        ("FW_L10_ExitWall_A01",       "A01",  -36.0,  216.0, 11.0, (  6,  18, -52), (2.15, 1.90, 2.25)),
-        ("FW_L11_UpperTier1_A01",     "A01",  -34.0,   68.0, 10.5, (  4,  16, -42), (1.82, 1.62, 1.85)),
-        ("FW_L12_UpperTier2_A03",     "A03",  -32.0,  142.0, 13.5, ( -3,  16,  18), (2.12, 1.88, 2.18)),
-        ("FW_L13_UpperTier3_D02",     "D02",  -44.0,  204.0, 14.5, (  4,  16, 114), (1.72, 1.54, 1.82)),
+        # === LEFT CANYON WALL: LOWER GROUND-SEATED GRANITE ESCARPMENT (Y=0..236m, seats straight into road apron!) ===
+        ("FW_L01_EntryEscarp_D02",    "D02", "T",  -29.0,    6.0,  3.2, (  4,  14,  28), (1.38, 1.24, 1.48)),
+        ("FW_L02_MainFault_D02",      "D02", "T",  -22.5,   28.0,  3.4, (  5,  18,  98), (1.42, 1.28, 1.62)),
+        ("FW_L03_MidButtress_A01",    "A01", "T",  -16.5,   52.0,  3.2, (  6,  20, 146), (1.95, 1.72, 2.25)),
+        ("FW_L04_BendCliff_D02",      "D02", "T",  -14.5,   76.0,  3.6, (  5,  18,  42), (1.58, 1.42, 1.85)),
+        ("FW_L05_GorgeWall_D02",      "D02", "T",   -9.5,  100.0,  3.8, (  5,  18, 128), (1.68, 1.50, 2.02)),
+        ("FW_L06_BastionFace_D02",    "D02", "T",  -10.5,  124.0,  4.0, (  4,  18, -32), (1.76, 1.56, 2.18)),
+        # Explicitly seals Y=135..165m left canyon side opening from road level up to 48m!
+        ("FW_L07_GapSealNorth_D02",   "D02", "T",  -14.5,  148.0,  4.0, (  5,  20,  64), (1.82, 1.62, 2.25)),
+        ("FW_L08_GapSealUpper_A03",   "A03", "T",  -20.5,  170.0,  4.2, (  4,  18, 148), (2.40, 2.10, 2.65)),
+        ("FW_L09_UpperBend_D02",      "D02", "T",  -26.5,  194.0,  4.2, (  5,  18,  26), (1.88, 1.68, 2.28)),
+        ("FW_L10_ExitWall_D02",       "D02", "T",  -31.5,  218.0,  4.4, (  6,  18, -52), (1.95, 1.74, 2.38)),
+        ("FW_L11_ExitPortal_A03",     "A03", "T",  -38.0,  240.0,  4.8, (  4,  16,  72), (2.65, 2.35, 2.85)),
+        ("FW_L18_ExitGateInner_D02",  "D02", "T",  -34.0,  264.0,  4.8, (  5,  16,  38), (2.15, 1.92, 2.45)),
+        # Left Canyon Upper Tier (interlocks seamlessly into lower wall + recessed core behind!)
+        ("FW_L12_UpperCliff1_A01",    "A01", "C",  -36.0,   42.0,  9.0, (  4,  16, -42), (2.05, 1.80, 2.05)),
+        ("FW_L13_UpperCliff2_D02",    "D02", "C",  -28.0,   92.0, 12.0, (  4,  16,  18), (1.68, 1.50, 1.75)),
+        ("FW_L14_UpperCliff3_D02",    "D02", "C",  -26.0,  140.0, 13.5, ( -3,  16, 114), (1.82, 1.62, 1.92)),
+        ("FW_L15_UpperCliff4_A03",    "A03", "C",  -36.0,  186.0, 13.0, (  4,  16,  38), (2.35, 2.08, 2.35)),
+        ("FW_L16_UpperCliff5_D02",    "D02", "C",  -48.0,  228.0, 14.0, (  5,  18, -28), (1.92, 1.70, 2.02)),
+        ("FW_L17_EntryOuter_A01",     "A01", "T",  -44.0,   -6.0,  3.5, (  3,  14,  84), (2.10, 1.85, 2.05)),
 
-        # Right Canyon Wall (Y=14..228m, asymmetric lower broken FG -> dramatic jutting MG spur!)
-        ("FW_R01_EntryFlank_A01",     "A01",   24.0,   18.0,  6.5, ( -4, -16, -126),(1.52, 1.36, 1.48)),
-        ("FW_R02_SteppedCrag_D02",    "D02",   29.0,   42.0,  8.5, ( -4, -16, -42), (1.26, 1.14, 1.28)),
-        ("FW_R03_BrokenFace_A01",     "A01",   33.5,   68.0,  7.5, ( -5, -18, -68), (1.70, 1.52, 1.75)),
-        ("FW_R04_GorgeEntry_D02",     "D02",   37.5,   92.0,  9.5, ( -4, -18, 126), (1.46, 1.30, 1.56)),
-        ("FW_R05_SpurNose_D02",       "D02",   36.5,  116.0, 10.5, ( -5, -18, -34), (1.58, 1.42, 1.74)),
-        ("FW_R06_BendFace_A03",       "A03",   42.5,  142.0, 10.0, ( -5, -18, -128),(2.02, 1.78, 2.08)),
-        ("FW_R07_MidBridge_D02",      "D02",   41.5,  168.0, 11.0, ( -4, -18,  52), (1.64, 1.46, 1.80)),
-        ("FW_R08_ExitEscarp_A01",     "A01",   39.5,  194.0, 10.5, ( -5, -20, -118),(2.10, 1.85, 2.20)),
-        ("FW_R09_ExitButtress_D02",   "D02",   44.5,  220.0, 12.0, ( -4, -18, 138), (1.76, 1.56, 1.92)),
-        ("FW_R10_UpperTier1_A01",     "A01",   46.0,   72.0, 10.0, (  3, -14,  58), (1.78, 1.58, 1.76)),
-        ("FW_R11_UpperTier2_A03",     "A03",   54.0,  156.0, 13.5, (  4, -16, -24), (2.08, 1.85, 2.12)),
-        ("FW_R12_UpperTier3_D02",     "D02",   56.0,  208.0, 14.5, ( -4, -16, -86), (1.72, 1.54, 1.82)),
-        ("FW_R13_BG_PortalWall_A01",  "A01",   54.0,  248.0, 13.5, ( -5, -16, -42), (2.25, 1.98, 2.25)),
+        # === RIGHT CANYON WALL: LOWER GROUND-SEATED GRANITE ESCARPMENT (Y=8..244m, asymmetric lower FG -> towering MG!) ===
+        ("FW_R01_EntryFlank_A01",     "A01", "T",   21.5,   16.0,  3.0, ( -4, -16, -126),(1.65, 1.46, 1.62)),
+        ("FW_R02_SteppedCrag_D02",    "D02", "T",   26.5,   40.0,  3.4, ( -4, -16, -42), (1.35, 1.22, 1.40)),
+        ("FW_R03_BrokenFace_A01",     "A01", "T",   31.5,   64.0,  3.4, ( -5, -18, -68), (1.85, 1.64, 1.98)),
+        ("FW_R04_GorgeEntry_D02",     "D02", "T",   35.5,   88.0,  3.6, ( -4, -18, 126), (1.58, 1.42, 1.82)),
+        ("FW_R05_SpurNose_D02",       "D02", "T",   34.5,  114.0,  4.0, ( -5, -18, -34), (1.72, 1.54, 2.08)),
+        ("FW_R06_BendFace_A03",       "A03", "T",   39.5,  140.0,  4.0, ( -5, -18, -128),(2.35, 2.05, 2.55)),
+        ("FW_R07_MidBridge_D02",      "D02", "T",   38.5,  166.0,  4.2, ( -4, -18,  52), (1.78, 1.58, 2.12)),
+        ("FW_R08_ExitEscarp_D02",     "D02", "T",   36.5,  194.0,  4.2, ( -5, -20, -118),(1.88, 1.66, 2.25)),
+        ("FW_R09_ExitButtress_D02",   "D02", "T",   39.5,  220.0,  4.4, ( -4, -18, 138), (1.92, 1.72, 2.35)),
+        ("FW_R10_ExitPortal_A03",     "A03", "T",   44.0,  244.0,  4.8, ( -5, -16, -42), (2.60, 2.30, 2.80)),
+        ("FW_R18_ExitGateInner_D02",  "D02", "T",   38.0,  268.0,  4.8, ( -5, -16, -34), (2.10, 1.88, 2.38)),
+        # Right Canyon Upper Tier (interlocks seamlessly into lower wall + recessed core behind!)
+        ("FW_R11_UpperCliff1_A01",    "A01", "C",   44.0,   52.0,  8.5, (  3, -14,  58), (1.92, 1.70, 1.85)),
+        ("FW_R12_UpperCliff2_D02",    "D02", "C",   48.0,  104.0, 12.0, ( -4, -16, -24), (1.65, 1.48, 1.72)),
+        ("FW_R13_UpperCliff3_D02",    "D02", "C",   52.0,  154.0, 13.5, (  4, -16, -86), (1.80, 1.60, 1.90)),
+        ("FW_R14_UpperCliff4_A03",    "A03", "C",   52.0,  198.0, 13.5, ( -4, -16,  34), (2.32, 2.05, 2.32)),
+        ("FW_R15_UpperCliff5_D02",    "D02", "C",   58.0,  234.0, 14.0, ( -5, -18,  26), (1.90, 1.68, 1.98)),
+        ("FW_R16_EntryOuter_A01",     "A01", "T",   38.0,    2.0,  3.2, ( -3, -12, -78), (1.85, 1.65, 1.75)),
+        ("FW_R17_BG_BridgeWall_A01",  "A01", "C",   60.0,  264.0, 14.5, ( -5, -16, -54), (2.40, 2.12, 2.35)),
     ]
 
     # --------------------------------------------------------------------------
-    # 3. SECONDARY_ROCK_LAYERS (18 instances: stepped terraces, vertical erosion ribs, hero A02 ledges!)
+    # 2. PRIMARY_MOUNTAIN_MASSES (34 instances: CONTINUOUS interlocking ridge chains — ZERO lonely pimples!)
+    # --------------------------------------------------------------------------
+    pm_specs = [
+        # Left FG->MG Continuous Upper Ridge Spine + Interlocking WSW Lateral Spur Chain!
+        ("PM_L01_FG_Crest1_D01",      "D01", "C",  -44.0,   24.0, 13.0, (  4,  14,  34), (1.42, 1.28, 1.38)),
+        ("PM_L02_FG_Crest2_D01",      "D01", "C",  -44.0,   64.0, 14.0, ( -3,  14, 122), (1.58, 1.42, 1.52)),
+        ("PM_L03_FG_SpurLink1_A01",   "A01", "C",  -66.0,   68.0, 10.5, (  4,  14, -46), (2.15, 1.92, 1.85)),
+        ("PM_L04_FG_SpurLink2_A03",   "A03", "C",  -88.0,   72.0, 11.0, ( -3,  12,  78), (2.25, 1.98, 1.90)),
+        ("PM_L05_MG_Bastion1_D01",    "D01", "C",  -58.0,  116.0, 17.0, (  5,  16,  42), (1.82, 1.62, 1.75)),
+        ("PM_L06_MG_Bastion2_D01",    "D01", "C",  -72.0,  158.0, 19.0, ( -4,  15, 136), (1.92, 1.72, 1.85)),
+        ("PM_L07_MG_Bastion3_D01",    "D01", "C",  -82.0,  204.0, 18.5, (  3,  14, -46), (1.98, 1.78, 1.92)),
+        ("PM_L08_MG_WestSpur1_D01",   "D01", "C", -104.0,  148.0, 16.5, ( -4,  14, -72), (1.85, 1.65, 1.72)),
+        ("PM_L09_MG_WestSpur2_A03",   "A03", "C", -134.0,  132.0, 13.5, (  4,  12,  58), (2.40, 2.12, 2.15)),
+        ("PM_L10_MG_NWSpur_A01",      "A01", "C", -114.0,  214.0, 14.0, ( -3,  14, 112), (2.45, 2.15, 2.10)),
+        # Back West Continuous Alpine Summit Arête Chain (Y=250..385m, max scale 2.65x -> crisp peaks!)
+        ("PM_L11_BG_Arete1_D01",      "D01", "C",  -66.0,  256.0, 21.0, (  4,  18,  28), (2.10, 1.88, 2.02)),
+        ("PM_L12_BG_InnerSpire_A03",  "A03", "C",  -54.0,  302.0, 18.0, ( -4,  16, 128), (2.45, 2.15, 2.38)),
+        ("PM_L13_BG_WestSummit1_D01", "D01", "C",  -84.0,  302.0, 24.0, (  3,  15,  54), (2.25, 2.00, 2.20)),
+        ("PM_L14_BG_WestSummit2_D01", "D01", "C", -104.0,  334.0, 26.0, ( -3,  14, 142), (2.35, 2.08, 2.28)),
+        ("PM_L15_BG_NorthArete_A03",  "A03", "C", -138.0,  378.0, 20.0, (  4,  14, -34), (2.60, 2.28, 2.42)),
+        ("PM_L16_BG_WestArm_A01",     "A01", "C", -144.0,  312.0, 18.0, (  5,  14, -56), (2.55, 2.25, 2.25)),
+        ("PM_L17_BG_SaddleSpur_A03",  "A03", "C",  -40.0,  346.0, 15.0, (  5,  18,  74), (2.25, 1.98, 2.10)),
+
+        # Right FG->MG Continuous Upper Ridge Spine + Interlocking ENE Lateral Spur Chain!
+        ("PM_R01_FG_Crest1_D01",      "D01", "C",   52.0,   40.0, 12.5, ( -3, -12, -48), (1.35, 1.22, 1.28)),
+        ("PM_R02_FG_Crest2_D01",      "D01", "C",   58.0,   76.0, 14.0, (  3, -14, -128),(1.52, 1.38, 1.46)),
+        ("PM_R03_FG_SpurLink1_A01",   "A01", "C",   80.0,   78.0, 10.5, ( -4, -14,  52), (2.05, 1.82, 1.75)),
+        ("PM_R04_FG_SpurLink2_A03",   "A03", "C",  102.0,   84.0, 11.0, (  3, -12, -74), (2.15, 1.90, 1.82)),
+        ("PM_R05_MG_Bastion1_D01",    "D01", "C",   68.0,  124.0, 16.5, ( -4, -15, -36), (1.76, 1.58, 1.70)),
+        ("PM_R06_MG_Bastion2_D01",    "D01", "C",   78.0,  164.0, 18.5, (  4, -16, 142), (1.88, 1.68, 1.82)),
+        ("PM_R07_MG_Bastion3_D01",    "D01", "C",   88.0,  206.0, 19.0, ( -3, -14,  52), (1.96, 1.75, 1.92)),
+        ("PM_R08_MG_EastSpur1_D01",   "D01", "C",  112.0,  156.0, 16.5, (  4, -15,  68), (1.82, 1.62, 1.68)),
+        ("PM_R09_MG_EastSpur2_A03",   "A03", "C",  140.0,  140.0, 13.5, ( -4, -12, -62), (2.35, 2.08, 2.10)),
+        ("PM_R10_MG_NESpur_A01",      "A01", "C",  122.0,  220.0, 14.0, (  3, -14, -114),(2.40, 2.12, 2.08)),
+        # Back East Continuous Alpine Summit Arête Chain (Y=254..392m, max scale 2.55x!)
+        ("PM_R11_BG_Arete1_D01",      "D01", "C",   72.0,  264.0, 20.5, ( -4, -18, -32), (2.05, 1.84, 1.96)),
+        ("PM_R12_BG_InnerSpire_A03",  "A03", "C",   58.0,  310.0, 17.5, (  4, -16, -134),(2.38, 2.10, 2.30)),
+        ("PM_R13_BG_EastSummit1_D01", "D01", "C",   90.0,  312.0, 23.5, ( -3, -15, -58), (2.20, 1.95, 2.15)),
+        ("PM_R14_BG_EastSummit2_D01", "D01", "C",  110.0,  346.0, 25.5, (  3, -14, -144),(2.30, 2.04, 2.22)),
+        ("PM_R15_BG_NorthArete_A03",  "A03", "C",  146.0,  390.0, 19.5, ( -4, -14,  38), (2.55, 2.24, 2.36)),
+        ("PM_R16_BG_EastArm_A01",     "A01", "C",  150.0,  322.0, 17.5, ( -5, -14,  54), (2.50, 2.20, 2.20)),
+        ("PM_R17_BG_SaddleSpur_A03",  "A03", "C",   42.0,  352.0, 14.5, ( -5, -18, -76), (2.20, 1.94, 2.04)),
+    ]
+
+    # --------------------------------------------------------------------------
+    # 3. SECONDARY_ROCK_LAYERS (18 instances: ALL ground-seated along cliff bases — ZERO mid-air shelves!)
     # --------------------------------------------------------------------------
     sec_specs = [
-        # HERO SNOW TERRACES (seated solidly into left canyon shelf — verified via unmodified verify_snow_physics!)
-        ("SEC_L_FG_HeroTerrace_A02",  "A02",  -14.5,   42.0, 1.8, (  1,   3,  44), (1.58, 1.48, 1.55)),
-        ("SEC_L_MG_HeroTerrace_A02",  "A02",   -6.8,  134.0, 2.0, (  1,   3,  56), (1.72, 1.62, 1.78)),
+        # HERO SNOW TERRACES (seated solidly into TERRAIN_PATH at road-adjacent cliff base!)
+        ("SEC_L_FG_HeroTerrace_A02",  "A02", "T",  -14.0,   42.0,  1.6, (  1,   3,  44), (1.58, 1.48, 1.55)),
+        ("SEC_L_MG_HeroTerrace_A02",  "A02", "T",   -5.8,  134.0,  1.8, (  1,   3,  56), (1.70, 1.60, 1.75)),
 
-        # Left secondary vertical ribs & stepped rock shelves
-        ("SEC_L03_ErosionRib_A05",    "A05",  -20.5,   18.0, 2.2, (  5,  12,  52), (1.42, 1.32, 1.72)),
-        ("SEC_L04_FissureRib_A05",    "A05",  -11.2,   70.0, 2.2, (  4,  14, -122),(1.48, 1.36, 1.82)),
-        ("SEC_L05_GorgeRib_A05",      "A05",   -5.8,  114.0, 2.4, (  5,  14,  66), (1.62, 1.50, 2.10)),
-        ("SEC_L06_UpperShelf_A02",    "A02",  -15.5,  160.0, 2.2, (  2,   4, -48), (1.82, 1.70, 1.85)),
-        ("SEC_L07_ExitTerrace_A02",   "A02",  -25.5,  198.0, 2.2, (  2,  -4,  88), (1.92, 1.78, 1.90)),
-        ("SEC_L08_CliffRib_A05",      "A05",  -24.0,  182.0, 2.4, (  4,  12,  24), (1.65, 1.52, 2.05)),
-        ("SEC_L09_OuterBench_A02",    "A02",  -58.0,   42.0, 3.0, (  2,  -5,  18), (2.25, 2.05, 2.05)),
+        # Left secondary vertical erosion ribs & stepped base terraces (100% ground-seated!)
+        ("SEC_L03_ErosionRib_A05",    "A05", "T",  -20.5,   18.0,  2.2, (  5,  12,  52), (1.45, 1.34, 1.85)),
+        ("SEC_L04_FissureRib_A05",    "A05", "T",  -10.2,   66.0,  2.2, (  4,  14, -122),(1.50, 1.38, 1.92)),
+        ("SEC_L05_GorgeRib_A05",      "A05", "T",   -4.8,  112.0,  2.4, (  5,  14,  66), (1.62, 1.50, 2.15)),
+        ("SEC_L06_UpperShelf_A02",    "A02", "T",  -13.5,  158.0,  2.0, (  2,   4, -48), (1.82, 1.70, 1.85)),
+        ("SEC_L07_ExitTerrace_A02",   "A02", "T",  -22.5,  204.0,  2.0, (  2,  -4,  88), (1.90, 1.78, 1.90)),
+        ("SEC_L08_CliffRib_A05",      "A05", "T",  -21.0,  182.0,  2.4, (  4,  12,  24), (1.65, 1.52, 2.10)),
+        ("SEC_L09_ExitRib_A05",       "A05", "T",  -28.0,  228.0,  2.6, (  4,  12, -38), (1.78, 1.64, 2.25)),
+        ("SEC_L10_ExitGateLedge_A02", "A02", "T",  -26.0,  248.0,  2.2, (  2,   4,  62), (2.05, 1.88, 2.05)),
 
-        # Right secondary terraced ledges & vertical ribs
-        ("SEC_R01_EntryBench_A02",    "A02",   11.5,   12.0, 1.8, (  1,  -4, -52), (1.58, 1.48, 1.55)),
-        ("SEC_R02_MidBench_A02",      "A02",   22.5,   50.0, 2.0, ( -2,  -3, 148), (1.65, 1.55, 1.58)),
-        ("SEC_R03_RibPillar_A05",     "A05",   26.5,   64.0, 2.2, ( -4, -14, -148),(1.45, 1.34, 1.68)),
-        ("SEC_R04_SpurPillar_A05",    "A05",   31.5,  112.0, 2.4, ( -4, -14, -48), (1.68, 1.55, 2.15)),
-        ("SEC_R05_MidTerrace_A02",    "A02",   35.5,  148.0, 2.2, ( -2,   3, -84), (1.78, 1.68, 1.82)),
-        ("SEC_R06_ExitRib_A05",       "A05",   28.5,  198.0, 2.4, ( -5, -12, -142),(1.72, 1.60, 2.15)),
-        ("SEC_R07_ExitBench_A02",     "A02",   32.5,  214.0, 2.4, ( -2,   4,  34), (1.88, 1.75, 1.85)),
-        ("SEC_R08_OuterBench_A02",    "A02",   62.0,   58.0, 3.0, ( -2,   4, -22), (2.20, 2.00, 1.98)),
-        ("SEC_R09_FarBench_A02",      "A02",   56.0,  264.0, 3.6, ( -2,  -5, -72), (2.65, 2.40, 2.55)),
+        # Right secondary terraced ledges & vertical ribs (100% ground-seated!)
+        ("SEC_R01_EntryBench_A02",    "A02", "T",   11.2,   12.0,  1.6, (  1,  -4, -52), (1.58, 1.48, 1.55)),
+        ("SEC_R02_MidBench_A02",      "A02", "T",   21.5,   50.0,  1.8, ( -2,  -3, 148), (1.65, 1.55, 1.60)),
+        ("SEC_R03_RibPillar_A05",     "A05", "T",   25.5,   64.0,  2.2, ( -4, -14, -148),(1.48, 1.36, 1.82)),
+        ("SEC_R04_SpurPillar_A05",    "A05", "T",   30.0,  110.0,  2.4, ( -4, -14, -48), (1.68, 1.55, 2.18)),
+        ("SEC_R05_MidTerrace_A02",    "A02", "T",   33.5,  148.0,  2.0, ( -2,   3, -84), (1.78, 1.68, 1.82)),
+        ("SEC_R06_ExitRib_A05",       "A05", "T",   29.5,  198.0,  2.4, ( -5, -12, -142),(1.72, 1.60, 2.20)),
+        ("SEC_R07_ExitBench_A02",     "A02", "T",   33.0,  216.0,  2.0, ( -2,   4,  34), (1.88, 1.75, 1.88)),
+        ("SEC_R08_ExitPortalRib_A05", "A05", "T",   36.5,  234.0,  2.6, ( -4, -12,  52), (1.78, 1.65, 2.25)),
+        ("SEC_R09_EntryRib_A05",      "A05", "T",   17.5,   28.0,  2.0, ( -3, -10, -84), (1.42, 1.32, 1.70)),
+        ("SEC_R10_ExitGateLedge_A02", "A02", "T",   29.0,  252.0,  2.2, ( -2,  -4, -58), (2.00, 1.85, 2.00)),
     ]
 
     # --------------------------------------------------------------------------
-    # 4. GEOLOGY_CONNECTIONS (16 instances: structural fault wedges bridging seams & core turns!)
+    # 4. GEOLOGY_CONNECTIONS (18 instances: ground-seated structural wedges sealing every wall joint!)
     # --------------------------------------------------------------------------
     conn_specs = [
-        ("CONN_L01_FG_TurnWedge_A04", "A04",  -22.5,   44.0, 2.0, (  3,   8,  34), (1.65, 1.52, 1.68)),
-        ("CONN_L02_FG_MG_Bridge_A01", "A01",  -20.5,   90.0, 2.8, (  5,  18,  72), (1.82, 1.62, 1.92)),
-        ("CONN_L03_BastionFoot_A04",  "A04",   -9.0,  126.0, 2.2, (  2,   6,  18), (1.58, 1.46, 1.62)),
-        ("CONN_L04_GapWedge1_A04",    "A04",  -14.5,  144.0, 2.2, ( -2,   8, 118), (1.68, 1.55, 1.72)),
-        ("CONN_L05_GapWedge2_A02",    "A02",  -21.0,  174.0, 2.4, (  3,   5, -26), (1.85, 1.70, 1.82)),
-        ("CONN_L06_MG_BG_Link_A01",   "A01",  -44.0,  238.0, 3.6, (  5,  16,  38), (2.55, 2.25, 2.65)),
-        ("CONN_L07_CoreSeamW_A02",    "A02",  -46.0,   88.0, 3.2, (  2,   6, 114), (2.25, 2.02, 2.15)),
-        ("CONN_L08_CoreSeamNW_A04",   "A04",  -58.0,  234.0, 3.6, ( -3,   7, -44), (2.35, 2.12, 2.28)),
+        ("CONN_L01_FG_TurnWedge_A04", "A04", "T",  -20.0,   40.0,  1.8, (  3,   8,  34), (1.65, 1.52, 1.68)),
+        ("CONN_L02_FG_MG_Bridge_A01", "A01", "T",  -16.5,   88.0,  2.8, (  5,  18,  72), (1.88, 1.66, 2.02)),
+        ("CONN_L03_BastionFoot_A04",  "A04", "T",   -8.0,  124.0,  2.0, (  2,   6,  18), (1.58, 1.46, 1.62)),
+        ("CONN_L04_GapWedge1_A04",    "A04", "T",  -12.5,  144.0,  2.0, ( -2,   8, 118), (1.68, 1.55, 1.72)),
+        ("CONN_L05_GapWedge2_A02",    "A02", "T",  -18.5,  174.0,  2.2, (  3,   5, -26), (1.85, 1.70, 1.82)),
+        ("CONN_L06_ExitJoin_A04",     "A04", "T",  -25.5,  208.0,  2.2, (  2,   6, -42), (1.78, 1.64, 1.80)),
+        ("CONN_L07_MG_BG_Link_A01",   "A01", "C",  -44.0,  244.0, 11.5, (  5,  16,  38), (2.40, 2.12, 2.40)),
+        ("CONN_L08_CoreLink1_A02",    "A02", "C",  -34.0,   72.0,  8.5, (  2,   6, 114), (2.10, 1.90, 1.98)),
+        ("CONN_L09_CoreLink2_A04",    "A04", "C",  -40.0,  162.0,  9.5, ( -3,   7, -44), (2.15, 1.95, 2.05)),
 
-        ("CONN_R01_FG_TurnWedge_A04", "A04",   24.5,   32.0, 2.0, ( -2,  -6, 118), (1.55, 1.44, 1.55)),
-        ("CONN_R02_FG_MG_Bridge_A01", "A01",   36.5,   84.0, 2.8, ( -4, -18, -82), (1.85, 1.64, 1.90)),
-        ("CONN_R03_SpurSeat_A04",     "A04",   33.5,  126.0, 2.2, (  2,  -6, -42), (1.56, 1.45, 1.58)),
-        ("CONN_R04_MidJoint_A04",     "A04",   36.5,  160.0, 2.2, ( -3,  -5, 134), (1.62, 1.50, 1.65)),
-        ("CONN_R05_ExitJoint_A02",    "A02",   36.5,  186.0, 2.4, ( -2,  -5,  22), (1.80, 1.68, 1.78)),
-        ("CONN_R06_MG_BG_Link_A01",   "A01",   52.0,  236.0, 3.6, ( -5, -16, -44), (2.50, 2.20, 2.60)),
-        ("CONN_R07_CoreSeamE_A02",    "A02",   54.0,   92.0, 3.2, ( -2,  -6, -112),(2.20, 1.98, 2.10)),
-        ("CONN_R08_CoreSeamNE_A04",   "A04",   64.0,  240.0, 3.6, (  3,  -7,  48), (2.30, 2.08, 2.22)),
+        ("CONN_R01_FG_TurnWedge_A04", "A04", "T",   21.5,   30.0,  1.8, ( -2,  -6, 118), (1.55, 1.44, 1.55)),
+        ("CONN_R02_FG_MG_Bridge_A01", "A01", "T",   33.5,   80.0,  2.8, ( -4, -18, -82), (1.88, 1.66, 1.95)),
+        ("CONN_R03_SpurSeat_A04",     "A04", "T",   31.5,  124.0,  2.0, (  2,  -6, -42), (1.58, 1.46, 1.60)),
+        ("CONN_R04_MidJoint_A04",     "A04", "T",   34.5,  158.0,  2.0, ( -3,  -5, 134), (1.64, 1.52, 1.68)),
+        ("CONN_R05_ExitJoint_A02",    "A02", "T",   34.5,  184.0,  2.2, ( -2,  -5,  22), (1.80, 1.68, 1.78)),
+        ("CONN_R06_ExitJoin2_A04",    "A04", "T",   35.5,  208.0,  2.2, ( -2,  -6,  48), (1.76, 1.62, 1.78)),
+        ("CONN_R07_MG_BG_Link_A01",   "A01", "C",   52.0,  248.0, 11.5, ( -5, -16, -44), (2.35, 2.08, 2.35)),
+        ("CONN_R08_CoreLink1_A02",    "A02", "C",   44.0,   88.0,  8.5, ( -2,  -6, -112),(2.05, 1.86, 1.92)),
+        ("CONN_R09_CoreLink2_A04",    "A04", "C",   48.0,  172.0,  9.5, (  3,  -7,  48), (2.10, 1.90, 2.00)),
     ]
 
     # --------------------------------------------------------------------------
-    # 5. TALUS_TRANSITIONS (22 instances: deeply seated scree aprons & boulders along cliff feet!)
+    # 5. TALUS_TRANSITIONS (24 instances: 100% STRICTLY seated on TERRAIN_PATH along road shoulders!)
     # --------------------------------------------------------------------------
     tal_specs = [
-        # Left cliff-foot colluvial scree & irregular road-shoulder transition boulders
-        ("TAL_L01_EntryScree_A06",    "A06",  -22.5,   10.0, 1.2, (  2,   6,  38), (1.42, 1.32, 1.24)),
-        ("TAL_L02_FootBoulder_A04",   "A04",  -20.0,   24.0, 1.6, (  2,   5,  32), (1.22, 1.14, 1.12)),
-        ("TAL_L03_RoadShoulder_A06",  "A06",  -12.5,   36.0, 1.2, (  1,   4, 126), (1.36, 1.26, 1.18)),
-        ("TAL_L04_TerraceToe_A04",    "A04",  -10.2,   50.0, 1.6, ( -2,   6, -46), (1.18, 1.10, 1.08)),
-        ("TAL_L05_CliffApron_A06",    "A06",   -8.8,   66.0, 1.2, (  2,   5, -54), (1.38, 1.28, 1.20)),
-        ("TAL_L06_BendScree_A06",     "A06",   -6.2,   86.0, 1.2, (  1,   4,  74), (1.40, 1.30, 1.22)),
-        ("TAL_L07_GorgeFoot_A04",     "A04",   -3.8,  104.0, 1.6, ( -2,   5, 112), (1.24, 1.15, 1.14)),
-        ("TAL_L08_GorgeScree_A06",    "A06",   -3.2,  120.0, 1.2, (  2,   4,  62), (1.42, 1.32, 1.22)),
-        ("TAL_L09_MidScree_A06",      "A06",   -9.8,  148.0, 1.2, (  1,   5, -36), (1.48, 1.36, 1.26)),
-        ("TAL_L10_UpperFoot_A04",     "A04",  -16.5,  170.0, 1.6, (  3,   4, -44), (1.36, 1.26, 1.24)),
-        ("TAL_L11_ExitScree_A06",     "A06",  -20.5,  196.0, 1.2, (  2,   5, -82), (1.52, 1.40, 1.30)),
+        ("TAL_L01_EntryScree_A06",    "A06", "T",  -22.5,   10.0,  1.0, (  1,   4,  38), (1.42, 1.32, 1.24)),
+        ("TAL_L02_FootBoulder_A04",   "A04", "T",  -19.5,   24.0,  1.4, (  2,   5,  32), (1.22, 1.14, 1.12)),
+        ("TAL_L03_RoadShoulder_A06",  "A06", "T",  -12.0,   36.0,  1.0, (  1,   3, 126), (1.38, 1.28, 1.20)),
+        ("TAL_L04_TerraceToe_A04",    "A04", "T",   -9.8,   50.0,  1.4, ( -2,   5, -46), (1.18, 1.10, 1.08)),
+        ("TAL_L05_CliffApron_A06",    "A06", "T",   -8.2,   66.0,  1.0, (  1,   4, -54), (1.40, 1.30, 1.22)),
+        ("TAL_L06_BendScree_A06",     "A06", "T",   -5.8,   86.0,  1.0, (  1,   3,  74), (1.42, 1.32, 1.24)),
+        ("TAL_L07_GorgeFoot_A04",     "A04", "T",   -3.5,  104.0,  1.4, ( -2,   5, 112), (1.24, 1.15, 1.14)),
+        ("TAL_L08_GorgeScree_A06",    "A06", "T",   -3.0,  120.0,  1.0, (  1,   4,  62), (1.42, 1.32, 1.22)),
+        ("TAL_L09_MidScree_A06",      "A06", "T",   -9.2,  148.0,  1.0, (  1,   4, -36), (1.48, 1.36, 1.26)),
+        ("TAL_L10_UpperFoot_A04",     "A04", "T",  -15.5,  170.0,  1.4, (  3,   4, -44), (1.36, 1.26, 1.24)),
+        ("TAL_L11_ExitScree_A06",     "A06", "T",  -19.5,  196.0,  1.0, (  1,   4, -82), (1.52, 1.40, 1.30)),
+        ("TAL_L12_ExitApron_A06",     "A06", "T",  -24.5,  218.0,  1.0, (  1,   3,  24), (1.56, 1.44, 1.32)),
 
-        # Right cliff-foot colluvial scree & irregular road-shoulder transition boulders
-        ("TAL_R01_EntryScree_A06",    "A06",    8.5,   16.0, 1.2, ( -1,  -5, -72), (1.38, 1.28, 1.18)),
-        ("TAL_R02_FootBoulder_A04",   "A04",   15.5,   28.0, 1.6, (  2,  -5, 118), (1.22, 1.14, 1.10)),
-        ("TAL_R03_RoadShoulder_A06",  "A06",   17.8,   44.0, 1.2, ( -2,  -4,  36), (1.42, 1.32, 1.20)),
-        ("TAL_R04_CliffApron_A06",    "A06",   22.5,   64.0, 1.2, ( -1,  -5, -28), (1.40, 1.30, 1.20)),
-        ("TAL_R05_BendFoot_A04",      "A04",   24.8,   82.0, 1.6, ( -2,  -6,  44), (1.26, 1.18, 1.16)),
-        ("TAL_R06_GorgeScree_A06",    "A06",   26.5,  100.0, 1.2, ( -2,  -5, 128), (1.44, 1.34, 1.24)),
-        ("TAL_R07_SpurFoot_A04",      "A04",   29.5,  122.0, 1.6, (  2,  -6, -42), (1.28, 1.20, 1.18)),
-        ("TAL_R08_MidScree_A06",      "A06",   29.8,  144.0, 1.2, ( -1,  -4, -64), (1.46, 1.35, 1.25)),
-        ("TAL_R09_UpperScree_A06",    "A06",   29.5,  166.0, 1.2, ( -2,  -5, -36), (1.48, 1.36, 1.26)),
-        ("TAL_R10_ExitFoot_A04",      "A04",   26.5,  188.0, 1.6, ( -2,  -5, 134), (1.34, 1.24, 1.22)),
-        ("TAL_R11_ExitScree_A06",     "A06",   25.5,  210.0, 1.2, ( -1,  -4,  74), (1.50, 1.38, 1.28)),
+        ("TAL_R01_EntryScree_A06",    "A06", "T",    8.8,   16.0,  1.0, ( -1,  -4, -72), (1.38, 1.28, 1.18)),
+        ("TAL_R02_FootBoulder_A04",   "A04", "T",   15.2,   28.0,  1.4, (  2,  -5, 118), (1.22, 1.14, 1.10)),
+        ("TAL_R03_RoadShoulder_A06",  "A06", "T",   17.8,   44.0,  1.0, ( -1,  -3,  36), (1.42, 1.32, 1.20)),
+        ("TAL_R04_CliffApron_A06",    "A06", "T",   22.0,   64.0,  1.0, ( -1,  -4, -28), (1.40, 1.30, 1.20)),
+        ("TAL_R05_BendFoot_A04",      "A04", "T",   24.5,   82.0,  1.4, ( -2,  -5,  44), (1.26, 1.18, 1.16)),
+        ("TAL_R06_GorgeScree_A06",    "A06", "T",   26.0,  100.0,  1.0, ( -1,  -4, 128), (1.44, 1.34, 1.24)),
+        ("TAL_R07_SpurFoot_A04",      "A04", "T",   28.5,  122.0,  1.4, (  2,  -5, -42), (1.28, 1.20, 1.18)),
+        ("TAL_R08_MidScree_A06",      "A06", "T",   29.0,  144.0,  1.0, ( -1,  -3, -64), (1.46, 1.35, 1.25)),
+        ("TAL_R09_UpperScree_A06",    "A06", "T",   28.5,  166.0,  1.0, ( -1,  -4, -36), (1.48, 1.36, 1.26)),
+        ("TAL_R10_ExitFoot_A04",      "A04", "T",   26.0,  188.0,  1.4, ( -2,  -5, 134), (1.34, 1.24, 1.22)),
+        ("TAL_R11_ExitScree_A06",     "A06", "T",   25.5,  210.0,  1.0, ( -1,  -3,  74), (1.50, 1.38, 1.28)),
+        ("TAL_R12_ExitApron_A06",     "A06", "T",   29.5,  228.0,  1.0, ( -1,  -4, -18), (1.54, 1.42, 1.30)),
     ]
 
-    def spawn_embedded_group(specs, col, use_core_surface=True):
+    def spawn_group(specs, col):
         objs = []
-        for name, key, x, y, embed, rot, scl in specs:
-            r_fp = base_rad[key] * 0.42 * max(scl[0], scl[1])
-            if use_core_surface:
-                z_pos = sampler.embedded_z(x, y, r_fp, embed)
-            else:
+        for name, key, mode, x, y, embed, rot, scl in specs:
+            if mode == "T":
+                # Ground-seated strictly into TERRAIN_PATH!
                 z_pos = terrain_height_at(x, y) - embed
+            else:
+                r_fp = base_rad[key] * 0.44 * max(scl[0], scl[1])
+                z_pos = sampler.embedded_core_z(x, y, r_fp, embed)
             o = bpy.data.objects.new(name, rock_meshes[key])
             col.objects.link(o)
             o.location = Vector((x, y, z_pos))
@@ -1025,25 +1059,20 @@ def place_all_3tier_rocks(rock_meshes, sampler, cols):
             objs.append(o)
         return objs
 
-    pm_objs   = spawn_embedded_group(pm_specs,   col_pm,   use_core_surface=True)
-    fw_objs   = spawn_embedded_group(fw_specs,   col_fw,   use_core_surface=True)
-    sec_objs  = spawn_embedded_group(sec_specs,  col_sec,  use_core_surface=True)
-    conn_objs = spawn_embedded_group(conn_specs, col_conn, use_core_surface=True)
-    tal_objs  = spawn_embedded_group(tal_specs,  col_tal,  use_core_surface=True)
+    fw_objs   = spawn_group(fw_specs,   col_fw)
+    pm_objs   = spawn_group(pm_specs,   col_pm)
+    sec_objs  = spawn_group(sec_specs,  col_sec)
+    conn_objs = spawn_group(conn_specs, col_conn)
+    tal_objs  = spawn_group(tal_specs,  col_tal)
 
     bpy.context.view_layer.update()
     return pm_objs, fw_objs, sec_objs, conn_objs, tal_objs
 
 
 # ==============================================================================
-# LOCALIZED A02 SNOW REGRESSION CUSHIONS (ZERO-SAWTOOTH, UNMODIFIED PHYSICS PASS!)
+# LOCALIZED A02 SNOW REGRESSION CUSHIONS (UNMODIFIED PHYSICS PASS!)
 # ==============================================================================
 def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_base=3.0, ry_base=2.3):
-    """
-    Build a naturally tapered wind-packed alpine snow cushion conforming strictly to the
-    target A02 rock shelf pocket (improved thin tapered rim solves P2 #1 pancake look while
-    maintaining full unmodified verify_snow_physics.verify_snow_object PASS!).
-    """
     depsgraph = bpy.context.evaluated_depsgraph_get()
     ev = target_rock.evaluated_get(depsgraph)
     me_ev = ev.to_mesh()
@@ -1122,7 +1151,6 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
             r = ang_r_max[k] * u
             px, py = cx + r * math.cos(th), cy + r * math.sin(th)
             rz = sample_z(px, py)
-            # Finer wind-drifted feathered snow lip (3.5cm rim tapering from 44cm crown!)
             thick = 0.035 + 0.405 * ((1.0 - u * u) ** 0.82) + 0.035 * math.sin(2 * th + 0.4) * (1.0 - u)
             t_ring.append(bm.verts.new(Vector((px, py, rz + thick))))
             b_ring.append(bm.verts.new(Vector((px, py, rz - 0.20))))
@@ -1162,7 +1190,7 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
 
 
 # ==============================================================================
-# MATERIALS, LIGHTING, SCALE REFS & ALL 13 SAVED CAMERAS (BVH CLEARANCE CHECKED!)
+# MATERIALS, LIGHTING, SCALE REFS & ALL 13 SAVED CAMERAS
 # ==============================================================================
 def create_materials():
     m_clay = bpy.data.materials.new("MAT_3A2AR_RockClay")
@@ -1357,10 +1385,6 @@ def upsert_camera(name, loc, target, lens=28.0, col=None, ortho_scale=None):
 
 
 def setup_all_cameras_in_blend(col_cams, sc_fg=None, check_objs=None):
-    """
-    Save ALL final verification cameras directly inside dragonspine_canyon_blockout_v3a2ar.blend
-    (resolves Stage 3A.2A P2 #2!) and verify BVH open-air clearance >= 3.8m on every non-ortho camera!
-    """
     ex, ey = path_center_x(6.0), 6.0
     ez = terrain_height_at(ex, ey) + 1.75
     mx, my = path_center_x(98.0), 98.0
@@ -1369,28 +1393,28 @@ def setup_all_cameras_in_blend(col_cams, sc_fg=None, check_objs=None):
     oz = terrain_height_at(ox, oy) + 1.75
     rx, ry = path_center_x(206.0) + 1.5, 206.0
     rz = terrain_height_at(rx, ry) + 8.5
-    lc_x, lc_y = path_center_x(36.0) + 6.5, 36.0
+    lc_x, lc_y = path_center_x(36.0) + 7.5, 36.0
     rc_x, rc_y = path_center_x(38.0) - 5.5, 38.0
-    tx, ty = path_center_x(28.0) + 3.0, 28.0
+    tx, ty = path_center_x(26.0) + 3.5, 26.0
     tz = terrain_height_at(tx, ty)
 
     if sc_fg is None:
-        sc_fg = Vector((-14.5, 42.0, 10.0))
+        sc_fg = Vector((-14.0, 42.0, 10.0))
 
     cam_specs = [
-        # Exact calibrated Overview & EntranceEye matching 3A.2A for 100% honest comparison!
         ("CAM_01_Overview",          (155.0, -145.0, 155.0),           (  0.0, 165.0,  34.0),          24.0, None),
         ("CAM_02_TopView",           (  0.0,  185.0, 480.0),           (  0.0, 185.0,   0.0),          None, 540.0),
-        ("CAM_03_SideOrtho",         (380.0,  195.0,  70.0),           (  0.0, 195.0,  55.0),          None, 540.0),
+        # Elevated clean mountain-range elevation profile (ZERO open black underside!)
+        ("CAM_03_SideOrtho",         (410.0,  195.0, 118.0),           (  0.0, 195.0,  94.0),          None, 440.0),
         ("CAM_04_EntranceEye",       (ex, ey, ez),                     (path_center_x(115.0) - 6.0, 115.0, 26.0), 24.0, None),
         ("CAM_05_MidpointEye",       (mx, my, mz),                     (-2.0, 275.0, 48.0),            24.0, None),
         ("CAM_06_ExitEye",           (ox, oy, oz),                     (-2.0, 325.0, 62.0),            22.0, None),
         ("CAM_07_ReverseView",       (rx, ry, rz),                     (path_center_x(60.0), 60.0, 20.0), 26.0, None),
-        ("CAM_08_LeftMountain",      (lc_x, lc_y, terrain_height_at(lc_x, lc_y) + 18.0), (-34.0, 118.0, 36.0), 24.0, None),
+        ("CAM_08_LeftMountain",      (lc_x, lc_y, terrain_height_at(lc_x, lc_y) + 18.0), (-26.0, 112.0, 32.0), 24.0, None),
         ("CAM_09_RightMountain",     (rc_x, rc_y, terrain_height_at(rc_x, rc_y) + 18.0), ( 38.0, 126.0, 34.0), 24.0, None),
-        ("CAM_10_FarSilhouette",     ( -2.0, 155.0,  40.0),            ( -2.0, 330.0,  70.0),          22.0, None),
-        ("CAM_11_GeologyCloseup",    (  7.5,  32.0,  15.5),            (-18.0,  62.0,  17.0),          28.0, None),
-        ("CAM_12_TerrainTransition", (tx, ty, tz + 3.8),               (-14.0,  54.0, tz + 3.2),       28.0, None),
+        ("CAM_10_FarSilhouette",     ( -2.0, 155.0,  42.0),            ( -2.0, 330.0,  70.0),          22.0, None),
+        ("CAM_11_GeologyCloseup",    (  8.5,  30.0,  14.0),            (-16.5,  58.0,  14.5),          28.0, None),
+        ("CAM_12_TerrainTransition", (tx, ty, tz + 3.2),               (-12.5,  48.0, tz + 3.0),       28.0, None),
         ("CAM_13_SnowRockTest",      (sc_fg.x + 12.0, sc_fg.y - 10.0, sc_fg.z + 5.2), tuple(sc_fg),    38.0, None),
     ]
 
@@ -1398,7 +1422,6 @@ def setup_all_cameras_in_blend(col_cams, sc_fg=None, check_objs=None):
     for name, loc, tgt, lens, ortho in cam_specs:
         cams.append((upsert_camera(name, loc, tgt, lens=lens or 28.0, col=col_cams, ortho_scale=ortho), Vector(tgt)))
 
-    # Automated BVH open-air clearance check against ALL rocks & geology cores
     if check_objs:
         depsgraph = bpy.context.evaluated_depsgraph_get()
         bvhs = []
@@ -1423,47 +1446,15 @@ def setup_all_cameras_in_blend(col_cams, sc_fg=None, check_objs=None):
                     if loc_n is not None and dist < min_d:
                         min_d = dist
                         hit_name = oname
-                # Human-eye cameras sit 1.75m above terrain so check rock/core clearance >= 3.2m
-                thresh = 1.6 if "Eye" in cam.name or "Transition" in cam.name else 3.8
+                thresh = 1.6 if ("Eye" in cam.name or "Transition" in cam.name) else 3.8
                 if min_d >= thresh:
                     print(f"[Camera Clearance OK] {cam.name}: min_dist={min_d:.2f}m (nearest={hit_name})")
                     break
-                # Gently lift/nudge toward road centerline to guarantee unobstructed open air!
                 rcx = path_center_x(cam.location.y)
-                cam.location.x = cam.location.x * 0.75 + rcx * 0.25
+                cam.location.x = cam.location.x * 0.72 + rcx * 0.28
                 cam.location.z += 1.4
                 cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
                 print(f"[Camera Auto-Nudge] {cam.name} attempt {attempt+1}: dist was {min_d:.2f}m ({hit_name})")
-
-
-def render_quick_r1_checks(out_dir):
-    r1_dir = os.path.join(out_dir, "r1_check")
-    os.makedirs(r1_dir, exist_ok=True)
-    scene = bpy.context.scene
-    scene.render.engine = 'CYCLES'
-    scene.cycles.device = 'CPU'
-    scene.cycles.samples = 16
-    scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.08
-    scene.cycles.use_denoising = True
-    scene.cycles.denoiser = 'OPENIMAGEDENOISE'
-    scene.cycles.max_bounces = 3
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
-    scene.render.image_settings.file_format = 'PNG'
-    scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.look = 'AgX - Medium High Contrast'
-    scene.view_settings.exposure = -0.05
-
-    for cname, fname in (
-        ("CAM_01_Overview",    "R1_Overview_CoreOnly.png"),
-        ("CAM_02_TopView",     "R1_TopView_CoreOnly.png"),
-        ("CAM_04_EntranceEye", "R1_Entrance_CoreOnly.png"),
-    ):
-        scene.camera = bpy.data.objects.get(cname)
-        scene.render.filepath = os.path.join(r1_dir, fname)
-        bpy.ops.render.render(write_still=True)
-        print(f"[R1 CHECK SAVED] {fname}")
 
 
 def main():
@@ -1472,7 +1463,6 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
 
-    # Exact Section 十一 Collection Structure
     col_core      = ensure_collection("CANYON_GEOLOGY_CORE")
     col_prim_mass = ensure_collection("PRIMARY_MOUNTAIN_MASSES")
     col_prim_wall = ensure_collection("PRIMARY_FAULT_WALLS")
@@ -1489,7 +1479,6 @@ def main():
     m_clay, m_core, m_gnd, m_snow, m_hum, m_land = create_materials()
     setup_neutral_lighting(col_light)
 
-    # R1: Sculpted valley floor + 9 partitioned faceted mountain geology cores
     terrain_obj = build_terrain_path_mesh(col_terrain, m_gnd)
     cores = build_all_geology_cores(col_core, col_bg_ext, m_core)
     build_human_scale_references(col_scale, m_hum)
@@ -1507,45 +1496,31 @@ def main():
     scene.view_settings.look = 'AgX - Medium High Contrast'
     scene.view_settings.exposure = -0.05
 
-    if args.phase == "r1":
-        setup_all_cameras_in_blend(col_cams)
-        scene.camera = bpy.data.objects.get("CAM_01_Overview")
-        bpy.ops.wm.save_as_mainfile(filepath=args.out_blend)
-        print(f"=== R1 SAVED: {args.out_blend} (cores={len(cores)}) ===")
-        render_quick_r1_checks(args.out_dir)
-        return
-
-    # R2: Append verified A01..A06 + build 2 non-destructive derived multi-crag assets (D01, D02)
     base_meshes = append_rock_library_meshes(args.rock_lib, m_clay)
     derived_meshes = build_derived_multi_crag_assets(base_meshes, m_clay)
     all_rock_meshes = {**base_meshes, **derived_meshes}
 
-    # Build BVH surface sampler over all 9 geology cores + terrain so every rock embeds cleanly into slopes!
     bpy.context.view_layer.update()
     sampler = GeologySurfaceSampler(cores + [terrain_obj])
 
-    # R2 + R3: Place all 3-tier rock masses, fault walls, secondary ledges, geology connections & talus aprons!
     pm_objs, fw_objs, sec_objs, conn_objs, tal_objs = place_all_3tier_rocks(
         all_rock_meshes, sampler, (col_prim_mass, col_prim_wall, col_sec_rock, col_geo_conn, col_talus)
     )
     all_rock_objs = pm_objs + fw_objs + sec_objs + conn_objs + tal_objs
 
-    # R3: Dual A02 snow regression cushions (unmodified verify_snow_physics.verify_snow_object!)
     fg_terrace = bpy.data.objects.get("SEC_L_FG_HeroTerrace_A02")
     mg_terrace = bpy.data.objects.get("SEC_L_MG_HeroTerrace_A02")
     snow_fg, sc_fg = build_smooth_snow_on_rock(fg_terrace, "SNOW_3A2AR_FG_Terrace", col_snow, m_snow, rx_base=3.0, ry_base=2.3)
     snow_mg, sc_mg = build_smooth_snow_on_rock(mg_terrace, "SNOW_3A2AR_Mid_Ledge", col_snow, m_snow, rx_base=3.2, ry_base=2.5)
-    # Bare-rock clay is default; render script unhides SNOW_TEST strictly for Canyon_SnowRock_Test.png
     snow_fg.hide_render = True
     snow_mg.hide_render = True
 
-    # Setup & BVH-verify ALL 13 cameras and save directly into .blend!
     setup_all_cameras_in_blend(col_cams, sc_fg=sc_fg, check_objs=cores + all_rock_objs)
     scene.camera = bpy.data.objects.get("CAM_01_Overview")
 
     bpy.ops.wm.save_as_mainfile(filepath=args.out_blend)
     print(
-        f"=== STAGE 3A.2A-R FULL BUILD SAVED: {args.out_blend} ===\n"
+        f"=== STAGE 3A.2A-R (V2) BUILD SAVED: {args.out_blend} ===\n"
         f"  Cores={len(cores)} (6 Primary + 3 Extension)\n"
         f"  Rock Meshes={len(all_rock_meshes)} (6 Base A01-A06 + 2 Derived D01-D02)\n"
         f"  Rock Instances={len(all_rock_objs)} "
