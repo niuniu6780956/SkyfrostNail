@@ -33,7 +33,13 @@ from mathutils.geometry import intersect_ray_tri
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
-from build_canyon_v3a2ar import terrain_height_at, path_center_x, path_center_z
+from build_canyon_v3a2ar import (
+    terrain_height_at,
+    path_center_x,
+    path_center_z,
+    GeologySurfaceSampler,
+    build_smooth_snow_on_rock,
+)
 
 # ==============================================================================
 # LOCKED TEST REGION DEFINITION (Canyon Exit East Flank: ~50m x 68m)
@@ -134,7 +140,7 @@ def setup_r1_review_cameras(col_cams, snow_target=None):
 
     cam_specs = [
         # 1. Calibrated Full-Height Test Region Overview (clean sky margin above entire summit crest + visible 1.75m human at foot!)
-        ("R1_CAM_01_Overview",       (-44.0, 144.0,  96.0), ( 48.0, 236.0, 60.0), 20.0, None),
+        ("R1_CAM_01_Overview",       (-44.0, 144.0,  96.0), ( 48.0, 236.0, 64.5), 20.0, None),
         # 2. Front Elevation looking straight East at the 50m sculpted granite flank
         ("R1_CAM_02_Front",          (-32.0, 232.0,  52.0), ( 48.0, 234.0, 52.0), 22.0, None),
         # 3. Back / Reverse 3/4 View behind the East Exit Ridge Crest
@@ -144,7 +150,7 @@ def setup_r1_review_cameras(col_cams, snow_target=None):
         # 5. Top Orthographic Plan View of the 50m x 68m test region + road border
         ("R1_CAM_05_Top",            ( 44.0, 233.0, 220.0), ( 44.0, 233.0, 30.0), None, 114.0),
         # 6. Human-Eye Ground View from Canyon Exit Road (calibrated for Before_After_HumanEye!)
-        ("R1_CAM_06_HumanEye",       ( -3.5, 190.0,  terrain_height_at(-3.5, 190.0) + 1.85), ( 38.0, 234.0, 38.0), 23.0, None),
+        ("R1_CAM_06_HumanEye",       ( -3.5, 190.0,  terrain_height_at(-3.5, 190.0) + 1.85), ( 44.0, 234.0, 44.0), 22.0, None),
         # 7. Rock-Core Connection Closeup 01 (Mid-lower fault buttress & collar bridge junction)
         ("R1_CAM_07_ConnCloseup01",  (  2.0, 212.0,  36.0), ( 38.0, 230.0, 34.0), 38.0, None),
         # 8. Rock-Core Connection Closeup 02 (Upper ridge & strata turn rock-to-core fusion)
@@ -550,6 +556,351 @@ def build_sculpted_r1_geology_core(col_core, mat_rock_clay):
     return obj
 
 
+# ==============================================================================
+# R1.3: CUSTOM CLOSED-MANIFOLD PLANAR GRANITE CONNECTION COLLARS & TALUS CONES
+# ==============================================================================
+def build_planar_collar_mesh(name, center_xy, radii_uv, strike_deg, height_add, dip_x, dip_y, sampler, col, mat_rock):
+    """
+    Build a watertight, closed-manifold, angular planar-faceted granite collar / strata bridge mesh
+    anchored directly into the sculpted geology core!
+    Matches the exact flat-plane cleavage language of A01–A06 & R1_GEO_Core (ZERO smooth blobs!).
+    """
+    cx, cy = center_xy
+    ru, rv = radii_uv
+    sa = math.radians(strike_deg)
+    ca, sn = math.cos(sa), math.sin(sa)
+
+    nu, nv = 22, 18
+    us = [-ru + 2.0 * ru * (i / float(nu - 1)) for i in range(nu)]
+    vs = [-rv + 2.0 * rv * (j / float(nv - 1)) for j in range(nv)]
+
+    top_pts, bot_pts = [], []
+    # 5 local deterministic flat cleavage plane orientations creating angular granite wedge facets!
+    facet_planes = [
+        (-0.35 * ru, -0.25 * rv, height_add * 0.92, dip_x * 1.05, dip_y - 0.18),
+        ( 0.28 * ru, -0.18 * rv, height_add * 0.85, dip_x * 0.92, dip_y + 0.24),
+        (-0.18 * ru,  0.30 * rv, height_add * 0.88, dip_x * 0.55, dip_y - 0.12),
+        ( 0.32 * ru,  0.25 * rv, height_add * 0.78, dip_x * 1.12, dip_y + 0.18),
+        ( 0.00 * ru,  0.00 * rv, height_add * 1.00, dip_x * 0.85, dip_y),
+    ]
+
+    for j, v in enumerate(vs):
+        row_t, row_b = [], []
+        for i, u in enumerate(us):
+            wx = cx + u * ca - v * sn
+            wy = cy + u * sn + v * ca
+            z_s = sampler.surface_z(wx, wy)
+            # Elliptical angular taper so collar rises out of core and hugs rock flanks seamlessly
+            r_norm = math.hypot(u / max(1.0, ru), v / max(1.0, rv))
+            w_env = _smoothstep(1.0, 0.24, r_norm)
+
+            # Piecewise-planar facet height (min of intersecting local cleavage planes -> crisp facets!)
+            h_f = 1e9
+            for fu, fv, fh, fgx, fgy in facet_planes:
+                val = fh + fgx * (u - fu) * 0.22 + fgy * (v - fv) * 0.22
+                if val < h_f:
+                    h_f = val
+            h_f = max(0.2, h_f)
+
+            # Outer skirt dips -1.6m cleanly inside the core so ZERO hovering edge ever appears!
+            zt = z_s + h_f * w_env - 1.65 * (1.0 - w_env)
+            zb = z_s - 6.5
+            row_t.append(Vector((wx, wy, zt)))
+            row_b.append(Vector((wx, wy, zb)))
+        top_pts.append(row_t)
+        bot_pts.append(row_b)
+
+    bm = bmesh.new()
+    v_top = [[bm.verts.new(top_pts[j][i]) for i in range(nu)] for j in range(nv)]
+    v_bot = [[bm.verts.new(bot_pts[j][i]) for i in range(nu)] for j in range(nv)]
+
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            t00, t10, t11, t01 = v_top[j][i], v_top[j][i + 1], v_top[j + 1][i + 1], v_top[j + 1][i]
+            b00, b10, b11, b01 = v_bot[j][i], v_bot[j][i + 1], v_bot[j + 1][i + 1], v_bot[j + 1][i]
+            if abs(t00.co.z - t11.co.z) <= abs(t10.co.z - t01.co.z):
+                bm.faces.new((t00, t10, t11))
+                bm.faces.new((t00, t11, t01))
+                bm.faces.new((b00, b11, b10))
+                bm.faces.new((b00, b01, b11))
+            else:
+                bm.faces.new((t00, t10, t01))
+                bm.faces.new((t10, t11, t01))
+                bm.faces.new((b00, b01, b10))
+                bm.faces.new((b10, b01, b11))
+
+    for i in range(nu - 1):
+        bm.faces.new((v_bot[0][i], v_bot[0][i + 1], v_top[0][i + 1]))
+        bm.faces.new((v_bot[0][i], v_top[0][i + 1], v_top[0][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_bot[nv - 1][i], v_top[nv - 1][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_top[nv - 1][i], v_top[nv - 1][i + 1]))
+    for j in range(nv - 1):
+        bm.faces.new((v_bot[j + 1][0], v_bot[j][0], v_top[j][0]))
+        bm.faces.new((v_bot[j + 1][0], v_top[j][0], v_top[j + 1][0]))
+        bm.faces.new((v_bot[j][nu - 1], v_bot[j + 1][nu - 1], v_top[j + 1][nu - 1]))
+        bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_rad = math.radians(16.0)
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        if len(e.link_faces) == 2:
+            e.smooth = (e.calc_face_angle(0.0) < sharp_rad)
+
+    me = bpy.data.meshes.new(name)
+    me.materials.append(mat_rock)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    col.objects.link(obj)
+    return obj
+
+
+def build_talus_cone_mesh(name, apex_xy, toe_xy, half_fan_w, apex_lift, col, mat_rock):
+    """
+    Build a watertight, closed-manifold directional colluvial talus fan cone (angle of repose ~29-33 deg)
+    spilling organically from a carved couloir mouth into the valley floor road shoulder (REF-04 Tre Cime)!
+    """
+    ax, ay = apex_xy
+    tx, ty = toe_xy
+    axis = Vector((tx - ax, ty - ay))
+    length = axis.length
+    fwd = axis.normalized()
+    side = Vector((-fwd.y, fwd.x))
+
+    nu, nv = 22, 18  # u along fan length [0..1], v across fan width [-1..1]
+    top_pts, bot_pts = [], []
+    for j in range(nv):
+        vf = -1.0 + 2.0 * (j / float(nv - 1))
+        row_t, row_b = [], []
+        for i in range(nu):
+            uf = i / float(nu - 1)
+            # Fan flares wider toward the valley toe (30% at couloir mouth -> 100% at valley floor)
+            cur_w = half_fan_w * (0.34 + 0.66 * (uf ** 0.85))
+            pos2 = Vector((ax, ay)) + fwd * (uf * length) + side * (vf * cur_w)
+            wx, wy = pos2.x, pos2.y
+            tz = terrain_height_at(wx, wy)
+
+            # Concave-to-linear talus profile + subtle faceted colluvial rock-debris ribs
+            axial_profile = (1.0 - uf) ** 1.12
+            cross_profile = max(0.0, 1.0 - (abs(vf) ** 1.45))
+            # Angular colluvial rib undulation (breaks smooth cone into real faceted rockfall apron!)
+            rib = 0.42 * abs(math.sin(vf * 5.2 + uf * 2.8)) * cross_profile * (1.0 - 0.55 * uf)
+            h_cone = apex_lift * axial_profile * cross_profile + rib
+
+            # Outer boundary tucks -0.75m cleanly below TERRAIN_PATH so ZERO floating skirt edge!
+            edge_w = min(_smoothstep(1.0, 0.78, abs(vf)), _smoothstep(1.0, 0.82, uf))
+            zt = tz + h_cone * edge_w - 0.75 * (1.0 - edge_w)
+            zb = tz - 4.5
+            row_t.append(Vector((wx, wy, zt)))
+            row_b.append(Vector((wx, wy, zb)))
+        top_pts.append(row_t)
+        bot_pts.append(row_b)
+
+    bm = bmesh.new()
+    v_top = [[bm.verts.new(top_pts[j][i]) for i in range(nu)] for j in range(nv)]
+    v_bot = [[bm.verts.new(bot_pts[j][i]) for i in range(nu)] for j in range(nv)]
+
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            t00, t10, t11, t01 = v_top[j][i], v_top[j][i + 1], v_top[j + 1][i + 1], v_top[j + 1][i]
+            b00, b10, b11, b01 = v_bot[j][i], v_bot[j][i + 1], v_bot[j + 1][i + 1], v_bot[j + 1][i]
+            bm.faces.new((t00, t10, t11))
+            bm.faces.new((t00, t11, t01))
+            bm.faces.new((b00, b11, b10))
+            bm.faces.new((b00, b01, b11))
+
+    for i in range(nu - 1):
+        bm.faces.new((v_bot[0][i], v_bot[0][i + 1], v_top[0][i + 1]))
+        bm.faces.new((v_bot[0][i], v_top[0][i + 1], v_top[0][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_bot[nv - 1][i], v_top[nv - 1][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_top[nv - 1][i], v_top[nv - 1][i + 1]))
+    for j in range(nv - 1):
+        bm.faces.new((v_bot[j + 1][0], v_bot[j][0], v_top[j][0]))
+        bm.faces.new((v_bot[j + 1][0], v_top[j][0], v_top[j + 1][0]))
+        bm.faces.new((v_bot[j][nu - 1], v_bot[j + 1][nu - 1], v_top[j + 1][nu - 1]))
+        bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_rad = math.radians(16.0)
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        if len(e.link_faces) == 2:
+            e.smooth = (e.calc_face_angle(0.0) < sharp_rad)
+
+    me = bpy.data.meshes.new(name)
+    me.materials.append(mat_rock)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    col.objects.link(obj)
+    return obj
+
+
+def build_r1_3_geological_fusion(core_obj, terrain_obj, cols, mat_rock, mat_snow):
+    """
+    R1.3 True Scan-Rock-to-Core Geological Fusion inside X=[10..80], Y=[204..262]:
+      1. Unlink ONLY the 10 old pasted test-region baseline rock instances (unmodified clones preserved in
+         R1_BASELINE_REFERENCE; ALL 122 rocks outside the test box remain 100% untouched!).
+      2. Embed 7 Primary Strata formations (R1_PRIMARY_STRATA) deeply (35-48%) along unified -26deg fault strike
+         directly into R1_GEO_Core_ExitEast_Sculpted's projecting planar granite buttresses.
+      3. Embed 8 Secondary Fractures (R1_SECONDARY_FRACTURES: stepped benches, dihedral ribs, fractured blocks).
+      4. Build 6 custom closed-manifold R1_CONNECTION_GEOMETRY collars & directional couloir talus cones.
+      5. Place 8 gravity-sorted R1_TALUS_TRANSITION rockfall clusters (A04 toe blocks -> A06 downslope scree).
+      6. Build 1 sky-open local snow regression cushion R1_SNOW_ExitTerrace on R1_SEC_01_SnowTerrace_A02!
+    """
+    col_prim, col_sec, col_conn, col_tal, col_snow = cols
+
+    # 1) Remove ONLY the 10 old pasted test-region rock instances from active scene (copies safely in R1_BASELINE_REFERENCE!)
+    for rname in BASELINE_TEST_ROCK_NAMES:
+        old = bpy.data.objects.get(rname)
+        if old:
+            bpy.data.objects.remove(old, do_unlink=True)
+
+    rock_meshes = {
+        "A01": bpy.data.meshes["ROCK_A01_TiltedFaultWall"],
+        "A02": bpy.data.meshes["ROCK_A02_SteppedTerrace"],
+        "A03": bpy.data.meshes["ROCK_A03_JaggedRidgePeak"],
+        "A04": bpy.data.meshes["ROCK_A04_FracturedBoulder"],
+        "A05": bpy.data.meshes["ROCK_A05_ErodedPillar"],
+        "A06": bpy.data.meshes["ROCK_A06_TalusScreeCluster"],
+        "D01": bpy.data.meshes["ROCK_D01_StratifiedRidgeMass"],
+        "D02": bpy.data.meshes["ROCK_D02_FracturedCliffEscarpment"],
+    }
+    base_rad = {"A01": 4.2, "A02": 3.4, "A03": 4.5, "A04": 2.4, "A05": 2.1, "A06": 2.4, "D01": 6.8, "D02": 5.6}
+
+    bpy.context.view_layer.update()
+    sampler = GeologySurfaceSampler([core_obj, terrain_obj])
+
+    # 2) R1_PRIMARY_STRATA (7 fused primary fault walls & summit bastions aligned to -26deg strike!)
+    #    Mode "T" = grounded directly into TERRAIN_PATH; Mode "C" = deeply embedded into sculpted core!
+    prim_specs = [
+        ("R1_PRIM_01_SouthFaultWall_D02", "D02", "T", 32.5, 213.5,  3.8, ( -5, -22, -118), (1.72, 1.54, 1.98)),
+        ("R1_PRIM_02_CentralProw_D02",    "D02", "C", 36.5, 234.0, 15.2, ( -6, -24,  -26), (1.82, 1.62, 2.05)),
+        ("R1_PRIM_03_NorthExitWall_A01",  "A01", "C", 38.5, 250.5, 12.8, ( -5, -24, -124), (2.15, 1.88, 2.25)),
+        ("R1_PRIM_04_MidStrataTurn_A01",  "A01", "C", 47.0, 221.0, 12.2, ( -6, -26,  -52), (2.25, 1.98, 2.20)),
+        ("R1_PRIM_05_UpperBastion_D01",   "D01", "C", 51.5, 239.5, 16.5, ( -5, -24,  -36), (1.76, 1.56, 1.82)),
+        ("R1_PRIM_06_RidgeCrestHorn_A03", "A03", "C", 64.0, 246.0, 14.0, ( -4, -22,  -62), (2.25, 1.98, 2.35)),
+        ("R1_PRIM_07_SouthRidgeSpur_A03", "A03", "C", 59.5, 218.5, 13.5, ( -5, -20,  134), (2.10, 1.85, 2.15)),
+    ]
+
+    # 3) R1_SECONDARY_FRACTURES (8 stepped benches, dihedral ribs & cleaved blocks — unified strike!)
+    sec_specs = [
+        # HERO SNOW TERRACE (ground-seated at road-adjacent cliff base, sky-open!)
+        ("R1_SEC_01_SnowTerrace_A02",     "A02", "T", 25.5, 224.0,  1.4, ( -2,  -4,  -52), (1.75, 1.64, 1.75)),
+        ("R1_SEC_02_SouthBench_A02",      "A02", "T", 27.5, 209.5,  1.6, ( -2,  -5,   32), (1.68, 1.56, 1.68)),
+        ("R1_SEC_03_MidShelf_A02",        "A02", "C", 41.5, 229.5,  4.8, ( -3,  -8,  -74), (1.82, 1.68, 1.80)),
+        ("R1_SEC_04_NorthGateLedge_A02",  "A02", "T", 30.5, 253.5,  1.8, ( -2,  -4,  -64), (1.88, 1.75, 1.88)),
+        ("R1_SEC_05_DihedralRib1_A05",    "A05", "C", 34.5, 224.5,  7.2, ( -5, -18,  -42), (1.62, 1.48, 2.02)),
+        ("R1_SEC_06_DihedralRib2_A05",    "A05", "C", 43.5, 246.0,  8.5, ( -4, -20, -138), (1.68, 1.54, 2.08)),
+        ("R1_SEC_07_FractureBlock1_A04",  "A04", "C", 35.5, 241.5,  5.2, ( -3, -12,  118), (1.65, 1.52, 1.68)),
+        ("R1_SEC_08_FractureBlock2_A04",  "A04", "C", 55.5, 232.0,  6.8, ( -4, -14,  -48), (1.85, 1.68, 1.85)),
+    ]
+
+    def _spawn(specs, col):
+        out = []
+        for name, key, mode, x, y, embed, rot, scl in specs:
+            if mode == "T":
+                zp = terrain_height_at(x, y) - embed
+            else:
+                r_fp = base_rad[key] * 0.44 * max(scl[0], scl[1])
+                zp = sampler.embedded_core_z(x, y, r_fp, embed)
+            o = bpy.data.objects.new(name, rock_meshes[key])
+            col.objects.link(o)
+            o.location = Vector((x, y, zp))
+            o.rotation_euler = Euler(tuple(math.radians(a) for a in rot), 'XYZ')
+            o.scale = Vector(scl)
+            out.append(o)
+        return out
+
+    prim_objs = _spawn(prim_specs, col_prim)
+    sec_objs  = _spawn(sec_specs,  col_sec)
+
+    # 4) R1_CONNECTION_GEOMETRY (6 custom closed-manifold planar granite collars + directional talus cones!)
+    conn_objs = [
+        build_planar_collar_mesh("R1_CONN_01_Collar_SouthWall",   (31.0, 215.5), (10.8,  8.8), -26.0, 4.4, 1.15, -0.32, sampler, col_conn, mat_rock),
+        build_planar_collar_mesh("R1_CONN_02_Collar_CentralProw", (35.5, 235.0), (13.6, 10.8), -24.0, 5.8, 1.25, -0.28, sampler, col_conn, mat_rock),
+        build_planar_collar_mesh("R1_CONN_03_Collar_NorthWall",   (37.5, 250.0), (12.8, 10.2), -28.0, 5.6, 1.18, -0.34, sampler, col_conn, mat_rock),
+        build_planar_collar_mesh("R1_CONN_04_Collar_UpperRidge",  (56.5, 241.5), (13.2, 10.8), -25.0, 5.4, 1.30, -0.26, sampler, col_conn, mat_rock),
+        # Directional gravity-fed colluvial talus fan cones emerging from the 2 carved couloir mouths!
+        build_talus_cone_mesh("R1_CONN_05_TalusCone_MainCouloir",  (30.5, 222.5), (13.5, 216.5), 11.5, 6.2, col_conn, mat_rock),
+        build_talus_cone_mesh("R1_CONN_06_TalusCone_NorthCouloir", (32.0, 244.5), (15.5, 240.0), 10.5, 5.6, col_conn, mat_rock),
+    ]
+
+    bpy.context.view_layer.update()
+    tal_sampler = GeologySurfaceSampler([terrain_obj] + conn_objs[4:])
+
+    # 5) R1_TALUS_TRANSITION (8 gravity-sorted rockfall clusters pitched downhill along the 29deg talus cone
+    #    and seated using perimeter minimum height -> ZERO undercut dark shadow lip anywhere along the slope!)
+    tal_specs = [
+        ("R1_TAL_01_CouloirBlock_A04",  "A04", 26.5, 219.5, 2.25, ( -2, -13,  -44), (1.36, 1.24, 1.24)),
+        ("R1_TAL_02_ProwFootBlock_A04", "A04", 26.8, 233.5, 2.25, (  2, -12,  126), (1.32, 1.22, 1.20)),
+        ("R1_TAL_03_NorthBlock_A04",    "A04", 28.5, 244.5, 2.25, ( -3, -13,   52), (1.38, 1.26, 1.22)),
+        ("R1_TAL_04_FanScree1_A06",     "A06", 21.0, 214.0, 1.55, ( -1, -11,   72), (1.46, 1.34, 1.24)),
+        ("R1_TAL_05_FanScree2_A06",     "A06", 18.8, 220.5, 1.55, ( -2, -12,  -38), (1.42, 1.30, 1.20)),
+        ("R1_TAL_06_RoadShoulder_A06",  "A06", 22.5, 231.0, 1.55, ( -1, -10,  114), (1.44, 1.32, 1.22)),
+        ("R1_TAL_07_NorthFan1_A06",     "A06", 22.8, 242.5, 1.55, ( -2, -11,  -62), (1.48, 1.36, 1.24)),
+        ("R1_TAL_08_NorthFan2_A06",     "A06", 25.5, 250.5, 1.55, ( -1, -11,   28), (1.50, 1.38, 1.26)),
+    ]
+    tal_objs = []
+    for name, key, x, y, embed, rot, scl in tal_specs:
+        zp = tal_sampler.embedded_core_z(x, y, 2.5, embed)
+        o = bpy.data.objects.new(name, rock_meshes[key])
+        col_tal.objects.link(o)
+        o.location = Vector((x, y, zp))
+        o.rotation_euler = Euler(tuple(math.radians(a) for a in rot), 'XYZ')
+        o.scale = Vector(scl)
+        tal_objs.append(o)
+
+    bpy.context.view_layer.update()
+
+    # 6) R1_SNOW_TEST: Sky-open wind-drifted snow cushion strictly on R1_SEC_01_SnowTerrace_A02!
+    snow_target_rock = bpy.data.objects["R1_SEC_01_SnowTerrace_A02"]
+    all_blockers = [core_obj] + prim_objs + [o for o in sec_objs if o != snow_target_rock] + conn_objs
+    sky_bvh = GeologySurfaceSampler(all_blockers).bvh
+    snow_obj, snow_center = build_smooth_snow_on_rock(
+        snow_target_rock, "R1_SNOW_ExitTerrace", col_snow, mat_snow, rx_base=3.1, ry_base=2.4, sky_blocker_bvh=sky_bvh
+    )
+    snow_obj.hide_render = True
+    print(f"[R1.3 Snow Built] {snow_obj.name} at {tuple(round(v, 2) for v in snow_center)}")
+
+    return prim_objs, sec_objs, conn_objs, tal_objs, snow_obj, snow_center
+
+
+def verify_and_nudge_r1_cameras(col_cams, check_objs):
+    """Verify open-air BVH clearance for ALL 12 saved R1 cameras inside the .blend!"""
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    bvhs = []
+    for o in check_objs:
+        ev = o.evaluated_get(depsgraph)
+        me = ev.to_mesh()
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.transform(o.matrix_world)
+        bvhs.append((o.name, BVHTree.FromBMesh(bm)))
+        bm.free()
+        ev.to_mesh_clear()
+
+    for cam in sorted([o for o in col_cams.objects if o.type == 'CAMERA'], key=lambda x: x.name):
+        if cam.data.type == 'ORTHO':
+            continue
+        for attempt in range(6):
+            min_d, hit = 1e9, None
+            for oname, bvh in bvhs:
+                loc_n, _, _, dist = bvh.find_nearest(cam.location)
+                if loc_n is not None and dist < min_d:
+                    min_d, hit = dist, oname
+            thresh = 1.6 if ("HumanEye" in cam.name or "Foot" in cam.name) else 3.5
+            if min_d >= thresh:
+                print(f"[R1 Camera Clearance OK] {cam.name}: min_dist={min_d:.2f}m (nearest={hit})")
+                break
+            cam.location.x -= 2.0
+            cam.location.z += 1.2
+            print(f"[R1 Camera Auto-Nudge] {cam.name} attempt {attempt+1}: dist was {min_d:.2f}m ({hit})")
+
+
 def render_quick_preview(cam_name, out_path, w=1920, h=1080, samples=18):
     scene = bpy.context.scene
     cam = bpy.data.objects[cam_name]
@@ -629,11 +980,30 @@ def main():
         for rc in ("PRIMARY_MOUNTAIN_MASSES", "PRIMARY_FAULT_WALLS", "SECONDARY_ROCK_LAYERS", "GEOLOGY_CONNECTIONS", "TALUS_TRANSITIONS"):
             set_col_vis(rc, False)
         render_quick_preview("R1_CAM_01_Overview", os.path.join(args.out_dir, "GeologyCore_After.png"), 1280, 720, 14)
-        # Hide surrounding canyon cores briefly for isolated core check
         for oc in ("CANYON_GEOLOGY_CORE", "BACKGROUND_EXTENSION"):
             set_col_vis(oc, False)
         render_quick_preview("R1_CAM_01_Overview", os.path.join(args.out_dir, "GeologyCore_Only_Final.png"), 1280, 720, 14)
         return
+
+    # R1.3: Full Rock-to-Core Geological Fusion + Custom Collars + Talus Cones + Local A02 Snow!
+    terrain_obj = bpy.data.objects["TERRAIN_Canyon_Road_And_Basin"]
+    mat_snow = bpy.data.materials.get("MAT_3A2AR_SnowTest")
+    prim_objs, sec_objs, conn_objs, tal_objs, snow_obj, snow_center = build_r1_3_geological_fusion(
+        core_obj, terrain_obj, (col_prim, col_sec, col_conn, col_tal, col_snow), mat_rock_clay, mat_snow
+    )
+    # Re-aim ALL 12 cameras cleanly (locking R1_CAM_12_SnowTest directly onto actual sky-open snow_center!)
+    setup_r1_review_cameras(col_cams, snow_target=snow_center)
+    verify_and_nudge_r1_cameras(col_cams, [core_obj] + prim_objs + sec_objs + conn_objs + tal_objs)
+
+    bpy.context.scene.camera = bpy.data.objects["R1_CAM_01_Overview"]
+    bpy.ops.wm.save_as_mainfile(filepath=args.out_blend)
+    print(
+        f"=== STAGE 3A.2A-R.1 FULL FUSION SAVED: {args.out_blend} ===\n"
+        f"  R1_GEOLOGY_CORE=1 ({core_obj.name}, {len(core_obj.data.polygons)} faces)\n"
+        f"  R1_PRIMARY_STRATA={len(prim_objs)} | R1_SECONDARY_FRACTURES={len(sec_objs)}\n"
+        f"  R1_CONNECTION_GEOMETRY={len(conn_objs)} | R1_TALUS_TRANSITION={len(tal_objs)}\n"
+        f"  R1_SNOW_TEST=1 ({snow_obj.name}) | R1_REVIEW_CAMERAS=12 (all saved in .blend)"
+    )
 
 
 if __name__ == "__main__":
