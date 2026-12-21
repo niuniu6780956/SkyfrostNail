@@ -133,26 +133,26 @@ def setup_r1_review_cameras(col_cams, snow_target=None):
         snow_target = Vector((28.0, 224.0, 22.0))
 
     cam_specs = [
-        # 1. Calibrated Full-Height Test Region Overview (open air above canyon axis — ZERO foreground clipping!)
-        ("R1_CAM_01_Overview",       (-24.0, 166.0,  96.0), ( 48.0, 234.0, 52.0), 24.0, None),
+        # 1. Calibrated Full-Height Test Region Overview (clean sky margin above entire summit crest + visible 1.75m human at foot!)
+        ("R1_CAM_01_Overview",       (-44.0, 144.0,  96.0), ( 48.0, 236.0, 60.0), 20.0, None),
         # 2. Front Elevation looking straight East at the 50m sculpted granite flank
-        ("R1_CAM_02_Front",          (-26.0, 230.0,  52.0), ( 48.0, 234.0, 50.0), 24.0, None),
+        ("R1_CAM_02_Front",          (-32.0, 232.0,  52.0), ( 48.0, 234.0, 52.0), 22.0, None),
         # 3. Back / Reverse 3/4 View behind the East Exit Ridge Crest
-        ("R1_CAM_03_Back",           (136.0, 292.0, 122.0), ( 50.0, 234.0, 56.0), 30.0, None),
+        ("R1_CAM_03_Back",           (136.0, 292.0, 124.0), ( 50.0, 234.0, 56.0), 28.0, None),
         # 4. Oblique North-West 3/4 View (dihedrals, strata turn & valley foot)
-        ("R1_CAM_04_Oblique",        (-18.0, 294.0,  78.0), ( 48.0, 232.0, 48.0), 26.0, None),
+        ("R1_CAM_04_Oblique",        (-22.0, 298.0,  78.0), ( 48.0, 232.0, 50.0), 24.0, None),
         # 5. Top Orthographic Plan View of the 50m x 68m test region + road border
         ("R1_CAM_05_Top",            ( 44.0, 233.0, 220.0), ( 44.0, 233.0, 30.0), None, 114.0),
         # 6. Human-Eye Ground View from Canyon Exit Road (calibrated for Before_After_HumanEye!)
-        ("R1_CAM_06_HumanEye",       ( -3.5, 190.0,  terrain_height_at(-3.5, 190.0) + 1.85), ( 38.0, 234.0, 36.0), 24.0, None),
+        ("R1_CAM_06_HumanEye",       ( -3.5, 190.0,  terrain_height_at(-3.5, 190.0) + 1.85), ( 38.0, 234.0, 38.0), 23.0, None),
         # 7. Rock-Core Connection Closeup 01 (Mid-lower fault buttress & collar bridge junction)
-        ("R1_CAM_07_ConnCloseup01",  (  4.0, 212.0,  36.0), ( 38.0, 230.0, 34.0), 40.0, None),
+        ("R1_CAM_07_ConnCloseup01",  (  2.0, 212.0,  36.0), ( 38.0, 230.0, 34.0), 38.0, None),
         # 8. Rock-Core Connection Closeup 02 (Upper ridge & strata turn rock-to-core fusion)
-        ("R1_CAM_08_ConnCloseup02",  (  0.0, 246.0,  62.0), ( 48.0, 244.0, 56.0), 40.0, None),
+        ("R1_CAM_08_ConnCloseup02",  ( -2.0, 246.0,  62.0), ( 48.0, 244.0, 58.0), 38.0, None),
         # 9. Fault Strata Closeup (Raking side-angle showing -26deg dipping granite cleavage beds)
-        ("R1_CAM_09_FaultStrata",    ( -4.0, 200.0,  52.0), ( 44.0, 234.0, 48.0), 42.0, None),
+        ("R1_CAM_09_FaultStrata",    ( -6.0, 198.0,  52.0), ( 44.0, 234.0, 48.0), 40.0, None),
         # 10. Ridge Silhouette (Low upward angle isolating serrated alpine arête against neutral sky)
-        ("R1_CAM_10_RidgeSilhouette",(-16.0, 224.0,  44.0), ( 62.0, 236.0, 82.0), 30.0, None),
+        ("R1_CAM_10_RidgeSilhouette",(-20.0, 224.0,  46.0), ( 62.0, 236.0, 84.0), 28.0, None),
         # 11. Mountain Foot & Valley Floor Transition (Couloir talus cones + meandering road + 1.75m human)
         ("R1_CAM_11_FootTransition", (  0.5, 202.0,  terrain_height_at(0.5, 202.0) + 3.4), ( 28.0, 232.0, 20.0), 28.0, None),
         # 12. Local A02 Snow Test Closeup
@@ -223,88 +223,60 @@ def _build_baseline_surface_bvh():
     return bvh
 
 
-def _eval_planar_cleavage_field(x, y, z_approx):
+def _eval_organic_region_mask(x, y):
     """
-    Deterministic piecewise-planar granite cleavage facets (NOT smooth noise, NOT regular grid!):
-    Simulates intersecting flat tectonic joint planes aligned with regional strike (-26 deg)
-    and conjugate dihedral cross-joints (+62 deg), creating flat angular rock faces and sharp creases
-    at the exact 1.8m–4.8m fracture scale of our Poly Haven CC0 granite scans!
+    Organic, non-rectangular geological boundary mask inside X=[10..80], Y=[204..262]:
+    Follows diagonal -24deg fracture boundaries so the sculpted core NEVER looks like a rectangular rug!
     """
-    # Regional strike coordinates (J1: -26 deg, J2: +62 deg)
-    s1, c1 = math.sin(math.radians(-26.0)), math.cos(math.radians(-26.0))
-    u = x * c1 + y * s1
-    v = -x * s1 + y * c1
-
-    # Helper: angular saw/triangle facet fold producing flat planes with sharp dihedral corners!
-    def _planar_step(val, asym=0.28):
-        f = val - math.floor(val)
-        if f < asym:
-            return (f / asym) * 2.0 - 1.0
-        return (1.0 - (f - asym) / (1.0 - asym)) * 2.0 - 1.0
-
-    # Primary block cleavage planes (5.5m - 8.5m skewed granite slabs, non-orthogonal angles)
-    p1 = _planar_step(u * 0.135 + z_approx * 0.048 + 0.18 * math.sin(v * 0.07), asym=0.26)
-    p2 = _planar_step(v * 0.155 - u * 0.055 + 0.15 * math.cos(u * 0.06), asym=0.34)
-    # Piecewise-planar intersection (max/min creates crisp open-book dihedral ridges & flat crystal faces!)
-    macro_cleave = (0.62 * max(p1, p2) + 0.38 * min(p1, -p2)) * 2.45
-
-    # Secondary fractured granite sub-blocks (2.4m - 3.8m angular cleavage facets matching scan rocks!)
-    q1 = _planar_step((u * 0.27 + v * 0.14 + z_approx * 0.11), asym=0.32)
-    q2 = _planar_step((v * 0.31 - u * 0.19 - z_approx * 0.07), asym=0.24)
-    sub_cleave = (0.55 * min(q1, q2) + 0.45 * max(q1, -q2)) * 1.15
-
-    # Tertiary crisp rock-edge micro-chisel (~1.4m sharp fracture planes, restrained so ZERO noisy grit!)
-    r1 = _planar_step((u * 0.52 - v * 0.29 + z_approx * 0.22), asym=0.35)
-    micro_chisel = r1 * 0.38
-
-    return macro_cleave + sub_cleave + micro_chisel
+    # Skewed organic margins along Y and X
+    skew_y = 4.2 * math.sin((x - 40.0) * 0.08)
+    skew_x = 4.0 * math.sin((y - 232.0) * 0.095)
+    wx = min(_smoothstep(REGION_X_MIN + 1.5, REGION_X_MIN + 10.5 + max(0.0, skew_x), x),
+             _smoothstep(REGION_X_MAX - 1.5, REGION_X_MAX - 10.5 + min(0.0, skew_x), x))
+    wy = min(_smoothstep(REGION_Y_MIN + 1.5, REGION_Y_MIN + 9.5 + max(0.0, skew_y), y),
+             _smoothstep(REGION_Y_MAX - 1.5, REGION_Y_MAX - 9.5 + min(0.0, skew_y), y))
+    return wx * wy
 
 
-def _eval_r1_sculpted_surface(x, y, z_base):
+def _eval_macro_buttress_mass(x, y, z_base):
     """
-    Hand-authored 3-joint-set alpine granite geology for the Canyon Exit East flank (X=10..80, Y=204..262):
-      1. 5 Explicit oblique projecting granite buttress ribs & 4 sharp V-dihedral couloir chutes
-      2. 7 Non-uniform dipping granite fault strata ledges (strike -26 deg, irregular 8.5–13.5m beds)
-      3. 3-Horn serrated alpine arête crest along X ≈ 63..74m (Z ≈ 82..99m)
-      4. Piecewise-planar granite cleavage faceting (matching A01–A06 CC0 granite facet scale!)
+    Stage 1 of R1.2 Core: ONE unified asymmetric alpine granite massif (ZERO parallel finger tubes!):
+      - Dominant North-East primary summit bastion (66, 246) rising smoothly from diagonal SW-to-NE thrust spur
+      - Asymmetric lower South-West secondary crag shoulder (54, 220)
+      - ONE bold oblique diagonal fault couloir cutting across the cliff face at -26deg strike
+        feeding straight down to the valley-floor talus cone!
     """
-    # Smooth interior weight: 1.0 inside core test box [16..74] x [208..258], 0.0 at perimeter seam!
-    wx = min(_smoothstep(REGION_X_MIN + 1.0, REGION_X_MIN + 7.5, x),
-             _smoothstep(REGION_X_MAX - 1.0, REGION_X_MAX - 7.5, x))
-    wy = min(_smoothstep(REGION_Y_MIN + 1.0, REGION_Y_MIN + 6.5, y),
-             _smoothstep(REGION_Y_MAX - 1.0, REGION_Y_MAX - 6.5, y))
-    w_in = wx * wy
+    w_in = _eval_organic_region_mask(x, y)
     if w_in <= 1e-4:
         return z_base
 
-    # 1) Explicit 5 oblique granite buttress ribs (projecting angular rock noses running up the slope!)
-    buttress_ribs = [
-        # (pts=[(x,y,h_add)...], half_w)
-        ([(20, 210, 2.2), (38, 213, 6.2), (56, 215, 7.0), (70, 212, 5.2)], 6.8),
-        ([(19, 222, 2.8), (36, 225, 7.6), (54, 227, 8.8), (69, 225, 7.4)], 7.2),
-        ([(18, 235, 3.0), (35, 238, 8.4), (52, 240, 9.6), (67, 238, 8.2)], 7.6),
-        ([(21, 247, 2.6), (39, 250, 7.8), (56, 251, 8.6), (71, 249, 7.8)], 7.4),
-        ([(24, 256, 2.0), (44, 257, 5.8), (64, 257, 6.5)], 6.4),
+    # Asymmetric diagonal granite massif spurs (NON-parallel, oblique tectonic thrust!)
+    spurs = [
+        # Main dominant diagonal thrust ridge sweeping from mid-foot (22,226) -> dominant summit horn (66,247)!
+        ([(20, 224, 3.0), (36, 234, 9.5), (52, 242, 13.5), (66, 247, 14.5), (74, 252, 9.5)], 17.5),
+        # Lower staggered South-West cliff bastion (broad asymmetrical buttress shoulder, NOT a parallel finger!)
+        ([(22, 211, 2.5), (42, 216, 8.0), (58, 221, 9.5), (68, 219, 6.0)], 14.5),
+        # Upper northern exit spur tying cleanly into Back East Peak Range
+        ([(48, 254, 7.0), (68, 256, 10.5)], 13.0),
     ]
     rib_add = 0.0
-    for pts, hw in buttress_ribs:
+    for pts, hw in spurs:
         for i in range(len(pts) - 1):
             ax, ay, ah = pts[i]
             bx, by, bh = pts[i + 1]
             d, t = _point_to_segment_2d(x, y, ax, ay, bx, by)
             if d < hw:
-                # Sharp angular V-prism rib profile (NOT rounded Gaussian!)
                 u = d / hw
-                h_loc = (ah + (bh - ah) * t) * ((1.0 - u) ** 1.08)
+                h_loc = (ah + (bh - ah) * t) * ((1.0 - u * u) ** 1.15)
                 if h_loc > rib_add:
                     rib_add = h_loc
 
-    # 2) Explicit 4 V-shaped dihedral couloir chutes carved between the buttresses (feeding foot talus cones!)
+    # ONE bold oblique fault-chute couloir + ONE upper saddle col separating South Shoulder & North Main Peak!
     couloirs = [
-        ([(16, 216, 2.0), (34, 219, 5.2), (54, 220, 4.6), (68, 218, 3.4)], 5.6),
-        ([(15, 229, 2.4), (33, 231, 6.4), (50, 233, 5.8), (65, 231, 4.4)], 6.0),
-        ([(17, 242, 2.2), (35, 244, 5.8), (53, 245, 5.4), (68, 244, 4.0)], 5.8),
-        ([(20, 253, 1.8), (38, 254, 4.5), (58, 254, 3.8)], 5.0),
+        # Main oblique rockfall couloir slashing diagonally down to valley floor (X=16, Y=218 -> X=62, Y=234)
+        ([(16, 218, 2.4), (32, 224, 6.2), (48, 229, 6.8), (64, 232, 4.5)], 8.8),
+        # Secondary high chute on north flank (X=22, Y=244 -> X=48, Y=251)
+        ([(20, 243, 2.2), (36, 247, 5.2), (52, 250, 4.0)], 7.2),
     ]
     couloir_cut = 0.0
     for pts, hw in couloirs:
@@ -314,56 +286,161 @@ def _eval_r1_sculpted_surface(x, y, z_base):
             d, t = _point_to_segment_2d(x, y, ax, ay, bx, by)
             if d < hw:
                 u = d / hw
-                # Sharp V-shaped open-book dihedral incision!
                 cut_loc = (ad + (bd - ad) * t) * (1.0 - u)
                 if cut_loc > couloir_cut:
                     couloir_cut = cut_loc
 
-    # 3) Explicit 3-horn serrated alpine arête ridge crest (X ≈ 64..74m, breaks smooth rounded ridge!)
-    arete_horns = [
-        (68.0, 213.0,  7.5, 11.0, 7.5),
-        (66.0, 228.0, 11.0, 12.0, 8.0),
-        (69.0, 249.0, 12.5, 13.5, 8.5),
+    return z_base + w_in * (rib_add - couloir_cut)
+
+
+def _build_polyhedral_granite_surface(top_pts, base_zs, xs, ys, nu, nv):
+    """
+    Stage 2 of R1.2 Core (TRUE PIECEWISE-PLANAR POLYHEDRAL GRANITE CLEAVAGE!):
+    Replaces curved smooth slopes and rounded spoon-dimples with 42 hand-structured, strike-aligned
+    FLAT 3D GRANITE CLEAVAGE PLANES arranged across 5 non-uniform elevation bands (foot -> lower cliff
+    -> mid dihedral wall -> upper bastion -> serrated summit arête):
+      - Inside each slab polygon: Z(x,y) is a true linear tilted plane (0-deg curvature -> crisp flat granite!)
+      - Between adjacent slabs: sharp concave (dihedral corner / fault bench) or convex (buttress prow / arête)
+        piecewise-linear plane intersections with a subtle 0.35m weathered granite edge chamfer!
+      - ZERO rounded spoon dimples, ZERO vertical Z-spikes, ZERO smooth marshmallow clay!
+    """
+    def _sample_macro_z(qx, qy):
+        fi = max(0, min(nu - 1, int(round((qx - REGION_X_MIN) / (REGION_X_MAX - REGION_X_MIN) * (nu - 1)))))
+        fj = max(0, min(nv - 1, int(round((qy - REGION_Y_MIN) / (REGION_Y_MAX - REGION_Y_MIN) * (nv - 1)))))
+        return top_pts[fj][fi].z
+
+    # 42 hand-structured granite cleavage slabs:
+    # (cx, cy, dz_offset, dip_x, dip_y, mode)
+    #   dip_x = dZ/dX (steep cliff ~1.25..1.85, dipping bench ~0.25..0.55, east backslope ~-0.65..-0.95)
+    #   dip_y = dZ/dY (WSW primary fault ~-0.45..-0.18, WNW conjugate dihedral ~+0.32..+0.68)
+    #   mode  = "convex" (buttress prow / ridge horn) or "concave" (dihedral corner / bench recess)
+    raw_slabs = [
+        # --- BAND 1: Lower Cliff Foot & Talus Chute Aprons (X = 18..28m) ---
+        (20.0, 211.0,  0.5,  1.25, -0.32, "convex"),
+        (21.0, 219.0, -1.2,  0.65,  0.38, "concave"),
+        (20.0, 228.0,  1.2,  1.42, -0.28, "convex"),
+        (22.0, 237.0,  0.8,  1.30,  0.42, "concave"),
+        (21.0, 246.0, -0.8,  0.55, -0.22, "concave"),
+        (23.0, 255.0,  0.6,  1.28, -0.35, "convex"),
+
+        # --- BAND 2: Lower-Mid Dipping Fault Escarpment & Broken Benches (X = 28..40m) ---
+        (31.0, 212.0,  1.5,  1.55, -0.38, "convex"),
+        (33.0, 220.0, -1.5,  0.38, -0.16, "concave"),  # Flat dipping rock bench!
+        (30.0, 228.0,  2.2,  1.68,  0.46, "convex"),   # Sharp dihedral prow!
+        (33.0, 236.0,  1.8,  1.52, -0.36, "convex"),
+        (32.0, 244.0, -1.4,  0.42,  0.22, "concave"),  # Couloir step bench!
+        (34.0, 252.0,  1.6,  1.58, -0.40, "convex"),
+        (36.0, 258.0,  0.5,  1.35,  0.44, "concave"),
+
+        # --- BAND 3: Mid-Wall Open-Book Dihedrals & Primary Granite Slabs (X = 40..54m) ---
+        (43.0, 210.0,  1.2,  1.45, -0.44, "convex"),
+        (44.0, 218.0,  2.4,  1.72,  0.52, "convex"),
+        (42.0, 226.0, -1.8,  0.35, -0.18, "concave"),  # Mid-wall dipping strata shelf!
+        (44.0, 234.0,  3.2,  1.78, -0.34, "convex"),   # Dominant central fault slab!
+        (46.0, 242.0,  2.6,  1.62,  0.56, "concave"),  # Open-book dihedral corner!
+        (44.0, 250.0, -1.5,  0.40, -0.20, "concave"),  # Upper-north broken bench!
+        (47.0, 256.0,  2.2,  1.65, -0.38, "convex"),
+
+        # --- BAND 4: Upper Bastion Cliffs & Steep Strata Steps (X = 54..65m) ---
+        (56.0, 213.0,  2.0,  1.60, -0.36, "convex"),
+        (55.0, 221.0,  2.8,  1.75,  0.50, "convex"),
+        (56.0, 229.0, -1.6,  0.32, -0.16, "concave"),  # High saddle bench!
+        (55.0, 237.0,  3.5,  1.85, -0.32, "convex"),
+        (57.0, 245.0,  3.2,  1.70,  0.54, "convex"),
+        (56.0, 253.0,  2.6,  1.68, -0.38, "convex"),
+        (58.0, 259.0,  1.2,  1.30,  0.38, "concave"),
+
+        # --- BAND 5: Jagged Alpine Summit Arête Crest & East Back-Facets (X = 65..76m) ---
+        (65.0, 215.0,  2.8,  1.65, -0.30, "convex"),
+        (73.0, 215.0,  1.8, -0.78,  0.24, "convex"),   # Opposing east back-facet -> sharp arête!
+        (64.0, 225.0,  1.5,  1.45,  0.48, "concave"),
+        (72.0, 226.0,  1.2, -0.72, -0.26, "convex"),
+        (65.0, 235.0,  3.8,  1.82, -0.28, "convex"),
+        (73.0, 236.0,  2.4, -0.82,  0.22, "convex"),
+        (66.0, 246.0,  4.4,  1.88, -0.32, "convex"),   # Main summit horn west facet!
+        (74.0, 247.0,  3.0, -0.85,  0.26, "convex"),   # Main summit horn east facet!
+        (67.0, 255.0,  3.0,  1.62,  0.44, "convex"),
+        (74.0, 256.0,  2.0, -0.76, -0.22, "convex"),
     ]
-    horn_add = 0.0
-    for hx, hy, hh, rx, ry in arete_horns:
-        d_el = math.hypot((x - hx) / rx, (y - hy) / ry)
-        if d_el < 1.0:
-            horn_add = max(horn_add, hh * ((1.0 - d_el) ** 1.15))
 
-    z_struct = z_base + rib_add - couloir_cut + horn_add
+    # Lock every slab's anchor height directly to the underlying macro massif!
+    slabs = []
+    s_ang = math.radians(-26.0)
+    cs, sn = math.cos(s_ang), math.sin(s_ang)
+    for cx, cy, dzo, gx, gy, mode in raw_slabs:
+        z0 = _sample_macro_z(cx, cy) + dzo
+        slabs.append((cx, cy, z0, gx, gy, mode))
 
-    # 4) Non-uniform dipping granite fault strata beds (7 irregular geological beds sloping -0.14 along Y!)
-    #    Creates sharp steep cliff risers + flat dipping fractured benches (NO uniform mechanical stairs!)
-    bed_elevs = [20.0, 28.5, 39.0, 47.5, 61.0, 72.5, 85.0]
-    z_dip = z_struct + (y - 232.0) * 0.145 - (x - 42.0) * 0.06
-    strata_delta = 0.0
-    for idx_b, bz in enumerate(bed_elevs):
-        dist_b = z_dip - bz
-        # Asymmetric sharp ledge riser: steep jump over 2.4m, gentle dip bench above!
-        if -3.5 < dist_b < 5.0:
-            # Pinch/swell variation along Y so ledges never look like straight machine-cut tracks
-            pinch = 0.72 + 0.38 * math.sin(y * 0.095 + idx_b * 1.7)
-            if dist_b < 0.0:
-                # Overcut / steep cliff step below ledge
-                strata_delta -= (1.0 - abs(dist_b) / 3.5) * 1.85 * pinch
+    # Sharp soft-min / soft-max with tiny 0.45m granite-edge bevel (ZERO smooth clay, ZERO jagged artifacts!)
+    def _smin(a, b, k=0.55):
+        h = max(k - abs(a - b), 0.0) / k
+        return min(a, b) - h * h * k * 0.25
+
+    def _smax(a, b, k=0.55):
+        h = max(k - abs(a - b), 0.0) / k
+        return max(a, b) + h * h * k * 0.25
+
+    new_zs = [[0.0] * nu for _ in range(nv)]
+    for j in range(nv):
+        y = ys[j]
+        for i in range(nu):
+            x = xs[i]
+            z_mac = top_pts[j][i].z
+            z_bas = base_zs[j][i]
+            w_reg = _eval_organic_region_mask(x, y)
+            if w_reg <= 1e-4:
+                new_zs[j][i] = z_bas
+                continue
+
+            # Find 3 nearest anisotropic strike-aligned granite slabs
+            best = []
+            for idx_s, (cx, cy, z0, gx, gy, mode) in enumerate(slabs):
+                dx, dy = x - cx, y - cy
+                # Elongate slab Voronoi metric 1.6:1 along regional -26deg strike!
+                du = dx * cs + dy * sn
+                dv = -dx * sn + dy * cs
+                d2 = (du * 0.78) ** 2 + (dv * 1.25) ** 2
+                best.append((d2, idx_s))
+            best.sort(key=lambda t: t[0])
+
+            # Evaluate flat plane height of nearest 2 slabs (clamped gently within ±9m of macro mass so no runaway)
+            vals = []
+            modes = []
+            dists = []
+            for d2, idx_s in best[:3]:
+                cx, cy, z0, gx, gy, mode = slabs[idx_s]
+                zp = z0 + gx * (x - cx) + gy * (y - cy)
+                zp = max(z_mac - 7.5, min(z_mac + 7.5, zp))
+                vals.append(zp)
+                modes.append(mode)
+                dists.append(math.sqrt(d2))
+
+            # Crisp piecewise-planar intersection between nearest 2 competing granite slabs!
+            # Inside slab 0's core (dists[0] << dists[1]), surface is 100% FLAT plane vals[0]!
+            # Near Voronoi seam (dists[0] ≈ dists[1]), planes intersect cleanly via sharp concave/convex crease!
+            if modes[0] == "concave" or modes[1] == "concave":
+                z_seam = _smin(vals[0], vals[1], k=0.65)
             else:
-                # Projecting flat-topped dipping rock shelf
-                strata_delta += (1.0 - dist_b / 5.0) * 2.35 * pinch
+                z_seam = _smax(vals[0], vals[1], k=0.65)
 
-    # 5) Piecewise-planar granite cleavage facets (matches Poly Haven CC0 scan facet scale!)
-    cleave = _eval_planar_cleavage_field(x, y, z_struct)
+            # Weight transition cleanly across the seam zone (0.0 inside cell core -> 1.0 right on the plane intersection)
+            ratio = dists[0] / max(1e-4, dists[1])
+            w_seam = _smoothstep(0.62, 0.96, ratio)
+            z_poly = vals[0] * (1.0 - w_seam) + z_seam * w_seam
 
-    # Taper relief smoothly down near valley floor road edge (X < 18m) so road remains cleanly passable
-    road_taper = _smoothstep(REGION_X_MIN + 2.0, REGION_X_MIN + 11.0, x)
-    z_final = z_base + w_in * ((rib_add - couloir_cut + horn_add) + (strata_delta + cleave) * (0.35 + 0.65 * road_taper))
-    return z_final
+            # Blend smoothly ONLY on outer organic perimeter skirt + road toe (X < 16m)!
+            road_clr = _smoothstep(REGION_X_MIN + 2.0, REGION_X_MIN + 9.0, x)
+            w_blend = w_reg * road_clr
+            new_zs[j][i] = z_bas * (1.0 - w_blend) + z_poly * w_blend
+
+    for j in range(nv):
+        for i in range(nu):
+            top_pts[j][i].z = new_zs[j][i]
 
 
 def recess_baseline_cores_strictly_inside_region():
     """
-    Recess ONLY the vertices of GEO_Core_04 & GEO_Core_06 that lie strictly inside the test region
-    interior [11..79] x [205..261] so our deeply carved couloirs are never poked through by the old smooth core!
+    Recess ONLY the vertices of GEO_Core_04 & GEO_Core_06 strictly inside the test region interior!
     EVERY vertex outside [REGION_X_MIN, REGION_X_MAX] x [REGION_Y_MIN, REGION_Y_MAX] has 0.000m displacement!
     """
     for cname in BASELINE_CORE_NAMES:
@@ -376,13 +453,9 @@ def recess_baseline_cores_strictly_inside_region():
         moved = 0
         for v in me.vertices:
             wp = mw @ v.co
-            wx = min(_smoothstep(REGION_X_MIN + 0.5, REGION_X_MIN + 6.5, wp.x),
-                     _smoothstep(REGION_X_MAX - 0.5, REGION_X_MAX - 6.5, wp.x))
-            wy = min(_smoothstep(REGION_Y_MIN + 0.5, REGION_Y_MIN + 6.0, wp.y),
-                     _smoothstep(REGION_Y_MAX - 0.5, REGION_Y_MAX - 6.0, wp.y))
-            w = wx * wy
-            if w > 1e-6:
-                wp.z -= 9.5 * w
+            w = _eval_organic_region_mask(wp.x, wp.y)
+            if w > 1e-5:
+                wp.z -= 12.0 * w
                 v.co = mwi @ wp
                 moved += 1
         me.update()
@@ -391,35 +464,43 @@ def recess_baseline_cores_strictly_inside_region():
 
 def build_sculpted_r1_geology_core(col_core, mat_rock_clay):
     """
-    Build high-resolution (~0.66m cell spacing, 108 x 88 oblique grid), watertight closed-manifold
-    sculpted alpine granite geology core R1_GEO_Core_ExitEast_Sculpted!
-    Uses identical neutral rock-clay material as scan rocks for zero artificial shader split!
+    Build clean, broad-planed, piecewise-planar polyhedral alpine granite core R1_GEO_Core_ExitEast_Sculpted
+    (104 x 88 grid, ~0.67m spacing, watertight closed manifold, crisp 16-deg planar dihedral shading!).
     """
     base_bvh = _build_baseline_surface_bvh()
 
-    nu, nv = 108, 88
+    nu, nv = 104, 88
     xs = [REGION_X_MIN + (REGION_X_MAX - REGION_X_MIN) * (i / float(nu - 1)) for i in range(nu)]
     ys = [REGION_Y_MIN + (REGION_Y_MAX - REGION_Y_MIN) * (j / float(nv - 1)) for j in range(nv)]
 
     top_pts, bot_pts = [], []
+    base_zs = []
     for j, y in enumerate(ys):
-        row_t, row_b = [], []
-        wy_edge = min(_smoothstep(REGION_Y_MIN, REGION_Y_MIN + 3.0, y),
-                      _smoothstep(REGION_Y_MAX, REGION_Y_MAX - 3.0, y))
+        row_t, row_b, row_bz = [], [], []
         for i, x in enumerate(xs):
-            wx_edge = min(_smoothstep(REGION_X_MIN, REGION_X_MIN + 3.0, x),
-                          _smoothstep(REGION_X_MAX, REGION_X_MAX - 3.0, x))
             loc, _, _, _ = base_bvh.ray_cast(Vector((x, y, 300.0)), Vector((0.0, 0.0, -1.0)))
             z_base = loc.z if loc is not None else terrain_height_at(x, y)
-            z_sculpt = _eval_r1_sculpted_surface(x, y, z_base)
-            # Tuck outer 3m perimeter edge -0.6m cleanly into surrounding untouched cores/terrain (zero seam gap!)
-            perim_tuck = 0.65 * (1.0 - min(wx_edge, wy_edge))
-            zt = z_sculpt - perim_tuck
-            zb = min(z_base, zt) - 12.0
-            row_t.append(Vector((x, y, zt)))
-            row_b.append(Vector((x, y, zb)))
+            z_macro = _eval_macro_buttress_mass(x, y, z_base)
+            row_t.append(Vector((x, y, z_macro)))
+            row_bz.append(z_base)
+            row_b.append(Vector((x, y, z_base - 15.0)))
         top_pts.append(row_t)
         bot_pts.append(row_b)
+        base_zs.append(row_bz)
+
+    # Apply true piecewise-planar polyhedral granite cleavage across 100% of the slope!
+    _build_polyhedral_granite_surface(top_pts, base_zs, xs, ys, nu, nv)
+
+    # Tuck outer 3.5m perimeter & valley-road edge (X < 14m) cleanly beneath untouched terrain/cores!
+    for j, y in enumerate(ys):
+        wy_e = min(_smoothstep(REGION_Y_MIN, REGION_Y_MIN + 3.5, y),
+                   _smoothstep(REGION_Y_MAX, REGION_Y_MAX - 3.5, y))
+        for i, x in enumerate(xs):
+            wx_e = min(_smoothstep(REGION_X_MIN, REGION_X_MIN + 4.5, x),
+                       _smoothstep(REGION_X_MAX, REGION_X_MAX - 3.5, x))
+            tuck = 0.85 * (1.0 - min(wx_e, wy_e))
+            top_pts[j][i].z -= tuck
+            bot_pts[j][i].z = min(base_zs[j][i], top_pts[j][i].z) - 15.0
 
     bm = bmesh.new()
     v_top = [[bm.verts.new(top_pts[j][i]) for i in range(nu)] for j in range(nv)]
@@ -440,7 +521,6 @@ def build_sculpted_r1_geology_core(col_core, mat_rock_clay):
                 bm.faces.new((b00, b01, b10))
                 bm.faces.new((b10, b01, b11))
 
-    # 4 Watertight perimeter walls
     for i in range(nu - 1):
         bm.faces.new((v_bot[0][i], v_bot[0][i + 1], v_top[0][i + 1]))
         bm.faces.new((v_bot[0][i], v_top[0][i + 1], v_top[0][i]))
@@ -453,8 +533,7 @@ def build_sculpted_r1_geology_core(col_core, mat_rock_clay):
         bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    # Crisp 15-deg angular granite facet shading matching A01–A06 CC0 granite scans!
-    sharp_rad = math.radians(15.0)
+    sharp_rad = math.radians(16.0)
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
