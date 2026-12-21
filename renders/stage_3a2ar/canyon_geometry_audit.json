@@ -1,7 +1,7 @@
 {
   "stage": "3A.2A-R",
   "blend_file": "dragonspine_canyon_blockout_v3a2ar.blend",
-  "blend_sha256": "9022f602bb7650c826c850f39e9ff192f6df8893f4240d36bbc9ddbf14b91ea0",
+  "blend_sha256": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
   "base_rock_assets_topology": {
     "A01": {
       "mesh_name": "ROCK_A01_TiltedFaultWall",
@@ -199,9 +199,9 @@
       "dims_xyz_m": [
         268.644,
         245.336,
-        72.321
+        74.321
       ],
-      "height_z_m": 72.321,
+      "height_z_m": 74.321,
       "max_bbox_dim_m": 268.644,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -222,9 +222,9 @@
       "dims_xyz_m": [
         273.193,
         251.253,
-        64.741
+        66.741
       ],
-      "height_z_m": 64.741,
+      "height_z_m": 66.741,
       "max_bbox_dim_m": 273.193,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -245,9 +245,9 @@
       "dims_xyz_m": [
         323.78,
         292.971,
-        106.017
+        108.017
       ],
-      "height_z_m": 106.017,
+      "height_z_m": 108.017,
       "max_bbox_dim_m": 323.78,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -268,9 +268,9 @@
       "dims_xyz_m": [
         329.744,
         300.609,
-        104.374
+        106.374
       ],
-      "height_z_m": 104.374,
+      "height_z_m": 106.374,
       "max_bbox_dim_m": 329.744,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -291,9 +291,9 @@
       "dims_xyz_m": [
         416.064,
         390.383,
-        162.177
+        164.177
       ],
-      "height_z_m": 162.177,
+      "height_z_m": 164.177,
       "max_bbox_dim_m": 416.064,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -314,9 +314,9 @@
       "dims_xyz_m": [
         416.064,
         390.383,
-        162.348
+        164.348
       ],
-      "height_z_m": 162.348,
+      "height_z_m": 164.348,
       "max_bbox_dim_m": 416.064,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -337,9 +337,9 @@
       "dims_xyz_m": [
         616.393,
         310.955,
-        153.636
+        155.636
       ],
-      "height_z_m": 153.636,
+      "height_z_m": 155.636,
       "max_bbox_dim_m": 616.393,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -360,9 +360,9 @@
       "dims_xyz_m": [
         392.835,
         582.632,
-        132.209
+        134.209
       ],
-      "height_z_m": 132.209,
+      "height_z_m": 134.209,
       "max_bbox_dim_m": 582.632,
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -383,9 +383,9 @@
       "dims_xyz_m": [
         350.286,
         557.943,
-        121.415
+        123.415
       ],
-      "height_z_m": 121.415,
+      "height_z_m": 123.415,
       "max_bbox_dim_m": 557.943,
       "connected_components": 1,
       "open_boundary_edges": 0,

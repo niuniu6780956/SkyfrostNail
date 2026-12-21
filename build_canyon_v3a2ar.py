@@ -142,7 +142,7 @@ def build_terrain_path_mesh(col_terrain, mat_ground):
     """Build solid closed-base alpine canyon floor & winding trail (no black hollow edge in Side Ortho!)."""
     bm = bmesh.new()
     nx, ny = 140, 180
-    x_min, x_max = -380.0, 380.0
+    x_min, x_max = -440.0, 440.0
     y_min, y_max = -120.0, 560.0
 
     xs = []
@@ -322,11 +322,11 @@ def build_partitioned_geology_core(
                     w_clr = _smoothstep(inner_recess, inner_recess + 15.0, dx_road)
                     h_ridge *= (w_clr ** 1.10)
 
-            # Sink perimeter edges cleanly below terrain so Side Ortho never sees any core slab wall!
-            edge_sink = 3.2 * (1.0 - min(eu, ev))
+            # Sink perimeter edges deeply below terrain so Side Ortho never sees any core slab lip!
+            edge_sink = 6.5 * (1.0 - min(eu, ev))
             skirt_dip = 1.0 * (1.0 - _smoothstep(0.0, 2.5, h_ridge)) + edge_sink
             zt = tz + h_ridge - skirt_dip
-            zb = tz - 12.0
+            zb = tz - 14.0
             row_t.append(Vector((wx, wy, zt)))
             row_b.append(Vector((wx, wy, zb)))
         top_pts.append(row_t)
@@ -1072,7 +1072,7 @@ def place_all_3tier_rocks(rock_meshes, sampler, cols):
 # ==============================================================================
 # LOCALIZED A02 SNOW REGRESSION CUSHIONS (UNMODIFIED PHYSICS PASS!)
 # ==============================================================================
-def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_base=3.0, ry_base=2.3):
+def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_base=3.0, ry_base=2.3, sky_blocker_bvh=None):
     depsgraph = bpy.context.evaluated_depsgraph_get()
     ev = target_rock.evaluated_get(depsgraph)
     me_ev = ev.to_mesh()
@@ -1085,6 +1085,12 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
     min_y, max_y = min(v.y for v in bb), max(v.y for v in bb)
     max_z = max(v.z for v in bb)
 
+    def _is_sky_open(pt):
+        if sky_blocker_bvh is None:
+            return True
+        hit, _, _, _ = sky_blocker_bvh.ray_cast(pt + Vector((0.0, 0.0, 0.25)), Vector((0.0, 0.0, 1.0)))
+        return hit is None
+
     best_pt = None
     best_score = -1e9
     for ix in range(18):
@@ -1092,13 +1098,14 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
         for iy in range(18):
             py = min_y + (max_y - min_y) * (0.14 + 0.72 * iy / 17.0)
             loc, nrm, _, _ = bvh.ray_cast(Vector((px, py, max_z + 20.0)), Vector((0.0, 0.0, -1.0)))
-            if loc is not None and nrm.z > 0.62:
+            if loc is not None and nrm.z > 0.62 and _is_sky_open(loc):
                 ok_nbrs = 0
                 for dx, dy in ((1.0, 0), (-1.0, 0), (0, 1.0), (0, -1.0), (0.7, 0.7), (-0.7, -0.7)):
                     l2, n2, _, _ = bvh.ray_cast(Vector((px + dx, py + dy, max_z + 20.0)), Vector((0.0, 0.0, -1.0)))
-                    if l2 is not None and abs(l2.z - loc.z) < 0.85 and n2.z > 0.45:
+                    if l2 is not None and abs(l2.z - loc.z) < 0.85 and n2.z > 0.45 and _is_sky_open(l2):
                         ok_nbrs += 1
-                score = loc.z * 1.4 + ok_nbrs * 1.8 + nrm.z * 2.0
+                # Prefer wide open road-facing shelf exposed to real sky snowfall!
+                score = loc.z * 0.8 + ok_nbrs * 2.4 + nrm.z * 2.0 + (px - min_x) * 0.35
                 if score > best_score:
                     best_score = score
                     best_pt = Vector((px, py, loc.z))
@@ -1106,7 +1113,7 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
     if best_pt is None:
         bm_r.free()
         ev.to_mesh_clear()
-        raise RuntimeError(f"Could not locate snow shelf on {target_rock.name}")
+        raise RuntimeError(f"Could not locate sky-open snow shelf on {target_rock.name}")
     cx, cy, z_center = best_pt.x, best_pt.y, best_pt.z
 
     n_ang = 56
@@ -1121,11 +1128,11 @@ def build_smooth_snow_on_rock(target_rock, snow_name, col_snow, mat_snow, rx_bas
             rt = r_target * (st / 27.0)
             px, py = cx + rt * ca, cy + rt * sa
             loc, nrm, _, _ = bvh.ray_cast(Vector((px, py, max_z + 20.0)), Vector((0.0, 0.0, -1.0)))
-            if loc is not None and abs(loc.z - z_center) < 1.45 and nrm.z > 0.28:
+            if loc is not None and abs(loc.z - z_center) < 1.35 and nrm.z > 0.30 and _is_sky_open(loc):
                 r_ok = rt
             else:
                 break
-        ang_r_max.append(max(0.35, r_ok * 0.88))
+        ang_r_max.append(max(0.35, r_ok * 0.86))
 
     for _ in range(4):
         ang_r_max = [
@@ -1328,7 +1335,7 @@ def build_human_scale_references(col_scale, mat_hum):
 
     spots = [
         ("REF_Human_175cm_Entrance",  path_center_x(18.0) - 1.8,  18.0),
-        ("REF_Human_175cm_HeroCliff", path_center_x(46.0) - 3.6,  46.0),
+        ("REF_Human_175cm_HeroCliff", path_center_x(46.0) - 1.4,  46.0),
         ("REF_Human_175cm_Midpoint",  path_center_x(108.0) + 1.5, 108.0),
         ("REF_Human_175cm_Exit",      path_center_x(192.0) - 2.0, 192.0),
     ]
@@ -1415,7 +1422,8 @@ def setup_all_cameras_in_blend(col_cams, sc_fg=None, check_objs=None):
         ("CAM_10_FarSilhouette",     ( -2.0, 155.0,  42.0),            ( -2.0, 330.0,  70.0),          22.0, None),
         ("CAM_11_GeologyCloseup",    (  8.5,  30.0,  14.0),            (-16.5,  58.0,  14.5),          28.0, None),
         ("CAM_12_TerrainTransition", (tx, ty, tz + 3.2),               (-12.5,  48.0, tz + 3.0),       28.0, None),
-        ("CAM_13_SnowRockTest",      (sc_fg.x + 12.0, sc_fg.y - 10.0, sc_fg.z + 5.2), tuple(sc_fg),    38.0, None),
+        # Unobstructed sunlit road-side vantage directly overlooking the sky-open snow shelf on SEC_L_FG_HeroTerrace_A02!
+        ("CAM_13_SnowRockTest",      (sc_fg.x + 8.5, sc_fg.y - 8.5, sc_fg.z + 3.6), tuple(sc_fg),      36.0, None),
     ]
 
     cams = []
@@ -1510,8 +1518,12 @@ def main():
 
     fg_terrace = bpy.data.objects.get("SEC_L_FG_HeroTerrace_A02")
     mg_terrace = bpy.data.objects.get("SEC_L_MG_HeroTerrace_A02")
-    snow_fg, sc_fg = build_smooth_snow_on_rock(fg_terrace, "SNOW_3A2AR_FG_Terrace", col_snow, m_snow, rx_base=3.0, ry_base=2.3)
-    snow_mg, sc_mg = build_smooth_snow_on_rock(mg_terrace, "SNOW_3A2AR_Mid_Ledge", col_snow, m_snow, rx_base=3.2, ry_base=2.5)
+    # Build sky-blocker BVH from all surrounding cliff rocks so snow ONLY deposits on open sky-exposed shelves!
+    sky_blocker_fg = GeologySurfaceSampler([o for o in all_rock_objs if o != fg_terrace] + cores).bvh
+    sky_blocker_mg = GeologySurfaceSampler([o for o in all_rock_objs if o != mg_terrace] + cores).bvh
+    snow_fg, sc_fg = build_smooth_snow_on_rock(fg_terrace, "SNOW_3A2AR_FG_Terrace", col_snow, m_snow, rx_base=3.0, ry_base=2.3, sky_blocker_bvh=sky_blocker_fg)
+    snow_mg, sc_mg = build_smooth_snow_on_rock(mg_terrace, "SNOW_3A2AR_Mid_Ledge", col_snow, m_snow, rx_base=3.2, ry_base=2.5, sky_blocker_bvh=sky_blocker_mg)
+    print(f"[Snow Placement] FG center={tuple(round(v,2) for v in sc_fg)} | MG center={tuple(round(v,2) for v in sc_mg)}")
     snow_fg.hide_render = True
     snow_mg.hide_render = True
 

@@ -1,0 +1,27 @@
+{
+  "stage": "3A.2A-R",
+  "blend_file": "dragonspine_canyon_blockout_v3a2ar.blend",
+  "blend_sha256": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
+  "baseline_blend_file": "dragonspine_canyon_blockout_v3a2a.blend",
+  "baseline_blend_sha256": "95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e",
+  "generated_utc": "2026-12-21T04:50:54Z",
+  "all_cameras_saved_in_blend": true,
+  "rendered_files": [
+    "Canyon_Overview_Clay.png",
+    "Canyon_Top_View.png",
+    "Canyon_Side_Orthographic.png",
+    "Canyon_Entrance_HumanEye.png",
+    "Canyon_Midpoint_HumanEye.png",
+    "Canyon_Exit_HumanEye.png",
+    "Canyon_Reverse_View.png",
+    "Canyon_Left_Mountain_Clay.png",
+    "Canyon_Right_Mountain_Clay.png",
+    "Canyon_Far_Ridge_Silhouette.png",
+    "Canyon_Geology_Connection_Closeup.png",
+    "Canyon_Terrain_Transition_Closeup.png",
+    "Canyon_SnowRock_Test.png",
+    "Canyon_Geology_Core_Only.png",
+    "Stage3A2A_vs_Stage3A2AR_Overview.png",
+    "Stage3A2A_vs_Stage3A2AR_HumanEye.png"
+  ]
+}

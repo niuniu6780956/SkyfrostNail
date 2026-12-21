@@ -1,7 +1,7 @@
 {
   "stage": "3A.2A-R",
   "blend_file": "dragonspine_canyon_blockout_v3a2ar.blend",
-  "blend_sha256": "9022f602bb7650c826c850f39e9ff192f6df8893f4240d36bbc9ddbf14b91ea0",
+  "blend_sha256": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
   "summary": {
     "total_rock_instances": 132,
     "instance_counts_by_collection": {
@@ -21,20 +21,20 @@
       "rock_neighbor_aabb_overlap_pairs": 253,
       "rock_neighbor_true_tri_contact_pairs": 157,
       "aabb_only_false_contact_pairs_filtered": 96,
-      "intentional_cross_object_embedding_tri_pairs": 131996
+      "intentional_cross_object_embedding_tri_pairs": 129853
     },
     "y135_165_left_wall_dists_m": [
       12.52,
-      13.5,
-      13.47,
-      15.37,
-      16.17
+      13.64,
+      13.65,
+      15.65,
+      16.34
     ],
     "y135_165_left_gap_closed": true,
     "canyon_pass_depth_m": 220.0,
     "corridor_width_min_m": 14.19,
     "corridor_width_max_m": 35.67,
-    "corridor_width_avg_m": 24.67,
+    "corridor_width_avg_m": 24.74,
     "road_ascent_z_m": 13.66,
     "road_max_grade_pct": 9.46,
     "road_continuous_and_passable": true,
@@ -96,9 +96,9 @@
         "y_m": 70,
         "path_x_m": 4.49,
         "path_z_m": 4.32,
-        "left_wall_dist_m": 11.79,
+        "left_wall_dist_m": 12.58,
         "right_wall_dist_m": 16.31,
-        "clear_corridor_width_m": 28.1
+        "clear_corridor_width_m": 28.89
       },
       {
         "y_m": 80,
@@ -152,41 +152,41 @@
         "y_m": 140,
         "path_x_m": 19.1,
         "path_z_m": 7.45,
-        "left_wall_dist_m": 13.5,
+        "left_wall_dist_m": 13.64,
         "right_wall_dist_m": 10.85,
-        "clear_corridor_width_m": 24.35
+        "clear_corridor_width_m": 24.49
       },
       {
         "y_m": 150,
         "path_x_m": 18.7,
         "path_z_m": 8.01,
-        "left_wall_dist_m": 13.47,
+        "left_wall_dist_m": 13.65,
         "right_wall_dist_m": 5.97,
-        "clear_corridor_width_m": 19.45
+        "clear_corridor_width_m": 19.62
       },
       {
         "y_m": 160,
         "path_x_m": 17.4,
         "path_z_m": 8.76,
-        "left_wall_dist_m": 15.37,
+        "left_wall_dist_m": 15.65,
         "right_wall_dist_m": 9.57,
-        "clear_corridor_width_m": 24.95
+        "clear_corridor_width_m": 25.23
       },
       {
         "y_m": 170,
         "path_x_m": 15.19,
         "path_z_m": 9.66,
-        "left_wall_dist_m": 16.17,
+        "left_wall_dist_m": 16.34,
         "right_wall_dist_m": 10.53,
-        "clear_corridor_width_m": 26.71
+        "clear_corridor_width_m": 26.88
       },
       {
         "y_m": 180,
         "path_x_m": 12.11,
         "path_z_m": 10.6,
-        "left_wall_dist_m": 16.65,
+        "left_wall_dist_m": 16.71,
         "right_wall_dist_m": 13.79,
-        "clear_corridor_width_m": 30.44
+        "clear_corridor_width_m": 30.5
       },
       {
         "y_m": 190,
@@ -274,7 +274,7 @@
           188.0,
           13.18
         ],
-        "min_clearance_m": 2.79,
+        "min_clearance_m": 2.85,
         "nearest_object": "GEO_Core_04_Right_MG_FaultSpur",
         "status": "PASS"
       },
@@ -287,7 +287,7 @@
           206.0,
           21.37
         ],
-        "min_clearance_m": 10.88,
+        "min_clearance_m": 11.69,
         "nearest_object": "GEO_Core_04_Right_MG_FaultSpur",
         "status": "PASS"
       },
@@ -359,14 +359,14 @@
       {
         "camera": "CAM_13_SnowRockTest",
         "type": "PERSP",
-        "lens_mm": 38.0,
+        "lens_mm": 36.0,
         "location": [
-          -7.83,
-          31.53,
-          14.83
+          0.61,
+          30.87,
+          9.0
         ],
-        "min_clearance_m": 4.76,
-        "nearest_object": "FW_L02_MainFault_D02",
+        "min_clearance_m": 6.96,
+        "nearest_object": "GEO_Core_02_Right_FG_Flank",
         "status": "PASS"
       }
     ]
@@ -413,7 +413,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 515,
+      "core_true_tri_contact_pairs": 501,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -436,7 +436,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 502,
+      "core_true_tri_contact_pairs": 494,
       "neighbor_aabb_overlaps": 1,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -455,11 +455,11 @@
         32.44,
         57.63
       ],
-      "local_terrain_z_m": 16.04,
+      "local_terrain_z_m": 16.06,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 564,
+      "core_true_tri_contact_pairs": 574,
       "neighbor_aabb_overlaps": 0,
       "neighbor_true_tri_contacts": 0,
       "support_status": "PASS"
@@ -501,7 +501,7 @@
         67.38,
         103.6
       ],
-      "local_terrain_z_m": 21.05,
+      "local_terrain_z_m": 21.06,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -597,7 +597,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 417,
+      "core_true_tri_contact_pairs": 416,
       "neighbor_aabb_overlaps": 0,
       "neighbor_true_tri_contacts": 0,
       "support_status": "PASS"
@@ -639,7 +639,7 @@
         70.0,
         101.16
       ],
-      "local_terrain_z_m": 21.29,
+      "local_terrain_z_m": 21.3,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
@@ -662,7 +662,7 @@
         102.35,
         146.85
       ],
-      "local_terrain_z_m": 25.16,
+      "local_terrain_z_m": 25.15,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -754,7 +754,7 @@
         55.55,
         83.41
       ],
-      "local_terrain_z_m": 24.16,
+      "local_terrain_z_m": 24.15,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
@@ -800,11 +800,11 @@
         28.41,
         61.51
       ],
-      "local_terrain_z_m": 11.15,
+      "local_terrain_z_m": 11.17,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 610,
+      "core_true_tri_contact_pairs": 620,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -827,7 +827,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 527,
+      "core_true_tri_contact_pairs": 529,
       "neighbor_aabb_overlaps": 1,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -869,7 +869,7 @@
         40.63,
         80.51
       ],
-      "local_terrain_z_m": 14.14,
+      "local_terrain_z_m": 14.15,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
@@ -892,7 +892,7 @@
         59.51,
         101.13
       ],
-      "local_terrain_z_m": 19.08,
+      "local_terrain_z_m": 19.07,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -915,7 +915,7 @@
         71.71,
         116.22
       ],
-      "local_terrain_z_m": 22.6,
+      "local_terrain_z_m": 22.62,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -938,7 +938,7 @@
         60.39,
         98.84
       ],
-      "local_terrain_z_m": 19.64,
+      "local_terrain_z_m": 19.62,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -961,7 +961,7 @@
         54.73,
         85.29
       ],
-      "local_terrain_z_m": 19.29,
+      "local_terrain_z_m": 19.28,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -1030,7 +1030,7 @@
         80.93,
         116.52
       ],
-      "local_terrain_z_m": 36.48,
+      "local_terrain_z_m": 36.49,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
@@ -1053,7 +1053,7 @@
         109.0,
         159.15
       ],
-      "local_terrain_z_m": 38.79,
+      "local_terrain_z_m": 38.78,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
@@ -1099,7 +1099,7 @@
         130.31,
         164.98
       ],
-      "local_terrain_z_m": 54.68,
+      "local_terrain_z_m": 54.67,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 2,
       "core_true_tri_contact_count": 1,
@@ -1122,7 +1122,7 @@
         115.95,
         146.36
       ],
-      "local_terrain_z_m": 44.75,
+      "local_terrain_z_m": 44.72,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 2,
       "core_true_tri_contact_count": 1,
@@ -1168,8 +1168,8 @@
         0.96,
         28.72
       ],
-      "local_terrain_z_m": 4.12,
-      "terrain_true_tri_contact_pairs": 246,
+      "local_terrain_z_m": 4.11,
+      "terrain_true_tri_contact_pairs": 241,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 298,
@@ -1191,8 +1191,8 @@
         1.28,
         31.78
       ],
-      "local_terrain_z_m": 6.12,
-      "terrain_true_tri_contact_pairs": 328,
+      "local_terrain_z_m": 6.28,
+      "terrain_true_tri_contact_pairs": 315,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 282,
@@ -1215,7 +1215,7 @@
         34.19
       ],
       "local_terrain_z_m": 8.09,
-      "terrain_true_tri_contact_pairs": 264,
+      "terrain_true_tri_contact_pairs": 260,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 270,
@@ -1238,10 +1238,10 @@
         40.06
       ],
       "local_terrain_z_m": 9.26,
-      "terrain_true_tri_contact_pairs": 305,
+      "terrain_true_tri_contact_pairs": 292,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 617,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 520,
       "neighbor_aabb_overlaps": 7,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -1261,10 +1261,10 @@
         44.5
       ],
       "local_terrain_z_m": 12.13,
-      "terrain_true_tri_contact_pairs": 304,
+      "terrain_true_tri_contact_pairs": 306,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 739,
+      "core_true_tri_contact_pairs": 793,
       "neighbor_aabb_overlaps": 8,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -1284,10 +1284,10 @@
         48.89
       ],
       "local_terrain_z_m": 12.08,
-      "terrain_true_tri_contact_pairs": 427,
+      "terrain_true_tri_contact_pairs": 423,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 905,
+      "core_true_tri_contact_pairs": 914,
       "neighbor_aabb_overlaps": 8,
       "neighbor_true_tri_contacts": 6,
       "support_status": "PASS"
@@ -1307,10 +1307,10 @@
         50.89
       ],
       "local_terrain_z_m": 13.94,
-      "terrain_true_tri_contact_pairs": 350,
+      "terrain_true_tri_contact_pairs": 344,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 805,
+      "core_true_tri_contact_pairs": 626,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -1330,7 +1330,7 @@
         43.48
       ],
       "local_terrain_z_m": 16.2,
-      "terrain_true_tri_contact_pairs": 291,
+      "terrain_true_tri_contact_pairs": 285,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 78,
@@ -1353,7 +1353,7 @@
         54.6
       ],
       "local_terrain_z_m": 16.47,
-      "terrain_true_tri_contact_pairs": 373,
+      "terrain_true_tri_contact_pairs": 371,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 284,
@@ -1376,10 +1376,10 @@
         57.01
       ],
       "local_terrain_z_m": 17.62,
-      "terrain_true_tri_contact_pairs": 465,
+      "terrain_true_tri_contact_pairs": 464,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 375,
+      "core_true_tri_contact_pairs": 350,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 8,
       "support_status": "PASS"
@@ -1398,11 +1398,11 @@
         11.03,
         48.62
       ],
-      "local_terrain_z_m": 18.25,
-      "terrain_true_tri_contact_pairs": 267,
+      "local_terrain_z_m": 18.24,
+      "terrain_true_tri_contact_pairs": 266,
       "core_aabb_overlaps": 5,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 432,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 376,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -1513,11 +1513,11 @@
         40.79,
         79.27
       ],
-      "local_terrain_z_m": 19.52,
+      "local_terrain_z_m": 19.53,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 606,
+      "core_true_tri_contact_pairs": 601,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -1537,7 +1537,7 @@
         28.86
       ],
       "local_terrain_z_m": 4.9,
-      "terrain_true_tri_contact_pairs": 290,
+      "terrain_true_tri_contact_pairs": 291,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 205,
@@ -1563,7 +1563,7 @@
       "terrain_true_tri_contact_pairs": 344,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 1013,
+      "core_true_tri_contact_pairs": 898,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -1583,7 +1583,7 @@
         23.01
       ],
       "local_terrain_z_m": 7.05,
-      "terrain_true_tri_contact_pairs": 273,
+      "terrain_true_tri_contact_pairs": 271,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 205,
@@ -1606,7 +1606,7 @@
         30.9
       ],
       "local_terrain_z_m": 8.01,
-      "terrain_true_tri_contact_pairs": 417,
+      "terrain_true_tri_contact_pairs": 415,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 341,
@@ -1629,10 +1629,10 @@
         28.97
       ],
       "local_terrain_z_m": 9.02,
-      "terrain_true_tri_contact_pairs": 262,
+      "terrain_true_tri_contact_pairs": 264,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 325,
+      "core_true_tri_contact_pairs": 228,
       "neighbor_aabb_overlaps": 10,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -1652,10 +1652,10 @@
         39.46
       ],
       "local_terrain_z_m": 9.8,
-      "terrain_true_tri_contact_pairs": 358,
+      "terrain_true_tri_contact_pairs": 350,
       "core_aabb_overlaps": 5,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 680,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 686,
       "neighbor_aabb_overlaps": 7,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -1675,7 +1675,7 @@
         44.16
       ],
       "local_terrain_z_m": 9.54,
-      "terrain_true_tri_contact_pairs": 189,
+      "terrain_true_tri_contact_pairs": 192,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
       "core_true_tri_contact_pairs": 555,
@@ -1697,11 +1697,11 @@
         4.27,
         41.5
       ],
-      "local_terrain_z_m": 11.63,
-      "terrain_true_tri_contact_pairs": 262,
+      "local_terrain_z_m": 11.64,
+      "terrain_true_tri_contact_pairs": 260,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 598,
+      "core_true_tri_contact_pairs": 611,
       "neighbor_aabb_overlaps": 6,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -1721,7 +1721,7 @@
         47.94
       ],
       "local_terrain_z_m": 12.76,
-      "terrain_true_tri_contact_pairs": 427,
+      "terrain_true_tri_contact_pairs": 423,
       "core_aabb_overlaps": 7,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 444,
@@ -1744,7 +1744,7 @@
         53.26
       ],
       "local_terrain_z_m": 17.44,
-      "terrain_true_tri_contact_pairs": 337,
+      "terrain_true_tri_contact_pairs": 335,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 226,
@@ -1770,7 +1770,7 @@
       "terrain_true_tri_contact_pairs": 337,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 396,
+      "core_true_tri_contact_pairs": 349,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -1789,11 +1789,11 @@
         16.54,
         57.1
       ],
-      "local_terrain_z_m": 24.0,
-      "terrain_true_tri_contact_pairs": 246,
+      "local_terrain_z_m": 23.98,
+      "terrain_true_tri_contact_pairs": 250,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 446,
+      "core_true_tri_contact_pairs": 409,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -1881,7 +1881,7 @@
         39.67,
         73.8
       ],
-      "local_terrain_z_m": 18.67,
+      "local_terrain_z_m": 18.68,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
@@ -1904,11 +1904,11 @@
         54.33,
         92.86
       ],
-      "local_terrain_z_m": 24.25,
+      "local_terrain_z_m": 24.26,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 509,
+      "core_true_tri_contact_pairs": 513,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -1928,7 +1928,7 @@
         26.47
       ],
       "local_terrain_z_m": 8.83,
-      "terrain_true_tri_contact_pairs": 257,
+      "terrain_true_tri_contact_pairs": 255,
       "core_aabb_overlaps": 3,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 121,
@@ -1950,7 +1950,7 @@
         74.48,
         106.8
       ],
-      "local_terrain_z_m": 27.42,
+      "local_terrain_z_m": 27.41,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
@@ -1974,10 +1974,10 @@
         66.0
       ],
       "local_terrain_z_m": 26.38,
-      "terrain_true_tri_contact_pairs": 325,
+      "terrain_true_tri_contact_pairs": 317,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 719,
+      "core_true_tri_contact_pairs": 582,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -1996,8 +1996,8 @@
         -0.33,
         20.26
       ],
-      "local_terrain_z_m": 2.89,
-      "terrain_true_tri_contact_pairs": 302,
+      "local_terrain_z_m": 2.88,
+      "terrain_true_tri_contact_pairs": 304,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 286,
@@ -2020,10 +2020,10 @@
         25.58
       ],
       "local_terrain_z_m": 8.34,
-      "terrain_true_tri_contact_pairs": 230,
+      "terrain_true_tri_contact_pairs": 232,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
-      "core_true_tri_contact_pairs": 219,
+      "core_true_tri_contact_pairs": 224,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2042,11 +2042,11 @@
         6.97,
         30.87
       ],
-      "local_terrain_z_m": 11.13,
-      "terrain_true_tri_contact_pairs": 255,
+      "local_terrain_z_m": 11.12,
+      "terrain_true_tri_contact_pairs": 247,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 693,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 683,
       "neighbor_aabb_overlaps": 6,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -2066,10 +2066,10 @@
         19.98
       ],
       "local_terrain_z_m": 14.54,
-      "terrain_true_tri_contact_pairs": 240,
+      "terrain_true_tri_contact_pairs": 234,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 1,
-      "core_true_tri_contact_pairs": 41,
+      "core_true_tri_contact_pairs": 11,
       "neighbor_aabb_overlaps": 6,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -2089,7 +2089,7 @@
         21.47
       ],
       "local_terrain_z_m": 16.69,
-      "terrain_true_tri_contact_pairs": 278,
+      "terrain_true_tri_contact_pairs": 288,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 158,
@@ -2111,8 +2111,8 @@
         12.33,
         35.64
       ],
-      "local_terrain_z_m": 16.25,
-      "terrain_true_tri_contact_pairs": 263,
+      "local_terrain_z_m": 16.26,
+      "terrain_true_tri_contact_pairs": 271,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 131,
@@ -2134,11 +2134,11 @@
         12.96,
         37.95
       ],
-      "local_terrain_z_m": 17.79,
+      "local_terrain_z_m": 17.7,
       "terrain_true_tri_contact_pairs": 243,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 471,
+      "core_true_tri_contact_pairs": 473,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2157,11 +2157,11 @@
         12.6,
         21.65
       ],
-      "local_terrain_z_m": 15.53,
-      "terrain_true_tri_contact_pairs": 172,
+      "local_terrain_z_m": 15.55,
+      "terrain_true_tri_contact_pairs": 173,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 394,
+      "core_true_tri_contact_pairs": 311,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2181,7 +2181,7 @@
         9.55
       ],
       "local_terrain_z_m": 4.95,
-      "terrain_true_tri_contact_pairs": 281,
+      "terrain_true_tri_contact_pairs": 290,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 208,
@@ -2204,10 +2204,10 @@
         17.52
       ],
       "local_terrain_z_m": 12.43,
-      "terrain_true_tri_contact_pairs": 255,
+      "terrain_true_tri_contact_pairs": 253,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 428,
+      "core_true_tri_contact_pairs": 410,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2227,10 +2227,10 @@
         8.92
       ],
       "local_terrain_z_m": 4.99,
-      "terrain_true_tri_contact_pairs": 262,
+      "terrain_true_tri_contact_pairs": 245,
       "core_aabb_overlaps": 2,
-      "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 241,
+      "core_true_tri_contact_count": 1,
+      "core_true_tri_contact_pairs": 233,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2250,7 +2250,7 @@
         11.56
       ],
       "local_terrain_z_m": 7.85,
-      "terrain_true_tri_contact_pairs": 300,
+      "terrain_true_tri_contact_pairs": 299,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 152,
@@ -2273,7 +2273,7 @@
         24.85
       ],
       "local_terrain_z_m": 8.64,
-      "terrain_true_tri_contact_pairs": 279,
+      "terrain_true_tri_contact_pairs": 276,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 272,
@@ -2295,7 +2295,7 @@
         5.42,
         29.32
       ],
-      "local_terrain_z_m": 9.27,
+      "local_terrain_z_m": 9.26,
       "terrain_true_tri_contact_pairs": 294,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
@@ -2318,11 +2318,11 @@
         8.3,
         15.7
       ],
-      "local_terrain_z_m": 11.13,
-      "terrain_true_tri_contact_pairs": 259,
+      "local_terrain_z_m": 11.15,
+      "terrain_true_tri_contact_pairs": 255,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 464,
+      "core_true_tri_contact_pairs": 422,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -2342,7 +2342,7 @@
         35.73
       ],
       "local_terrain_z_m": 16.22,
-      "terrain_true_tri_contact_pairs": 267,
+      "terrain_true_tri_contact_pairs": 259,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 240,
@@ -2365,7 +2365,7 @@
         24.68
       ],
       "local_terrain_z_m": 19.37,
-      "terrain_true_tri_contact_pairs": 183,
+      "terrain_true_tri_contact_pairs": 181,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 0,
       "core_true_tri_contact_pairs": 0,
@@ -2388,10 +2388,10 @@
         42.44
       ],
       "local_terrain_z_m": 21.56,
-      "terrain_true_tri_contact_pairs": 276,
+      "terrain_true_tri_contact_pairs": 272,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 324,
+      "core_true_tri_contact_pairs": 316,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2410,8 +2410,8 @@
         3.73,
         22.3
       ],
-      "local_terrain_z_m": 6.75,
-      "terrain_true_tri_contact_pairs": 285,
+      "local_terrain_z_m": 6.76,
+      "terrain_true_tri_contact_pairs": 284,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 183,
@@ -2437,7 +2437,7 @@
       "terrain_true_tri_contact_pairs": 289,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 400,
+      "core_true_tri_contact_pairs": 385,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2457,7 +2457,7 @@
         12.33
       ],
       "local_terrain_z_m": 6.86,
-      "terrain_true_tri_contact_pairs": 417,
+      "terrain_true_tri_contact_pairs": 416,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 385,
@@ -2480,10 +2480,10 @@
         35.56
       ],
       "local_terrain_z_m": 11.4,
-      "terrain_true_tri_contact_pairs": 305,
+      "terrain_true_tri_contact_pairs": 301,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 672,
+      "core_true_tri_contact_pairs": 634,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2503,10 +2503,10 @@
         17.94
       ],
       "local_terrain_z_m": 12.71,
-      "terrain_true_tri_contact_pairs": 429,
+      "terrain_true_tri_contact_pairs": 425,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 804,
+      "core_true_tri_contact_pairs": 714,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2526,10 +2526,10 @@
         19.31
       ],
       "local_terrain_z_m": 13.94,
-      "terrain_true_tri_contact_pairs": 371,
+      "terrain_true_tri_contact_pairs": 369,
       "core_aabb_overlaps": 6,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 400,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 131,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -2571,8 +2571,8 @@
         13.56,
         23.12
       ],
-      "local_terrain_z_m": 17.14,
-      "terrain_true_tri_contact_pairs": 423,
+      "local_terrain_z_m": 17.15,
+      "terrain_true_tri_contact_pairs": 420,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 202,
@@ -2598,7 +2598,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 364,
+      "core_true_tri_contact_pairs": 359,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2621,7 +2621,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 457,
+      "core_true_tri_contact_pairs": 454,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -2664,7 +2664,7 @@
         13.44
       ],
       "local_terrain_z_m": 7.39,
-      "terrain_true_tri_contact_pairs": 429,
+      "terrain_true_tri_contact_pairs": 417,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 165,
@@ -2687,10 +2687,10 @@
         29.84
       ],
       "local_terrain_z_m": 9.53,
-      "terrain_true_tri_contact_pairs": 281,
+      "terrain_true_tri_contact_pairs": 276,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 615,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 486,
       "neighbor_aabb_overlaps": 8,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -2709,8 +2709,8 @@
         6.79,
         16.26
       ],
-      "local_terrain_z_m": 9.88,
-      "terrain_true_tri_contact_pairs": 390,
+      "local_terrain_z_m": 9.86,
+      "terrain_true_tri_contact_pairs": 385,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
       "core_true_tri_contact_pairs": 675,
@@ -2733,10 +2733,10 @@
         18.25
       ],
       "local_terrain_z_m": 11.79,
-      "terrain_true_tri_contact_pairs": 433,
+      "terrain_true_tri_contact_pairs": 427,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 474,
+      "core_true_tri_contact_pairs": 375,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -2756,7 +2756,7 @@
         18.55
       ],
       "local_terrain_z_m": 14.73,
-      "terrain_true_tri_contact_pairs": 210,
+      "terrain_true_tri_contact_pairs": 203,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 235,
@@ -2779,7 +2779,7 @@
         24.97
       ],
       "local_terrain_z_m": 18.31,
-      "terrain_true_tri_contact_pairs": 379,
+      "terrain_true_tri_contact_pairs": 387,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 44,
@@ -2798,14 +2798,14 @@
       ],
       "max_scale": 2.35,
       "mesh_z_range_m": [
-        59.67,
-        91.85
+        59.66,
+        91.84
       ],
       "local_terrain_z_m": 25.1,
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 390,
+      "core_true_tri_contact_pairs": 391,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2828,7 +2828,7 @@
       "terrain_true_tri_contact_pairs": 0,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 322,
+      "core_true_tri_contact_pairs": 324,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -2871,7 +2871,7 @@
         4.59
       ],
       "local_terrain_z_m": 2.53,
-      "terrain_true_tri_contact_pairs": 200,
+      "terrain_true_tri_contact_pairs": 197,
       "core_aabb_overlaps": 2,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 332,
@@ -2894,7 +2894,7 @@
         7.5
       ],
       "local_terrain_z_m": 3.94,
-      "terrain_true_tri_contact_pairs": 428,
+      "terrain_true_tri_contact_pairs": 417,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 330,
@@ -2917,7 +2917,7 @@
         4.78
       ],
       "local_terrain_z_m": 3.06,
-      "terrain_true_tri_contact_pairs": 422,
+      "terrain_true_tri_contact_pairs": 418,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 194,
@@ -2940,10 +2940,10 @@
         7.78
       ],
       "local_terrain_z_m": 4.16,
-      "terrain_true_tri_contact_pairs": 381,
+      "terrain_true_tri_contact_pairs": 375,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
-      "core_true_tri_contact_pairs": 417,
+      "core_true_tri_contact_pairs": 424,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -2962,11 +2962,11 @@
         6.06,
         9.24
       ],
-      "local_terrain_z_m": 8.12,
-      "terrain_true_tri_contact_pairs": 208,
+      "local_terrain_z_m": 8.04,
+      "terrain_true_tri_contact_pairs": 207,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
-      "core_true_tri_contact_pairs": 325,
+      "core_true_tri_contact_pairs": 317,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -2986,10 +2986,10 @@
         10.99
       ],
       "local_terrain_z_m": 9.16,
-      "terrain_true_tri_contact_pairs": 544,
+      "terrain_true_tri_contact_pairs": 543,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 204,
+      "core_true_tri_contact_pairs": 117,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -3008,11 +3008,11 @@
         8.36,
         14.47
       ],
-      "local_terrain_z_m": 10.77,
-      "terrain_true_tri_contact_pairs": 385,
+      "local_terrain_z_m": 10.76,
+      "terrain_true_tri_contact_pairs": 378,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 3,
-      "core_true_tri_contact_pairs": 582,
+      "core_true_tri_contact_count": 2,
+      "core_true_tri_contact_pairs": 517,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -3031,11 +3031,11 @@
         10.01,
         13.2
       ],
-      "local_terrain_z_m": 11.42,
-      "terrain_true_tri_contact_pairs": 505,
+      "local_terrain_z_m": 11.41,
+      "terrain_true_tri_contact_pairs": 511,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 539,
+      "core_true_tri_contact_pairs": 538,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -3054,7 +3054,7 @@
         11.94,
         15.24
       ],
-      "local_terrain_z_m": 13.67,
+      "local_terrain_z_m": 13.66,
       "terrain_true_tri_contact_pairs": 308,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 0,
@@ -3078,7 +3078,7 @@
         19.57
       ],
       "local_terrain_z_m": 15.2,
-      "terrain_true_tri_contact_pairs": 431,
+      "terrain_true_tri_contact_pairs": 429,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 0,
       "core_true_tri_contact_pairs": 0,
@@ -3101,7 +3101,7 @@
         18.22
       ],
       "local_terrain_z_m": 16.46,
-      "terrain_true_tri_contact_pairs": 371,
+      "terrain_true_tri_contact_pairs": 354,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 11,
@@ -3123,8 +3123,8 @@
         15.72,
         19.02
       ],
-      "local_terrain_z_m": 17.25,
-      "terrain_true_tri_contact_pairs": 433,
+      "local_terrain_z_m": 17.68,
+      "terrain_true_tri_contact_pairs": 429,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 100,
@@ -3146,11 +3146,11 @@
         3.0,
         5.9
       ],
-      "local_terrain_z_m": 4.41,
-      "terrain_true_tri_contact_pairs": 401,
+      "local_terrain_z_m": 4.42,
+      "terrain_true_tri_contact_pairs": 409,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 502,
+      "core_true_tri_contact_count": 1,
+      "core_true_tri_contact_pairs": 452,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -3170,7 +3170,7 @@
         10.48
       ],
       "local_terrain_z_m": 6.27,
-      "terrain_true_tri_contact_pairs": 435,
+      "terrain_true_tri_contact_pairs": 434,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 197,
@@ -3216,7 +3216,7 @@
         9.29
       ],
       "local_terrain_z_m": 7.8,
-      "terrain_true_tri_contact_pairs": 515,
+      "terrain_true_tri_contact_pairs": 509,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 128,
@@ -3238,11 +3238,11 @@
         6.33,
         13.04
       ],
-      "local_terrain_z_m": 8.63,
-      "terrain_true_tri_contact_pairs": 422,
+      "local_terrain_z_m": 8.62,
+      "terrain_true_tri_contact_pairs": 427,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 536,
+      "core_true_tri_contact_pairs": 486,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -3261,8 +3261,8 @@
         7.66,
         10.69
       ],
-      "local_terrain_z_m": 9.44,
-      "terrain_true_tri_contact_pairs": 319,
+      "local_terrain_z_m": 9.25,
+      "terrain_true_tri_contact_pairs": 331,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
       "core_true_tri_contact_pairs": 981,
@@ -3285,7 +3285,7 @@
         13.44
       ],
       "local_terrain_z_m": 9.1,
-      "terrain_true_tri_contact_pairs": 449,
+      "terrain_true_tri_contact_pairs": 445,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 2,
       "core_true_tri_contact_pairs": 524,
@@ -3307,11 +3307,11 @@
         7.27,
         10.15
       ],
-      "local_terrain_z_m": 8.44,
-      "terrain_true_tri_contact_pairs": 515,
+      "local_terrain_z_m": 8.43,
+      "terrain_true_tri_contact_pairs": 517,
       "core_aabb_overlaps": 6,
       "core_true_tri_contact_count": 2,
-      "core_true_tri_contact_pairs": 466,
+      "core_true_tri_contact_pairs": 400,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -3330,8 +3330,8 @@
         9.78,
         12.88
       ],
-      "local_terrain_z_m": 10.91,
-      "terrain_true_tri_contact_pairs": 535,
+      "local_terrain_z_m": 10.92,
+      "terrain_true_tri_contact_pairs": 527,
       "core_aabb_overlaps": 5,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 198,
@@ -3354,7 +3354,7 @@
         18.71
       ],
       "local_terrain_z_m": 13.81,
-      "terrain_true_tri_contact_pairs": 455,
+      "terrain_true_tri_contact_pairs": 458,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 291,
@@ -3376,8 +3376,8 @@
         15.41,
         18.35
       ],
-      "local_terrain_z_m": 16.87,
-      "terrain_true_tri_contact_pairs": 402,
+      "local_terrain_z_m": 16.86,
+      "terrain_true_tri_contact_pairs": 395,
       "core_aabb_overlaps": 4,
       "core_true_tri_contact_count": 1,
       "core_true_tri_contact_pairs": 166,
@@ -3402,8 +3402,8 @@
       "local_terrain_z_m": 19.86,
       "terrain_true_tri_contact_pairs": 494,
       "core_aabb_overlaps": 4,
-      "core_true_tri_contact_count": 1,
-      "core_true_tri_contact_pairs": 92,
+      "core_true_tri_contact_count": 0,
+      "core_true_tri_contact_pairs": 0,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"

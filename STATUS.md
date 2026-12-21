@@ -1,9 +1,9 @@
 # 项目开发状态（STATUS）
 
-> **最后更新**：2026-12-20  
-> **当前开发分支**：`stage-3a2a-canyon-blockout`（基于 3A.1R.1 基线 `8ce3eb81fc2dfb3dedbf226c7ec8381c91b0d22c` 独立创建，未合并）  
+> **最后更新**：2026-12-21  
+> **当前开发分支**：`stage-3a2ar-geology-refinement`（基于 Stage 3A.2A 基线 `894b7d0ab3e66968de708fd55e8bb66dcaa96972` 独立创建，未合并）  
 > **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，样板未获人工验收前禁止推广至后续阶段。  
-> **验收状态**：**阶段 3A.1R.1 已获阶段性有条件通过；现已完成 Stage 3A.2A（高山峡谷空间白模验证）——完成 `A06` 唯一微自交局部清零（6/6 共享岩石资产全闭合 0 自交）、220m 纵深非对称 S 型高山峡谷白模（86 岩石共享实例，0 悬空）、双 A02 局部积雪原版物理回归 PASS 及 12 张全新 1920×1080 中性白模验收图（含 Rev 2 架构重排消除首轮平行岩墙与黑屏问题），推送至 `stage-3a2a-canyon-blockout`。现停驻等待人工空间白模验收，未进入 3A.2B。**
+> **验收状态**：**Stage 3A.2A 人工初评 68/100 未通过（沙盘感/缺少连续山体体积/高倍缩放平滑）。现已完成 Stage 3A.2A-R（山体整体性与峡谷地质结构修复）——建立 9 个分区闭合流形地质核心体（`CANYON_GEOLOGY_CORE` + `BACKGROUND_EXTENSION`）、新增 2 款非破坏性派生复合岩体（`D01`/`D02`，全场景最大缩放压至 `2.85×`）、地面落座式 3 级岩层体系（132 岩石实例 `Floating=0`）、全 17 个资产与核心体零非法自交、13 台验收相机固化入 `.blend`、双 A02 积雪原版物理回归 PASS 及 16 张 1920×1080 中性白模验收图（含核心体单显与同机位新旧对照），推送至 `stage-3a2ar-geology-refinement`。现停驻等待人工美术验收，未进入 3A.2B。**
 
 ---
 
@@ -164,19 +164,30 @@
 
 ---
 
-## 22. Stage 3A.2A 完成情况（高山峡谷空间白模验证 — 分支 `stage-3a2a-canyon-blockout`）
+## 22. Stage 3A.2A 归档（高山峡谷空间白模验证 — Commit `894b7d0a`，人工初评 68/100 未通过）
 
-- **状态**：已完成最小范围 `A06` 局部自交清零（6/6 共享岩石资产 `closed=True, open=0, nm=0, deg=0, incN=0, trueIntra=0`）、220m 纵深非对称 S 弯原创高山峡谷白模（近景 33.15m / 中景 67.60m / 远景 109.32m，86 共享岩石实例 `Floating=0`）、双 A02 局部积雪原版物理回归 PASS（`maxGap=0.0m, floatArea=0.0%, regions=0`）及 12 张全新 1920×1080 中性白模验收图，**停驻等待人工验收**。
-- **公开发布交付物（100% 复用 6 款 CC0 共享网格，全相对路径，`.blend` SHA-256 与审计清单严格一致）**：
-  - `dragonspine_canyon_blockout_v3a2a.blend`（Git LFS 托管，SHA-256：`95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e`）
-  - `build_canyon_v3a2a.py` · `verify_canyon_v3a2a.py` · `render_stage_3a2a.py`
-  - `STAGE_3A2A_REPORT.md` · `CANYON_LAYOUT_MANIFEST.md`
-  - `renders/stage_3a2a/canyon_geometry_audit.json` · `renders/stage_3a2a/snow_physics_audit.json` · `renders/stage_3a2a/render_manifest.json`
-  - 12 张 `1920×1080` 中性白模验收图（鸟瞰、正交俯视、入口/中段/出口人物视角、反向检查、左/右岩壁、远景山脊剪影、岩体连接近景、局部岩雪测试、人物与山体比例）
+- **人工验收结论**：**未通过（68/100）**。保留 220m S 弯布局、86 岩石实例、`A06` 自交清零及双积雪 PASS 成果，但鸟瞰图呈“平坦底板排列巨石”沙盘感、缺连续山体体积与外围延伸、中远景高倍缩放岩石过光滑、`Y=135–165m` 左开口过宽且部分相机未写回 `.blend`。完整保留 `dragonspine_canyon_blockout_v3a2a.blend`（SHA-256：`95567855c3ca...`），切出独立分支 `stage-3a2ar-geology-refinement` 执行 Stage 3A.2A-R 修复。
 
 ---
 
-## 23. 工程保护与停驻声明
+## 23. Stage 3A.2A-R 完成情况（山体整体性与峡谷地质结构修复 — 分支 `stage-3a2ar-geology-refinement`）
 
-- 3A.1R.1、3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留零覆盖。
-- **未合并分支，未强推，未进入 3A.2B、全峡谷积雪、植被或最终材质灯光阶段，停驻等待人工验收。**
+- **状态**：已完成 R1→R4 分阶段建造、全量独立技术审计与 16 张全新 `1920×1080` 中性白模渲染（含核心体单显及同机位/同焦距/同光照新旧对照），**停驻等待人工美术验收**。
+- **核心修复**：
+  1. **9 个分区闭合流形地质核心体**（6 个 `CANYON_GEOLOGY_CORE` + 3 个 `BACKGROUND_EXTENSION`）：消除鸟瞰/俯视沙盘边缘与后景空白，并在峡谷通道内侧退让位于正式扫描岩壁之后；
+  2. **2 款非破坏性派生多岩峰资产**（`ROCK_D01_StratifiedRidgeMass`、`ROCK_D02_FracturedCliffEscarpment`，零覆盖 `A01–A06`）：全场景最大缩放压至 `2.85×`（0 实例 > `3.5×`），彻底消除高倍缩放肥皂块；
+  3. **132 岩石共享实例地面落座与三层咬合**（`Floating = 0`, `TalusUngrounded = 0`，真实邻接三角接触 `157` 对，成功封闭 `Y=135–165m` 左侧缺口，道路实测净宽 `14.19–35.67m`、最大纵坡 `9.46%`）；
+  4. **全量拓扑与原版物理验收**：`A01–A06`、`D01–D02` 及 9 个地质核心体全闭合流形、`0` 非法自交；双 A02 露天积雪回归通过原版 `verify_snow_physics.verify_snow_object`（2/2 PASS，`maxGap=0.0m, floatArea=0.0%, regions=0`）；全部 13 台正式相机固化在 `.blend` 中（13/13 PASS）。
+- **公开发布交付物**：
+  - `dragonspine_canyon_blockout_v3a2ar.blend`（Git LFS 托管，SHA-256：`f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc`）
+  - `build_canyon_v3a2ar.py` · `verify_canyon_v3a2ar.py` · `render_stage_3a2ar.py`
+  - `STAGE_3A2AR_REPORT.md` · `MOUNTAIN_GEOLOGY_MANIFEST.md`
+  - `renders/stage_3a2ar/canyon_geometry_audit.json` · `geology_connection_audit.json` · `snow_physics_audit.json` · `render_manifest.json`
+  - 16 张 `1920×1080` 中性白模验收图（含 `Canyon_Geology_Core_Only.png`、`Stage3A2A_vs_Stage3A2AR_Overview.png`、`Stage3A2A_vs_Stage3A2AR_HumanEye.png`）
+
+---
+
+## 24. 工程保护与停驻声明
+
+- 3A.2A、3A.1R.1、3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留零覆盖。
+- **未合并分支，未强推，未进入 3A.2B、全峡谷积雪、植被或最终材质灯光阶段，停驻等待人工美术验收。**

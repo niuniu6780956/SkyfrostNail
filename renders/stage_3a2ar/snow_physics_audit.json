@@ -1,7 +1,7 @@
 {
   "stage": "3A.2A-R",
   "blend_file": "dragonspine_canyon_blockout_v3a2ar.blend",
-  "blend_sha256": "9022f602bb7650c826c850f39e9ff192f6df8893f4240d36bbc9ddbf14b91ea0",
+  "blend_sha256": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
   "summary": {
     "engine": "unmodified verify_snow_physics.verify_snow_object",
     "verify_snow_physics_sha256": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
@@ -103,7 +103,7 @@
       "self_intersections": 0,
       "bottom_face_count": 1288,
       "total_sample_count": 1288,
-      "total_bottom_area_m2": 10.525,
+      "total_bottom_area_m2": 12.935,
       "embedded_or_contact_area_ratio": 1.0,
       "floating_area_ratio": 0.0,
       "max_hover_gap_m": 0.0,
