@@ -1,7 +1,7 @@
 {
   "stage": "3A.2B.0.2",
   "blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
-  "blend_sha256": "f667430443d47eafc8db9430c94fa92103038f3852534bb967226943afadabe6",
+  "blend_sha256": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
   "shared_rock_meshes_8_topology": {
     "A01": {
       "mesh_name": "ROCK_A01_TiltedFaultWall",
@@ -351,13 +351,13 @@
   "z01_snow_meshes_3_topology": {
     "Z01_SNOW_01_MidTerrace": {
       "mesh_name": "Z01_SNOW_01_MidTerrace",
-      "verts": 570,
-      "faces": 1136,
-      "triangles": 1136,
+      "verts": 468,
+      "faces": 932,
+      "triangles": 932,
       "dims_xyz_m": [
-        8.0,
-        6.857,
-        4.435
+        8.8,
+        4.748,
+        3.828
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -370,13 +370,13 @@
     },
     "Z01_SNOW_02_UpperShelf": {
       "mesh_name": "Z01_SNOW_02_UpperShelf",
-      "verts": 574,
-      "faces": 1148,
-      "triangles": 1148,
+      "verts": 686,
+      "faces": 1368,
+      "triangles": 1368,
       "dims_xyz_m": [
-        8.381,
-        6.857,
-        4.276
+        8.417,
+        6.957,
+        6.127
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -389,13 +389,13 @@
     },
     "Z01_SNOW_03_TransBench": {
       "mesh_name": "Z01_SNOW_03_TransBench",
-      "verts": 546,
-      "faces": 1088,
-      "triangles": 1088,
+      "verts": 526,
+      "faces": 1048,
+      "triangles": 1048,
       "dims_xyz_m": [
-        7.238,
-        6.514,
-        4.569
+        7.435,
+        6.609,
+        2.847
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,

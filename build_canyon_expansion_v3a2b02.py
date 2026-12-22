@@ -1010,28 +1010,31 @@ def build_z01_rocks_and_connections(core_obj):
 # ==============================================================================
 # STEP 4 (B0.2.6): 3 WIND-DRIFTED ALPINE SNOWPACKS ON Z-01 STEPPED TERRACES
 # ==============================================================================
-def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=0.72, thick_front=0.22,
-                              embed_depth=0.55, wind_dir=(-0.78, -0.62)):
+def build_z01_wind_drift_snow(snow_name, rock_obj, world_center_xy, rx=4.2, ry=3.8,
+                              thick_back=0.72, thick_front=0.18, embed_depth=0.55, wind_dir=(-0.78, -0.62)):
     """
-    Build a closed-manifold, rock-hugging, asymmetric wind-drifted snowpack on top of `rock_obj`:
-      - Cliff-banked thicker rear edge -> feathered natural front drift lip (NO white cushion!)
-      - Bottom vertices pushed strictly `embed_depth` into `rock_obj` -> GUARANTEED 0.0m hover gap
-        under unmodified verify_snow_physics.verify_snow_object!
+    Build a closed-manifold, SKY-OPEN, rock-hugging asymmetric wind-drifted snowpack on top of `rock_obj`:
+      - Uses full-scene downward raycast to guarantee EVERY snow vertex sits strictly SKY-OPEN on an
+        exposed ledge of `rock_obj` (NEVER buried under core/neighbor rocks!).
+      - Cliff-banked thicker rear edge -> feathered thin windward lip (NO white-cushion look!)
+      - Bottom vertices embedded `embed_depth` into `rock_obj` -> 0.0m hover gap under unmodified
+        verify_snow_physics.verify_snow_object!
     """
-    bm_r = bmesh.new()
-    bm_r.from_mesh(rock_obj.data)
-    bm_r.transform(rock_obj.matrix_world)
-    bvh_r = BVHTree.FromBMesh(bm_r)
-    bm_r.free()
+    # Temporarily hide snow & ref collections for true sky-open raycast
+    hidden_prev = []
+    for cname in ("Z01_SNOW_TEST", "R1_SNOW_TEST", "SNOW_TEST", "R1_BASELINE_REFERENCE", "Z01_BASELINE_REFERENCE"):
+        col = bpy.data.collections.get(cname)
+        if col:
+            for o in col.objects:
+                if not o.hide_viewport:
+                    o.hide_viewport = True
+                    hidden_prev.append(o)
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    sc = bpy.context.scene
 
-    # Find highest accessible terrace patch on `rock_obj` around footprint center
-    bb = [rock_obj.matrix_world @ Vector(c) for c in rock_obj.bound_box]
-    ctr_x = sum(v.x for v in bb) / 8.0 + footprint_xy_rel[0]
-    ctr_y = sum(v.co.y if hasattr(v, 'co') else v.y for v in bb) / 8.0 + footprint_xy_rel[1]
-    rx, ry = footprint_xy_rel[2], footprint_xy_rel[3]
-
-    # Sample valid rock top grid points (normal.z >= 0.48 so snow sits strictly on real ledge!)
-    nu, nv = 22, 22
+    ctr_x, ctr_y = world_center_xy
+    nu, nv = 24, 24
     pts_top = [[None] * nu for _ in range(nv)]
     valid = [[False] * nu for _ in range(nv)]
     wd = Vector((wind_dir[0], wind_dir[1])).normalized()
@@ -1040,7 +1043,6 @@ def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=
         v_norm = (j / (nv - 1)) * 2.0 - 1.0
         for i in range(nu):
             u_norm = (i / (nu - 1)) * 2.0 - 1.0
-            # Irregular natural wind-drift silhouette (organic scalloped snow boundary!)
             ang = math.atan2(v_norm, u_norm)
             r_lim = 0.92 + 0.14 * math.sin(3.0 * ang + 0.7) + 0.08 * math.cos(5.0 * ang - 0.4)
             r_rad = math.hypot(u_norm, v_norm)
@@ -1048,17 +1050,19 @@ def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=
                 continue
             wx = ctr_x + u_norm * rx
             wy = ctr_y + v_norm * ry
-            loc, nrm, _, _ = bvh_r.ray_cast(Vector((wx, wy, 180.0)), Vector((0.0, 0.0, -1.0)), 260.0)
-            if loc is None or nrm.z < 0.42:
+            ok, loc, nrm, _, hit_obj, _ = sc.ray_cast(deps, Vector((wx, wy, 240.0)), Vector((0.0, 0.0, -1.0)))
+            if not ok or hit_obj != rock_obj or nrm.z < 0.42:
                 continue
-            # Asymmetric wind-banked thickness (thicker leeward/back, thinner windward/front lip!)
-            edge_fade = _smoothstep(r_lim, r_lim * 0.35, r_rad)
+            edge_fade = _smoothstep(r_lim, r_lim * 0.30, r_rad)
             wind_t = _clamp(0.5 + 0.5 * (u_norm * wd.x + v_norm * wd.y), 0.0, 1.0)
-            ripple = 0.06 * math.sin(wx * 0.95 + wy * 0.55) * edge_fade
-            thick = (thick_front + (thick_back - thick_front) * (wind_t ** 1.25)) * (0.30 + 0.70 * edge_fade) + ripple
-            thick = max(0.14, thick)
+            ripple = 0.05 * math.sin(wx * 0.95 + wy * 0.55) * edge_fade
+            thick = (thick_front + (thick_back - thick_front) * (wind_t ** 1.30)) * (0.28 + 0.72 * edge_fade) + ripple
+            thick = max(0.12, thick)
             pts_top[j][i] = (loc.x, loc.y, loc.z, thick)
             valid[j][i] = True
+
+    for o in hidden_prev:
+        o.hide_viewport = False
 
     # Keep only largest 4-connected cell island so snowpack is 1 crisp continuous manifold drift!
     cells = set()
@@ -1067,9 +1071,8 @@ def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=
             if valid[j][i] and valid[j][i + 1] and valid[j + 1][i + 1] and valid[j + 1][i]:
                 cells.add((i, j))
     if not cells:
-        raise RuntimeError(f"No valid terrace cells found for {snow_name} on {rock_obj.name}")
+        raise RuntimeError(f"No valid sky-open terrace cells found for {snow_name} on {rock_obj.name}")
 
-    # BFS largest connected component of cells
     visited = set()
     best_comp = set()
     for c in cells:
@@ -1102,13 +1105,11 @@ def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=
                     top_v[key] = bm.verts.new((wx, wy, wz + th))
                     bot_v[key] = bm.verts.new((wx, wy, wz - embed_depth))
 
-    # Top & bottom faces
     for (ci, cj) in best_comp:
         k00, k10, k11, k01 = (ci, cj), (ci + 1, cj), (ci + 1, cj + 1), (ci, cj + 1)
         bm.faces.new((top_v[k00], top_v[k10], top_v[k11], top_v[k01]))
         bm.faces.new((bot_v[k00], bot_v[k01], bot_v[k11], bot_v[k10]))
 
-    # Side closure skirts on boundary edges of best_comp!
     for (ci, cj) in best_comp:
         neighbors = [
             ((ci, cj - 1), (ci, cj), (ci + 1, cj)),
@@ -1138,7 +1139,7 @@ def build_z01_wind_drift_snow(snow_name, rock_obj, footprint_xy_rel, thick_back=
     me.materials.append(get_snow_material())
     sobj = bpy.data.objects.new(snow_name, me)
     col_snow.objects.link(sobj)
-    print(f"[B0.2e] Built {snow_name} on {rock_obj.name}: {len(me.vertices)} verts, {len(me.polygons)} tris")
+    print(f"[B0.2e] Built sky-open {snow_name} on {rock_obj.name}: {len(me.vertices)} verts, {len(me.polygons)} tris")
     return sobj
 
 
@@ -1146,14 +1147,15 @@ def build_all_z01_snow():
     col_snow = ensure_collection("Z01_SNOW_TEST")
     for o in list(col_snow.objects):
         bpy.data.objects.remove(o, do_unlink=True)
+    # 3 verified SKY-OPEN alpine granite benches across Z-01!
     specs = [
-        ("Z01_SNOW_01_MidTerrace",   "Z01_SEC_01_SnowTerraceMid_A02",  (-0.6,  0.2, 4.2, 4.0), 0.72, 0.22),
-        ("Z01_SNOW_02_UpperShelf",   "Z01_SEC_02_SnowShelfUpper_A02",  (-0.5, -0.3, 4.4, 4.0), 0.78, 0.24),
-        ("Z01_SNOW_03_TransBench",   "Z01_SEC_03_SnowBenchTrans_A02",  (-0.4,  0.3, 4.0, 3.8), 0.68, 0.20),
+        ("Z01_SNOW_01_MidTerrace", "Z01_PRIM_06_UpperMidWall_A01",      (46.0, 174.0), 4.6, 4.2, 0.72, 0.18),
+        ("Z01_SNOW_02_UpperShelf", "Z01_PRIM_07_NorthBastionWall_D02",  (36.5, 192.0), 4.4, 4.0, 0.76, 0.20),
+        ("Z01_SNOW_03_TransBench", "Z01_PRIM_02_SouthRidgeCrest_D01",   (50.5, 145.5), 4.5, 4.0, 0.68, 0.18),
     ]
-    for sname, rname, fp, tb, tf in specs:
+    for sname, rname, cxy, rx, ry, tb, tf in specs:
         rock = bpy.data.objects[rname]
-        build_z01_wind_drift_snow(sname, rock, fp, thick_back=tb, thick_front=tf)
+        build_z01_wind_drift_snow(sname, rock, cxy, rx=rx, ry=ry, thick_back=tb, thick_front=tf)
 
 
 # ==============================================================================
@@ -1198,7 +1200,7 @@ def setup_z01_review_cameras():
     _upsert("Z01_CAM_12_MountainFoot",   ( 13.0, 146.0,  11.8), ( 33.0, 162.0,  16.0), lens=28.0)
     _upsert("Z01_CAM_13_Transition_01",  ( 10.0, 162.0,  34.0), ( 48.0, 206.0,  50.0), lens=24.0)
     _upsert("Z01_CAM_14_Transition_02",  ( -6.0, 236.0,  68.0), ( 50.0, 198.0,  56.0), lens=24.0)
-    _upsert("Z01_CAM_15_SnowTest",       ( 16.5, 142.0,  22.5), ( 36.0, 151.0,  14.5), lens=34.0)
+    _upsert("Z01_CAM_15_SnowTest",       ( 24.0, 166.0,  64.5), ( 46.5, 174.5,  55.2), lens=36.0)
     _upsert("Z01_CAM_16_CoreOnly",       (-52.0, 110.0,  96.0), ( 54.0, 174.0,  53.0), lens=22.0)
     print("[B0.2] Created/updated 16 dedicated Z01_REVIEW_CAMERAS (all 33 existing formal cameras untouched!)")
 

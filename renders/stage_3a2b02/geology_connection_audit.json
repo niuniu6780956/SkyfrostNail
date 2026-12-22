@@ -1,7 +1,7 @@
 {
   "stage": "3A.2B.0.2",
   "blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
-  "blend_sha256": "f667430443d47eafc8db9430c94fa92103038f3852534bb967226943afadabe6",
+  "blend_sha256": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
   "summary": {
     "z01_rock_instances": 26,
     "z01_connection_meshes": 8,
@@ -116,8 +116,8 @@
       {
         "camera": "Z01_CAM_15_SnowTest",
         "type": "PERSP",
-        "lens_mm": 34.0,
-        "min_clearance_m": 13.1,
+        "lens_mm": 36.0,
+        "min_clearance_m": 21.95,
         "status": "PASS"
       },
       {
