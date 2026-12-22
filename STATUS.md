@@ -1,9 +1,9 @@
 # 项目开发状态（STATUS）
 
 > **最后更新**：2026-12-21  
-> **当前开发分支**：`stage-3a2ar1-geology-fusion`（基于 Stage 3A.2A-R 基线 `bc9bbfc90601873098fc90ac55af91ea5e81fd31` 独立创建，未合并）  
+> **当前开发分支**：`stage-3a2ar2-geology-refinement`（基于 Stage 3A.2A-R.1 基线 `48a81e8d5a643ea6badd53e1fa392f4c871f3790` 独立创建，未合并）  
 > **交付规范**：每个子阶段完成后均单独提交并推送 GitHub，局部样板未获人工验收前禁止推广至全峡谷或进入后续阶段。  
-> **验收状态**：**Stage 3A.2A-R 人工初评 77/100 未通过（核心体光滑沙丘感/岩核视觉割裂/出口断层不完整）。现已完成 Stage 3A.2A-R.1（山体表面地质结构精修与融合验证）——严格限定在峡谷出口东翼 `50m × 70m` 局部测试区（`X=[10,80], Y=[204,262]`，区外 139 对象及 14,456 核心外部顶点 100% 零改动），完成 6 组真实高山地质参考分析、分段平面花岗岩解理雕刻核心体（`R1_GEO_Core_ExitEast_Sculpted`, 36,604 面闭合流形）、23 个 `-26°` 统一走向深嵌岩块实例、6 个定制平面护领与定向冲沟倒石堆（全闭合零非法自交）、12 台固化评审相机（12/12 PASS）、未改版原版物理积雪回归（3/3 PASS）及 19 张全新 `1920×1080` 中性白模验收图（含核心体前后单显与同机位新旧对照），按 `R1.1 → R1.2 → R1.3 → R1.4` 可追溯提交并推送至 `stage-3a2ar1-geology-fusion`。现停驻等待人工美术验收，绝未推广至全峡谷或进入 3A.2B。**
+> **验收状态**：**Stage 3A.2A-R.1 人工初评 80/100 未通过。现已完成 Stage 3A.2A-R.2（局部山体地质结构精修与融合验证）——严格限定在东部峡谷出口 `50m × 70m` 测试区（区外 154 对象、8 款共享岩源网格、25 台正式相机及全部历史基线 SHA-256 100% 零改动），完成 R2.1 缺陷定位图（`GEOLOGY_DEFECT_MAP_V3A2AR2.md`）、360° 实心接地陡壁各向同性 3D 法向解理基体（`73,462` 面全闭合零非法自交，消除两侧光滑斜坡、浮空薄壳与东脊网格阶梯）、23 岩块融合与 6 楔形护领/块面倒石堆重构（零悬空、零露底、零扩充岩石数）、风积雪层重塑（未改版 `verify_snow_physics` 3/3 PASS）、全 11 项独立工程审计 PASS 及 21 张全新 `1920×1080` 中性白模验收图（含 7 组真实 R1 vs R2 同机位对照与无遮挡 360° 基体/测试区视图）。状态：Stage 3A.2A-R.2 开发完成，等待人工美术验收。**
 
 ---
 
@@ -176,25 +176,30 @@
 
 ---
 
-## 24. Stage 3A.2A-R.1 完成情况（山体表面地质结构精修与融合验证 — 分支 `stage-3a2ar1-geology-fusion`）
+## 24. Stage 3A.2A-R.1 归档（山体表面地质结构精修与融合验证 — Commit `48a81e8d`，人工初评 80/100 未通过）
 
-- **状态**：已完成 `R1.1 → R1.2 → R1.3 → R1.4` 全部局部样板建设、15 项独立技术审计与 19 张全新 `1920×1080` 中性白模验收图（并逐张完成目视检查），**停驻等待人工美术验收**。
-- **测试区范围（严守局部边界，区外 100% 零改动）**：峡谷出口东翼典型问题区 `X=[+10, +80]m, Y=[204, 262]m, Z=[12.5, 103.5]m`（区外 139 个活跃对象与 14,456 个跨区核心外部顶点零改动）。
-- **核心成果**：
-  1. **真实高山地质参考分析**：建立 `GEOLOGY_REFERENCE_ANALYSIS_V3A2AR1.md`（6 组公开合法阿尔卑斯/优胜美地花岗岩参考与三维几何转译规范）；
-  2. **分段平面多面体花岗岩解理核心体**：`R1_GEO_Core_ExitEast_Sculpted`（`36,604` 面闭合流形，`open=0, nm=0, deg=0, incN=0, illegalIntra=0`），以 42 个沿 `-26°` 走向定向倾斜线性平面和双斜切冲沟彻底消除光滑沙丘感；
-  3. **扫描岩石与核心体三级深度融合**：`R1_PRIMARY_STRATA`（7 件）、`R1_SECONDARY_FRACTURES`（8 件）、`R1_CONNECTION_GEOMETRY`（4 平面花岗岩护领 + 2 定向冲沟倒石堆锥，6/6 全闭合流形零自交）、`R1_TALUS_TRANSITION`（8 件重力分选顺坡落座碎岩），23 实例零悬空、真实跨对象嵌入 `46,599` 三角对、邻接 AABB `69` 对过滤后真实接触 `41` 对、单网格非法自交 **`0`**；
-  4. **原版物理与全量固化验收**：未改版 `verify_snow_physics.verify_snow_object` 复测 **`3/3 PASS`**（含新测试区 `R1_SNOW_ExitTerrace`，`maxGap=0.0m, floatArea=0.0%, regions=0`）；12 台评审相机全部固化保存于 `.blend`（`12/12 PASS`）。
-- **公开发布交付物**：
-  - `dragonspine_geology_fusion_v3a2ar1.blend`（Git LFS 托管，SHA-256：`746ba8b1f8c0438925c935fb49e644a829a302d984ca2dc48b5fdc706ff15471`）
-  - `build_geology_fusion_v3a2ar1.py` · `verify_geology_fusion_v3a2ar1.py` · `render_stage_3a2ar1.py`
-  - `GEOLOGY_REFERENCE_ANALYSIS_V3A2AR1.md` · `GEOLOGY_FUSION_MANIFEST.md` · `STAGE_3A2AR1_REPORT.md`
-  - `renders/stage_3a2ar1/geology_topology_audit.json` · `geology_connection_audit.json` · `snow_physics_audit.json` · `render_manifest.json`
-  - 19 张全新 `1920×1080` 中性白模验收图（含 `GeologyCore_Before/After/Only_Final.png`、`Before_After_Overview.png`、`Before_After_HumanEye.png`、`TestRegion_In_Full_Canyon_Context.png`）
+- **人工验收结论**：**未通过（80/100，目标 ≥ 85 分）**。初步建立独立地质基体、局部岩体连接与 3 处物理通过积雪，但仍存在局部岩核黑色空隙与贴附感、基体两侧光滑斜坡、东山脊网格阶梯、背面被遮挡及雪层白色软垫观感。完整保留 `dragonspine_geology_fusion_v3a2ar1.blend`（SHA-256：`746ba8b1f8c0...`），切出独立分支 `stage-3a2ar2-geology-refinement` 执行 Stage 3A.2A-R.2 精修。
 
 ---
 
-## 25. 工程保护与停驻声明
+## 25. Stage 3A.2A-R.2 完成情况（局部山体地质结构精修与融合验证 — 分支 `stage-3a2ar2-geology-refinement`）
 
-- 3A.2A-R、3A.2A、3A.1R.1、3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8）、冻结寒天之钉主体与原版 `verify_snow_physics.py` 源码均完整保留零覆盖。
-- **未合并分支，未强推，未将局部方法擅自推广至全峡谷，未进入 3A.2B、全峡谷积雪、植被或最终材质灯光阶段，停驻等待人工美术验收。**
+- **状态**：**Stage 3A.2A-R.2 开发完成，等待人工美术验收。**
+- **核心成果**：
+  1. **R2.1 缺陷逐项定位**：输出 7 张无遮挡诊断图、`r1_objects_inventory.json` 与 `GEOLOGY_DEFECT_MAP_V3A2AR2.md`（精确定位 `D-01` 至 `D-09`）；
+  2. **R2.3/R2.4 基体全翼精修与山脊去阶梯**：重构 `R1_GEO_Core_ExitEast_Sculpted`（`73,462` 三角面全闭合零非法自交），实心接地 + `48°–55°` 自然冰川后壁 + 陡壁各向同性细分 + 真实 3D 法向定向 `F2-F1` 花岗岩解理，彻底消除两侧光滑坡面、浮空薄壳与东脊网格阶梯；
+  3. **R2.2/R2.5 岩核融合与山脚过渡**：零扩充岩石数（`23` 实例 + `6` 连接体），优化旋转朝向露锋利断面并加深嵌入，重构 4 个不露底楔形地质托座桥与 2 个块面冲沟倒石堆扇（`floating=0`，`talus_ungrounded=0`，真实嵌入 `32,871` 三角对）；
+  4. **R2.6 风积雪重塑与 11 项全量审计**：重塑 `R1_SNOW_ExitTerrace` 为背崖厚、前缘薄羽化风积雪层，未改版 `verify_snow_physics` **3/3 PASS**；区外 `154` 对象、8 款共享岩源网格、`25` 台正式相机与 `6` 份历史基线 SHA-256 **100% 零改动**；
+  5. **21 张全新 `1920×1080` 中性白模验收图**：含 7 组真实 R1 vs R2 同机位对照与无遮挡 360° 独立基体/测试区视图。
+- **公开发布交付物**：
+  - `dragonspine_geology_refinement_v3a2ar2.blend`（Git LFS 托管，SHA-256：`f2dcc078dfada32f71055b24459e2819992c27d52858f1e4bb3b2ac5ad073698`）
+  - `build_geology_refinement_v3a2ar2.py` · `verify_geology_refinement_v3a2ar2.py` · `render_stage_3a2ar2.py`
+  - `GEOLOGY_DEFECT_MAP_V3A2AR2.md` · `GEOLOGY_REFINEMENT_MANIFEST.md` · `STAGE_3A2AR2_REPORT.md`
+  - `renders/stage_3a2ar2/` 下全部 21 张 `1920×1080` 验收图、7 张 R2.1 诊断图及 5 份实测审计/渲染清单 JSON
+
+---
+
+## 26. 工程保护与停驻声明
+
+- 3A.2A-R.1、3A.2A-R、3A.2A、3A.1R.1、3A.1R、3A.1、3A、2F 及全部历史工程（V5–V8）、冻结寒天之钉主体、8 款共享岩源网格、25 台既有正式相机与原版 `verify_snow_physics.py` 源码均完整保留零覆盖。
+- **未合并分支，未强推，未将本阶段方案推广至全峡谷，未进入下一阶段。状态：Stage 3A.2A-R.2 开发完成，等待人工美术验收。**
