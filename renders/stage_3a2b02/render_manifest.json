@@ -1,0 +1,173 @@
+{
+  "stage": "3A.2B.0.2",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
+  "blend_sha256": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
+  "before_b01_blend_file": "dragonspine_geology_finalized_v3a2b01.blend",
+  "before_b01_blend_sha256": "d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5",
+  "generated_utc": "2026-12-22T17:31:25Z",
+  "render_engine": "CYCLES (CPU, OpenImageDenoise, AgX - Medium High Contrast, exposure=-0.05)",
+  "total_render_wall_sec": 1461.8,
+  "all_before_panels_from_actual_b01_blend": true,
+  "required_20_renders": [
+    "Canyon_Region_Map.png",
+    "Expansion_Baseline_Clay.png",
+    "Expansion_CoreOnly.png",
+    "Expansion_Final_Overview.png",
+    "Expansion_Final_Front.png",
+    "Expansion_Final_Back.png",
+    "Expansion_Final_Left.png",
+    "Expansion_Final_Right.png",
+    "Expansion_Final_Top.png",
+    "Expansion_HumanEye_01.png",
+    "Expansion_HumanEye_02.png",
+    "Expansion_Ridge_Silhouette.png",
+    "Expansion_FaultStrata_Closeup.png",
+    "Expansion_RockCore_Connection.png",
+    "Expansion_MountainFoot.png",
+    "Old_New_Region_Transition_01.png",
+    "Old_New_Region_Transition_02.png",
+    "Canyon_Before_After_Overview.png",
+    "Canyon_Before_After_HumanEye.png",
+    "Expansion_SnowRock_Test.png"
+  ],
+  "all_20_present": true,
+  "per_view_parameters": {
+    "Canyon_Region_Map.png": {
+      "camera": "CAM_02_TopView (annotated Z-00..Z-06)",
+      "resolution": "1920x1080",
+      "samples": 16,
+      "render_sec": 41.7
+    },
+    "Expansion_CoreOnly.png": {
+      "camera": "Z01_CAM_16_CoreOnly",
+      "mode": "core_only",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 19.2
+    },
+    "Expansion_Final_Overview.png": {
+      "camera": "Z01_CAM_01_Overview",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 67.6
+    },
+    "Expansion_Final_Front.png": {
+      "camera": "Z01_CAM_02_Front",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 47.6
+    },
+    "Expansion_Final_Back.png": {
+      "camera": "Z01_CAM_03_Back",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 39.4
+    },
+    "Expansion_Final_Left.png": {
+      "camera": "Z01_CAM_04_Left_South",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 35.1
+    },
+    "Expansion_Final_Right.png": {
+      "camera": "Z01_CAM_05_Right_North",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 38.5
+    },
+    "Expansion_Final_Top.png": {
+      "camera": "Z01_CAM_06_Top",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 72.0
+    },
+    "Expansion_HumanEye_01.png": {
+      "camera": "Z01_CAM_07_HumanEye_01",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 94.4
+    },
+    "Expansion_HumanEye_02.png": {
+      "camera": "Z01_CAM_08_HumanEye_02",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 98.3
+    },
+    "Expansion_Ridge_Silhouette.png": {
+      "camera": "Z01_CAM_09_RidgeSilh",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 63.6
+    },
+    "Expansion_FaultStrata_Closeup.png": {
+      "camera": "Z01_CAM_10_FaultCloseup",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 104.0
+    },
+    "Expansion_RockCore_Connection.png": {
+      "camera": "Z01_CAM_11_RockConn",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 103.9
+    },
+    "Expansion_MountainFoot.png": {
+      "camera": "Z01_CAM_12_MountainFoot",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 114.0
+    },
+    "Old_New_Region_Transition_01.png": {
+      "camera": "Z01_CAM_13_Transition_01",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 102.4
+    },
+    "Old_New_Region_Transition_02.png": {
+      "camera": "Z01_CAM_14_Transition_02",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 100.4
+    },
+    "Expansion_SnowRock_Test.png": {
+      "camera": "Z01_CAM_15_SnowTest (Left: Z01_SNOW_01 on UpperMidWall) + Z01_SNOW_02 on NorthBastionWall (Right)",
+      "mode": "full_snow",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 22,
+      "render_sec": 95.4
+    },
+    "Canyon_Before_After_Overview.png": {
+      "camera": "Z01_CAM_01_Overview",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 18,
+      "render_sec": 51.4
+    },
+    "Canyon_Before_After_HumanEye.png": {
+      "camera": "Z01_CAM_07_HumanEye_01",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 18,
+      "render_sec": 72.9
+    },
+    "Expansion_Baseline_Clay.png": {
+      "camera": "Z01_CAM_01_Overview coords on untouched B0.1 blend",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 68.9
+    }
+  }
+}
