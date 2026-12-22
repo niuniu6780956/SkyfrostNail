@@ -1,0 +1,80 @@
+{
+  "stage": "3A.2B.0-B0.1",
+  "blend_file": "dragonspine_geology_finalized_v3a2b01.blend",
+  "blend_sha256": "d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5",
+  "before_r2_blend_file": "dragonspine_geology_refinement_v3a2ar2.blend",
+  "before_r2_blend_sha256": "f2dcc078dfada32f71055b24459e2819992c27d52858f1e4bb3b2ac5ad073698",
+  "generated_utc": "2026-12-22T08:34:03Z",
+  "render_engine": "CYCLES (CPU, OpenImageDenoise, AgX - Medium High Contrast, exposure=-0.05)",
+  "total_render_wall_sec": 978.9,
+  "all_before_panels_from_actual_r2_blend": true,
+  "b01_required_renders": [
+    "R2_vs_B01_HumanEye.png",
+    "R2_vs_B01_CoreOnly.png",
+    "R2_vs_B01_RidgeSilhouette.png",
+    "R2_vs_B01_RockConnection.png",
+    "B01_MountainFoot.png",
+    "B01_Core_MultiView.png",
+    "B01_Overview.png",
+    "B01_SnowRock_Closeup.png"
+  ],
+  "b02_readonly_planning_renders": [
+    "Canyon_Region_Map_Plan.png"
+  ],
+  "per_view_parameters": {
+    "B01_MountainFoot.png": {
+      "camera": "R1_CAM_11_FootTransition",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 133.8
+    },
+    "B01_Overview.png": {
+      "camera": "R1_CAM_01_Overview",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 97.4
+    },
+    "B01_SnowRock_Closeup.png": {
+      "camera": "R1_CAM_12_SnowTest",
+      "resolution": "1920x1080",
+      "samples": 26,
+      "render_sec": 214.7
+    },
+    "B01_Core_MultiView.png": {
+      "camera": "R2_CAM_Core_Front/Back/Left/Right (2x2 unobstructed)",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 48.0
+    },
+    "R2_vs_B01_HumanEye.png": {
+      "camera": "R1_CAM_06_HumanEye",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 20,
+      "render_sec": 109.2
+    },
+    "R2_vs_B01_CoreOnly.png": {
+      "camera": "R2_CAM_Core_Oblique",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 18,
+      "render_sec": 39.9
+    },
+    "R2_vs_B01_RidgeSilhouette.png": {
+      "camera": "R1_CAM_10_RidgeSilhouette",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 20,
+      "render_sec": 97.6
+    },
+    "R2_vs_B01_RockConnection.png": {
+      "camera": "R1_CAM_07_ConnCloseup01",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 22,
+      "render_sec": 173.8
+    },
+    "Canyon_Region_Map_Plan.png": {
+      "camera": "CAM_02_TopView (read-only B0.2 canyon spatial planning map with projected Z-00..Z-06 boundaries)",
+      "resolution": "1920x1080",
+      "samples": 16,
+      "render_sec": 57.8
+    }
+  }
+}

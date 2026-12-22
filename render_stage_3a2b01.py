@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 import numpy as np
 import bpy
 from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -43,6 +44,7 @@ def parse_args():
     p.add_argument("--blend", default=os.path.join(REPO_ROOT, "dragonspine_geology_finalized_v3a2b01.blend"))
     p.add_argument("--r2_blend", default=os.path.join(REPO_ROOT, "dragonspine_geology_refinement_v3a2ar2.blend"))
     p.add_argument("--out_dir", default=os.path.join(REPO_ROOT, "renders", "stage_3a2b01"))
+    p.add_argument("--only-plan-map", action="store_true")
     return p.parse_args(argv)
 
 
@@ -180,6 +182,152 @@ def stitch_quad_1920x1080(tl_path, tr_path, bl_path, br_path, out_path):
     print(f"[STITCHED 2x2] {os.path.basename(out_path)} (1920x1080)")
 
 
+# Compact 5x7 uppercase/digit/symbol bitmap font (row 0 = top, row 6 = bottom)
+_FONT_5X7 = {
+    'A': ["01110","10001","10001","11111","10001","10001","10001"],
+    'B': ["11110","10001","10001","11110","10001","10001","11110"],
+    'C': ["01110","10001","10000","10000","10000","10001","01110"],
+    'D': ["11100","10010","10001","10001","10001","10010","11100"],
+    'E': ["11111","10000","10000","11110","10000","10000","11111"],
+    'F': ["11111","10000","10000","11110","10000","10000","10000"],
+    'G': ["01110","10001","10000","10111","10001","10001","01110"],
+    'H': ["10001","10001","10001","11111","10001","10001","10001"],
+    'I': ["01110","00100","00100","00100","00100","00100","01110"],
+    'K': ["10001","10010","10100","11000","10100","10010","10001"],
+    'L': ["10000","10000","10000","10000","10000","10000","11111"],
+    'M': ["10001","11011","10101","10101","10001","10001","10001"],
+    'N': ["10001","11001","10101","10011","10001","10001","10001"],
+    'O': ["01110","10001","10001","10001","10001","10001","01110"],
+    'P': ["11110","10001","10001","11110","10000","10000","10000"],
+    'R': ["11110","10001","10001","11110","10100","10010","10001"],
+    'S': ["01111","10000","10000","01110","00001","00001","11110"],
+    'T': ["11111","00100","00100","00100","00100","00100","00100"],
+    'U': ["10001","10001","10001","10001","10001","10001","01110"],
+    'V': ["10001","10001","10001","10001","10001","01010","00100"],
+    'W': ["10001","10001","10001","10101","10101","11011","10001"],
+    'X': ["10001","10001","01010","00100","01010","10001","10001"],
+    'Y': ["10001","10001","01010","00100","00100","00100","00100"],
+    'Z': ["11111","00001","00010","00100","01000","10000","11111"],
+    '0': ["01110","10011","10101","10101","11001","10001","01110"],
+    '1': ["00100","01100","00100","00100","00100","00100","01110"],
+    '2': ["01110","10001","00001","00110","01000","10000","11111"],
+    '3': ["11110","00001","00001","01110","00001","00001","11110"],
+    '4': ["00010","00110","01010","10010","11111","00010","00010"],
+    '5': ["11111","10000","11110","00001","00001","10001","01110"],
+    '6': ["01110","10000","11110","10001","10001","10001","01110"],
+    '7': ["11111","00001","00010","00100","01000","01000","01000"],
+    '8': ["01110","10001","10001","01110","10001","10001","01110"],
+    '9': ["01110","10001","10001","01111","00001","00001","01110"],
+    '-': ["00000","00000","00000","11111","00000","00000","00000"],
+    '.': ["00000","00000","00000","00000","00000","01100","01100"],
+    ':': ["00000","00100","00100","00000","00100","00100","00000"],
+    '/': ["00001","00010","00010","00100","01000","01000","10000"],
+    '(': ["00010","00100","01000","01000","01000","00100","00010"],
+    ')': ["01000","00100","00010","00010","00010","00100","01000"],
+    '+': ["00000","00100","00100","11111","00100","00100","00000"],
+    ' ': ["00000","00000","00000","00000","00000","00000","00000"],
+}
+
+
+def _draw_line(arr, x0, y0, x1, y1, rgb, thickness=2):
+    h, w, _ = arr.shape
+    steps = max(abs(x1 - x0), abs(y1 - y0), 1)
+    xs = np.linspace(x0, x1, steps + 1).astype(int)
+    ys = np.linspace(y0, y1, steps + 1).astype(int)
+    r = max(1, thickness // 2)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            xx = np.clip(xs + dx, 0, w - 1)
+            yy = np.clip(ys + dy, 0, h - 1)
+            arr[yy, xx, 0:3] = rgb
+
+
+def _draw_badge(arr, cx, cy, text, accent_rgb, scale=2):
+    """Draw a dark translucent pill with crisp bitmap text (arr is bottom-up)."""
+    h, w, _ = arr.shape
+    text = text.upper()
+    tw = len(text) * 6 * scale - scale
+    th = 7 * scale
+    pad_x, pad_y = 8, 6
+    x0 = int(np.clip(cx - tw // 2 - pad_x, 4, w - tw - 2 * pad_x - 4))
+    y0 = int(np.clip(cy - th // 2 - pad_y, 4, h - th - 2 * pad_y - 4))
+    x1 = min(w - 1, x0 + tw + 2 * pad_x)
+    y1 = min(h - 1, y0 + th + 2 * pad_y)
+    # Dark translucent background + crisp colored border
+    arr[y0:y1, x0:x1, 0:3] = arr[y0:y1, x0:x1, 0:3] * 0.28 + np.array([0.05, 0.06, 0.08], dtype=np.float32) * 0.72
+    arr[y0:y0 + 2, x0:x1, 0:3] = accent_rgb
+    arr[y1 - 2:y1, x0:x1, 0:3] = accent_rgb
+    arr[y0:y1, x0:x0 + 2, 0:3] = accent_rgb
+    arr[y0:y1, x1 - 2:x1, 0:3] = accent_rgb
+    # Draw glyph pixels (row 0 = top -> higher y in bottom-up buffer)
+    tx = x0 + pad_x
+    ty_top = y1 - pad_y - 1
+    for ch in text:
+        glyph = _FONT_5X7.get(ch, _FONT_5X7[' '])
+        for gr, row_str in enumerate(glyph):
+            for gc, bit in enumerate(row_str):
+                if bit == '1':
+                    px = tx + gc * scale
+                    py = ty_top - gr * scale
+                    arr[py - scale + 1:py + 1, px:px + scale, 0:3] = 0.96
+        tx += 6 * scale
+
+
+def annotate_plan_map(cam_obj, raw_path, out_path):
+    """Project exact world-space B0.2 zone boundaries onto the read-only CAM_02_TopView clay render."""
+    scene = bpy.context.scene
+    im = bpy.data.images.load(raw_path)
+    w, h = im.size[0], im.size[1]
+    arr = np.array(im.pixels[:], dtype=np.float32).reshape((h, w, 4))
+    bpy.data.images.remove(im)
+
+    def proj(x, y, z=45.0):
+        co = world_to_camera_view(scene, cam_obj, Vector((x, y, z)))
+        return int(round(co.x * w)), int(round(co.y * h))
+
+    zones = [
+        ("Z-00 B0.1 DONE (EXIT EAST)",   (10.0, 204.0, 80.0, 262.0),   55.0, (0.18, 0.86, 0.42), 4, None),
+        ("Z-01 B0.2 NEXT (EAST MG)",     (12.0, 124.0, 92.0, 208.0),   45.0, (0.98, 0.62, 0.12), 4, None),
+        ("Z-02 WEST MG (OPPOSITE)",      (-95.0, 115.0, -10.0, 255.0), 45.0, (0.30, 0.72, 0.98), 3, None),
+        ("Z-03 ENTRY WALLS (FG)",        (-85.0, 15.0, 85.0, 124.0),   30.0, (0.72, 0.62, 0.95), 3, None),
+        ("Z-04 BACK PEAKS (BG RIDGE)",   (-175.0, 262.0, 175.0, 420.0),75.0, (0.92, 0.36, 0.42), 3, (-95.0, 290.0)),
+        ("Z-06 ROAD CORRIDOR (FROZEN)",  (-14.0, 10.0, 16.0, 255.0),   18.0, (0.95, 0.92, 0.25), 2, None),
+    ]
+    for label, (x0, y0, x1, y1), z, col, thick, label_xy in zones:
+        p0 = proj(x0, y0, z)
+        p1 = proj(x1, y0, z)
+        p2 = proj(x1, y1, z)
+        p3 = proj(x0, y1, z)
+        rgb = np.array(col, dtype=np.float32)
+        _draw_line(arr, p0[0], p0[1], p1[0], p1[1], rgb, thick)
+        _draw_line(arr, p1[0], p1[1], p2[0], p2[1], rgb, thick)
+        _draw_line(arr, p2[0], p2[1], p3[0], p3[1], rgb, thick)
+        _draw_line(arr, p3[0], p3[1], p0[0], p0[1], rgb, thick)
+        lx, ly = label_xy if label_xy is not None else (0.5 * (x0 + x1), 0.5 * (y0 + y1))
+        pc = proj(lx, ly, z)
+        _draw_badge(arr, pc[0], pc[1], label, rgb, scale=2)
+
+    # Mark frozen landmark vista point (-2.0, 325.0, 82.0)
+    lm_pt = proj(-2.0, 325.0, 82.0)
+    lm_col = np.array([0.25, 0.95, 0.95], dtype=np.float32)
+    _draw_line(arr, lm_pt[0] - 14, lm_pt[1], lm_pt[0] + 14, lm_pt[1], lm_col, 3)
+    _draw_line(arr, lm_pt[0], lm_pt[1] - 14, lm_pt[0], lm_pt[1] + 14, lm_col, 3)
+    _draw_badge(arr, lm_pt[0], lm_pt[1] - 28, "FROZEN LANDMARK (-2, 325)", lm_col, scale=2)
+
+    # Top title banner
+    _draw_badge(arr, w // 2, h - 26,
+                "STAGE 3A.2B.0 READ-ONLY CANYON REGION PLAN (B0.2 PENDING B0.1 APPROVAL)",
+                np.array([0.92, 0.92, 0.92], dtype=np.float32), scale=2)
+
+    out_img = bpy.data.images.new(os.path.basename(out_path), width=w, height=h, alpha=False)
+    out_img.pixels = np.clip(arr, 0.0, 1.0).ravel().tolist()
+    out_img.filepath_raw = out_path
+    out_img.file_format = 'PNG'
+    out_img.save()
+    bpy.data.images.remove(out_img)
+    print(f"[ANNOTATED PLAN MAP] {os.path.basename(out_path)} (1920x1080)")
+
+
 def main():
     t_start = time.time()
     args = parse_args()
@@ -202,6 +350,27 @@ def main():
     # PASS 1: Open ACTUAL FINALIZED B0.1 .blend -> Standalone + Right panels + Quad Core + Read-only Plan Map
     # ------------------------------------------------------------------
     bpy.ops.wm.open_mainfile(filepath=args.blend)
+
+    if args.only_plan_map:
+        apply_vis_mode("final", show_landmark=True)
+        cam_top = bpy.data.objects["CAM_02_TopView"]
+        raw_map = os.path.join(tmp_dir, "raw_plan_map.png")
+        dt_map = render_cam(cam_top, raw_map, 1920, 1080, samples=16)
+        annotate_plan_map(cam_top, raw_map, os.path.join(args.out_dir, "Canyon_Region_Map_Plan.png"))
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+        mpath = os.path.join(args.out_dir, "render_manifest.json")
+        if os.path.exists(mpath):
+            with open(mpath, "r", encoding="utf-8") as f:
+                manifest = json.load(f)
+            manifest.setdefault("per_view_parameters", {})["Canyon_Region_Map_Plan.png"] = {
+                "camera": "CAM_02_TopView (read-only B0.2 canyon spatial planning map with projected Z-00..Z-06 boundaries)",
+                "resolution": "1920x1080", "samples": 16, "render_sec": dt_map,
+            }
+            manifest["total_render_wall_sec"] = round(manifest.get("total_render_wall_sec", 0.0) + dt_map, 1)
+            with open(mpath, "w", encoding="utf-8") as f:
+                json.dump(manifest, f, indent=2, ensure_ascii=False)
+        print(f"=== PLAN MAP COMPLETE ({dt_map}s) ===")
+        return
 
     standalone = [
         ("R1_CAM_11_FootTransition", "B01_MountainFoot.png",     "final",      22, False),
@@ -234,13 +403,15 @@ def main():
         "resolution": "1920x1080", "samples": 18, "render_sec": round(q_dt, 1),
     }
 
-    # Read-only B0.2 Spatial Planning Top-Down Map (pure neutral clay overhead orthographic!)
+    # Read-only B0.2 Spatial Planning Top-Down Map (pure neutral clay overhead + exact world-projected zone overlay)
     apply_vis_mode("final", show_landmark=True)
-    cam_top = bpy.data.objects.get("CAM_02_Top")
+    cam_top = bpy.data.objects.get("CAM_02_TopView")
     if cam_top is not None:
-        dt_map = render_cam(cam_top, os.path.join(args.out_dir, "Canyon_Region_Map_Plan.png"), 1920, 1080, samples=16)
+        raw_map = os.path.join(tmp_dir, "raw_plan_map.png")
+        dt_map = render_cam(cam_top, raw_map, 1920, 1080, samples=16)
+        annotate_plan_map(cam_top, raw_map, os.path.join(args.out_dir, "Canyon_Region_Map_Plan.png"))
         shot_meta["Canyon_Region_Map_Plan.png"] = {
-            "camera": "CAM_02_Top (read-only B0.2 canyon spatial planning map)",
+            "camera": "CAM_02_TopView (read-only B0.2 canyon spatial planning map with projected Z-00..Z-06 boundaries)",
             "resolution": "1920x1080", "samples": 16, "render_sec": dt_map,
         }
 
