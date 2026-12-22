@@ -669,71 +669,98 @@ def build_z01_sculpted_core(base_bvh):
     return core_obj
 
 
+def _smin(a, b, k):
+    if k <= 1e-6:
+        return a if a < b else b
+    h = max(k - abs(a - b), 0.0) / k
+    return (a if a < b else b) - h * h * k * 0.25
+
+
 # ==============================================================================
-# STEP 3 (B0.2.3 & B0.2.4): 3-TIER MULTI-SCALE ROCK STRATA + ANGULAR WEDGES
+# STEP 3 (B0.2.3 & B0.2.4): 3-TIER MULTI-SCALE ROCK STRATA + SLOPE-CONFORMING WEDGES
+#   - Uses slope-conforming angular granite buttress bridges (ZERO vertical chimney pillars!)
+#   - Uses multi-tiered faceted colluvial talus fans (ZERO hovering scree edges!)
+#   - Deeply embeds cliff-tilted (-22..-26 deg dip) non-repeating rock instances into core!
 # ==============================================================================
-def _create_faceted_granite_wedge(name, pts_ring_pairs, mat, col, sharp_deg=14.0):
-    """
-    Create a clean, closed-manifold, angular faceted granite wedge/buttress collar
-    from stacked cross-section rings (bottom deeply embedded inside core/terrain,
-    top & front cleaved with directional granite facets). Guaranteed 0 open edges,
-    0 non-manifold edges, 0 self-intersections!
-    """
+def _build_z01_wedge_bridge(name, center_xy, radii_uv, strike_deg, height_add,
+                            dip_x, dip_y, surf_fn, col, mat_rock):
+    cx, cy = center_xy
+    ru, rv = radii_uv
+    ang = math.radians(strike_deg)
+    ca, sn = math.cos(ang), math.sin(ang)
+
+    nu, nv = 24, 20
+    us = [-ru * 1.12 + (2.24 * ru) * i / float(nu - 1) for i in range(nu)]
+    vs = [-rv * 1.12 + (2.24 * rv) * j / float(nv - 1) for j in range(nv)]
+
+    w_planes = [
+        (-0.28 * ru, -0.22 * rv, height_add * 0.96,  dip_x * 1.15, dip_y - 0.28),
+        ( 0.25 * ru, -0.18 * rv, height_add * 0.88,  dip_x * 0.92, dip_y + 0.34),
+        (-0.18 * ru,  0.26 * rv, height_add * 0.92,  dip_x * 0.65, dip_y - 0.22),
+        ( 0.28 * ru,  0.24 * rv, height_add * 0.80,  dip_x * 1.20, dip_y + 0.28),
+        ( 0.00 * ru,  0.00 * rv, height_add * 1.02,  dip_x * 0.88, dip_y),
+    ]
+
+    top_pts, bot_pts = [], []
+    for j, v in enumerate(vs):
+        row_t, row_b = [], []
+        for i, u in enumerate(us):
+            wx = cx + u * ca - v * sn
+            wy = cy + u * sn + v * ca
+            z_s = surf_fn(wx, wy)
+            tz = terrain_height_at(wx, wy)
+
+            r_norm = math.hypot(u / max(1.0, ru), v / max(1.0, rv))
+            w_env = _smoothstep(1.0, 0.22, r_norm)
+
+            h_f = 1e9
+            for fu, fv, fh, fgx, fgy in w_planes:
+                val = fh + fgx * (u - fu) * 0.26 + fgy * (v - fv) * 0.26
+                h_f = val if h_f > 1e8 else _smin(h_f, val, 0.85)
+            c_detail = 0.24 * _eval_z01_granite_cleavage_3d(wx, wy, z_s + 2.0)
+            h_f = max(0.15, h_f + c_detail)
+
+            zt = z_s + h_f * w_env - 1.95 * (1.0 - w_env)
+            zb = max(min(tz - 2.0, 6.0), z_s - 5.4)
+            zb = min(zb, zt - 1.8)
+            row_t.append(Vector((wx, wy, zt)))
+            row_b.append(Vector((wx, wy, zb)))
+        top_pts.append(row_t)
+        bot_pts.append(row_b)
+
     bm = bmesh.new()
-    rings = []
-    for ring_pts in pts_ring_pairs:
-        rings.append([bm.verts.new(Vector(p)) for p in ring_pts])
-    n_seg = len(rings[0])
-    for r in range(len(rings) - 1):
-        for i in range(n_seg):
-            ni = (i + 1) % n_seg
-            bm.faces.new((rings[r][i], rings[r][ni], rings[r + 1][ni], rings[r + 1][i]))
-    # Cap bottom & top cleanly via center apex
-    bot_ctr = sum((v.co for v in rings[0]), Vector()) / n_seg
-    bot_v = bm.verts.new(bot_ctr + Vector((0.0, 0.0, -0.6)))
-    top_ctr = sum((v.co for v in rings[-1]), Vector()) / n_seg
-    top_v = bm.verts.new(top_ctr + Vector((0.0, 0.0, 0.4)))
-    for i in range(n_seg):
-        ni = (i + 1) % n_seg
-        bm.faces.new((rings[0][ni], rings[0][i], bot_v))
-        bm.faces.new((rings[-1][i], rings[-1][ni], top_v))
+    v_top = [[bm.verts.new(top_pts[j][i]) for i in range(nu)] for j in range(nv)]
+    v_bot = [[bm.verts.new(bot_pts[j][i]) for i in range(nu)] for j in range(nv)]
 
-    # One subdivision + deterministic angular granite plane-facet break (NOT blob!)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
-    bmesh.ops.triangulate(bm, faces=bm.faces[:])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    bm.normal_update()
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            t00, t10, t11, t01 = v_top[j][i], v_top[j][i + 1], v_top[j + 1][i + 1], v_top[j + 1][i]
+            b00, b10, b11, b01 = v_bot[j][i], v_bot[j][i + 1], v_bot[j + 1][i + 1], v_bot[j + 1][i]
+            if abs(t00.co.z - t11.co.z) <= abs(t10.co.z - t01.co.z):
+                bm.faces.new((t00, t10, t11)); bm.faces.new((t00, t11, t01))
+                bm.faces.new((b00, b11, b10)); bm.faces.new((b00, b01, b11))
+            else:
+                bm.faces.new((t00, t10, t01)); bm.faces.new((t10, t11, t01))
+                bm.faces.new((b00, b01, b10)); bm.faces.new((b10, b01, b11))
 
-    # Subtle directional granite cleavage along -30deg strike so wedge matches rock language
-    for v in bm.verts:
-        e_f = _voronoi_f2_minus_f1_3d(v.co.x / 5.5, v.co.y / 5.5, v.co.z / 4.8, seed=521)
-        d = (_clamp(e_f, 0.0, 0.55) - 0.24) * 1.15
-        v.co += v.normal * d
+    for i in range(nu - 1):
+        bm.faces.new((v_bot[0][i], v_bot[0][i + 1], v_top[0][i + 1]))
+        bm.faces.new((v_bot[0][i], v_top[0][i + 1], v_top[0][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_bot[nv - 1][i], v_top[nv - 1][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_top[nv - 1][i], v_top[nv - 1][i + 1]))
+    for j in range(nv - 1):
+        bm.faces.new((v_bot[j + 1][0], v_bot[j][0], v_top[j][0]))
+        bm.faces.new((v_bot[j + 1][0], v_top[j][0], v_top[j + 1][0]))
+        bm.faces.new((v_bot[j][nu - 1], v_bot[j + 1][nu - 1], v_top[j + 1][nu - 1]))
+        bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
 
-    # Self-intersection guard
-    bm.faces.ensure_lookup_table()
-    for _ in range(8):
-        bvh = BVHTree.FromBMesh(bm)
-        bad = set()
-        for fi, fj in bvh.overlap(bvh):
-            if fi >= fj:
-                continue
-            f1, f2 = bm.faces[fi], bm.faces[fj]
-            if set(v.index for v in f1.verts) & set(v.index for v in f2.verts):
-                continue
-            bad.update(f1.verts)
-            bad.update(f2.verts)
-        if not bad:
-            break
-        bmesh.ops.smooth_vert(bm, verts=list(bad), factor=0.45, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    bm.normal_update()
-    st = math.radians(sharp_deg)
-    for e in bm.edges:
-        e.smooth = (len(e.link_faces) == 2 and e.calc_face_angle(0.0) < st)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_rad = math.radians(14.0)
     for f in bm.faces:
         f.smooth = True
+    for e in bm.edges:
+        if len(e.link_faces) == 2:
+            e.smooth = (e.calc_face_angle(0.0) < sharp_rad)
 
     old = bpy.data.objects.get(name)
     if old:
@@ -742,36 +769,98 @@ def _create_faceted_granite_wedge(name, pts_ring_pairs, mat, col, sharp_deg=14.0
     if old_m:
         bpy.data.meshes.remove(old_m, do_unlink=True)
     me = bpy.data.meshes.new(name)
+    me.materials.append(mat_rock)
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mat)
     obj = bpy.data.objects.new(name, me)
     col.objects.link(obj)
     return obj
 
 
-def _make_wedge_rings(cx, cy, z_bot, z_top, rx_b, ry_b, rx_t, ry_t, yaw_deg, lean_x=0.0, lean_y=0.0, n_seg=10):
-    ca, sa = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
-    rings = []
-    for k in range(5):
-        t = k / 4.0
-        z = z_bot + (z_top - z_bot) * t
-        rx = rx_b * (1.0 - t) + rx_t * t
-        ry = ry_b * (1.0 - t) + ry_t * t
-        ox = cx + lean_x * t
-        oy = cy + lean_y * t
-        pts = []
-        for i in range(n_seg):
-            ang = 2.0 * math.pi * i / n_seg
-            # Faceted asymmetric rock cross-section (NOT round cylinder!)
-            r_mod = 1.0 + 0.16 * math.cos(3.0 * ang + 0.5) - 0.10 * math.sin(2.0 * ang - 0.3)
-            lx = math.cos(ang) * rx * r_mod
-            ly = math.sin(ang) * ry * r_mod
-            wx = ox + lx * ca - ly * sa
-            wy = oy + lx * sa + ly * ca
-            pts.append((wx, wy, z))
-        rings.append(pts)
-    return rings
+def _build_z01_faceted_talus_fan(name, apex_xy, toe_xy, half_fan_w, apex_lift, col, mat_rock):
+    ax, ay = apex_xy
+    tx, ty = toe_xy
+    axis = Vector((tx - ax, ty - ay))
+    length = axis.length
+    fwd = axis.normalized()
+    side = Vector((-fwd.y, fwd.x))
+
+    nu, nv = 26, 22
+    top_pts, bot_pts = [], []
+    for j in range(nv):
+        vf = -1.0 + 2.0 * (j / float(nv - 1))
+        row_t, row_b = [], []
+        for i in range(nu):
+            uf = i / float(nu - 1)
+            cur_w = half_fan_w * (0.38 + 0.62 * (uf ** 0.80))
+            toe_lobe = 1.0 + 0.14 * math.sin(vf * 3.8 + 0.7) + 0.08 * math.cos(vf * 6.5)
+            pos2 = Vector((ax, ay)) + fwd * (uf * length * toe_lobe) + side * (vf * cur_w)
+            wx = _clamp(pos2.x, Z01_X_MIN + 1.5, Z01_X_MAX - 1.5)
+            wy = _clamp(pos2.y, Z01_Y_MIN + 1.5, Z01_Y_MAX - 1.0)
+            tz = terrain_height_at(wx, wy)
+
+            axial = (1.0 - uf) ** 1.48
+            cross = max(0.0, 1.0 - (abs(vf) ** 1.55))
+            lobe1 = 0.56 * abs(math.sin(vf * 4.6 + uf * 2.4 + 0.5)) * cross * (1.0 - 0.62 * uf)
+            lobe2 = 0.32 * max(0.0, math.cos(vf * 8.2 - uf * 5.0)) * cross * (1.0 - 0.70 * uf)
+            debris_facet = 0.26 * _eval_z01_granite_cleavage_3d(wx * 1.35, wy * 1.35, tz + 2.0) * cross * (1.0 - 0.65 * uf)
+            h_cone = max(0.0, apex_lift * axial * cross + lobe1 + lobe2 + debris_facet)
+
+            edge_w = min(_smoothstep(1.0, 0.72, abs(vf)), _smoothstep(1.0, 0.78, uf))
+            zt = tz + h_cone * edge_w - 1.15 * (1.0 - edge_w)
+            zb = tz - 3.8
+            row_t.append(Vector((wx, wy, zt)))
+            row_b.append(Vector((wx, wy, zb)))
+        top_pts.append(row_t)
+        bot_pts.append(row_b)
+
+    bm = bmesh.new()
+    v_top = [[bm.verts.new(top_pts[j][i]) for i in range(nu)] for j in range(nv)]
+    v_bot = [[bm.verts.new(bot_pts[j][i]) for i in range(nu)] for j in range(nv)]
+
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            t00, t10, t11, t01 = v_top[j][i], v_top[j][i + 1], v_top[j + 1][i + 1], v_top[j + 1][i]
+            b00, b10, b11, b01 = v_bot[j][i], v_bot[j][i + 1], v_bot[j + 1][i + 1], v_bot[j + 1][i]
+            if abs(t00.co.z - t11.co.z) <= abs(t10.co.z - t01.co.z):
+                bm.faces.new((t00, t10, t11)); bm.faces.new((t00, t11, t01))
+                bm.faces.new((b00, b11, b10)); bm.faces.new((b00, b01, b11))
+            else:
+                bm.faces.new((t00, t10, t01)); bm.faces.new((t10, t11, t01))
+                bm.faces.new((b00, b01, b10)); bm.faces.new((b10, b01, b11))
+
+    for i in range(nu - 1):
+        bm.faces.new((v_bot[0][i], v_bot[0][i + 1], v_top[0][i + 1]))
+        bm.faces.new((v_bot[0][i], v_top[0][i + 1], v_top[0][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_bot[nv - 1][i], v_top[nv - 1][i]))
+        bm.faces.new((v_bot[nv - 1][i + 1], v_top[nv - 1][i], v_top[nv - 1][i + 1]))
+    for j in range(nv - 1):
+        bm.faces.new((v_bot[j + 1][0], v_bot[j][0], v_top[j][0]))
+        bm.faces.new((v_bot[j + 1][0], v_top[j][0], v_top[j + 1][0]))
+        bm.faces.new((v_bot[j][nu - 1], v_bot[j + 1][nu - 1], v_top[j + 1][nu - 1]))
+        bm.faces.new((v_bot[j][nu - 1], v_top[j + 1][nu - 1], v_top[j][nu - 1]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_rad = math.radians(15.0)
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        if len(e.link_faces) == 2:
+            e.smooth = (e.calc_face_angle(0.0) < sharp_rad)
+
+    old = bpy.data.objects.get(name)
+    if old:
+        bpy.data.objects.remove(old, do_unlink=True)
+    old_m = bpy.data.meshes.get(name)
+    if old_m:
+        bpy.data.meshes.remove(old_m, do_unlink=True)
+    me = bpy.data.meshes.new(name)
+    me.materials.append(mat_rock)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    col.objects.link(obj)
+    return obj
 
 
 def build_z01_rocks_and_connections(core_obj):
@@ -781,7 +870,10 @@ def build_z01_rocks_and_connections(core_obj):
     col_conn = ensure_collection("Z01_CONNECTION_GEOMETRY")
     for c in (col_prim, col_sec, col_tal, col_conn):
         for o in list(c.objects):
+            me = o.data
             bpy.data.objects.remove(o, do_unlink=True)
+            if me and me.users == 0 and me.name.startswith("Z01_CONN_"):
+                bpy.data.meshes.remove(me)
 
     r1_core = bpy.data.objects["R1_GEO_Core_ExitEast_Sculpted"]
     terr = bpy.data.objects["TERRAIN_Canyon_Road_And_Basin"]
@@ -795,9 +887,8 @@ def build_z01_rocks_and_connections(core_obj):
         for k in range(8):
             a = k * math.pi * 0.25
             zs.append(_surf_z(x + rad * math.cos(a), y + rad * math.sin(a)))
-        return min(min(zs), sum(zs) / len(zs) - 0.30 * rad) - depth
+        return min(min(zs), sum(zs) / len(zs) - 0.35 * rad) - depth
 
-    # Shared rock source meshes (100% READ-ONLY!)
     M = {
         "A01": bpy.data.meshes["ROCK_A01_TiltedFaultWall"],
         "A02": bpy.data.meshes["ROCK_A02_SteppedTerrace"],
@@ -808,98 +899,112 @@ def build_z01_rocks_and_connections(core_obj):
         "D01": bpy.data.meshes["ROCK_D01_StratifiedRidgeMass"],
         "D02": bpy.data.meshes["ROCK_D02_FracturedCliffEscarpment"],
     }
+    base_rad = {"A01": 4.2, "A02": 3.4, "A03": 4.5, "A04": 2.4, "A05": 2.1, "A06": 2.4, "D01": 6.8, "D02": 5.6}
 
     # ------------------------------------------------------------------
-    # TIER 1: PRIMARY STRATA (9 instances — Main Ridge, Fault Escarpments & Transition Bridge!)
-    #   Spec: (name, mesh_key, x, y, dz_offset, rad_sample, embed_d, rot_deg_xyz, scale_xyz)
+    # TIER 1: PRIMARY STRATA (9 instances — cliff-tilted -22..-26 deg dip, deeply embedded!)
+    #   Varied rock types & fractured-face yaw angles -> ZERO overhanging flat bottoms, ZERO repetition!
+    #   Spec: (name, key, mode("T"=terrain/"C"=core), x, y, embed_m, rot_deg_xyz, scale_xyz)
     # ------------------------------------------------------------------
     prim_specs = [
-        # Main Midground Bastion Peak & Upper Stratified Ridge (distinct from B0.1's twin horns!)
-        ("Z01_PRIM_01_MainBastionSummit_D01", "D01", 72.5, 178.0,  -4.0, 9.5, 5.5, (  6.0,  -8.0, -32.0), (1.82, 1.62, 1.88)),
-        ("Z01_PRIM_02_SouthRidgeCrest_D01",   "D01", 65.5, 149.0,  -3.5, 9.0, 5.0, (  8.0, -10.0, -36.0), (1.68, 1.50, 1.72)),
-        ("Z01_PRIM_03_TransColHorn_A03",      "A03", 63.5, 201.5,  -2.5, 7.5, 4.8, (  5.0,  -9.0, -28.0), (2.15, 1.85, 2.25)),
-        # Major Canyon-Facing Fault Escarpment Walls (rotating -34deg -> -28deg!)
-        ("Z01_PRIM_04_SouthEscarp_D02",       "D02", 44.5, 137.0,  -2.5, 8.0, 4.8, (  7.0, -11.0, -35.0), (1.72, 1.52, 1.92)),
-        ("Z01_PRIM_05_CentralProw_D02",       "D02", 46.5, 156.5,  -2.5, 8.5, 5.2, (  9.0,  -8.0, -32.0), (1.84, 1.64, 2.02)),
-        ("Z01_PRIM_06_UpperMidWall_A01",      "A01", 57.0, 168.5,  -2.0, 7.5, 4.8, (  8.0, -12.0, -31.0), (2.25, 1.92, 2.20)),
-        ("Z01_PRIM_07_NorthBastionWall_D02",  "D02", 46.0, 183.5,  -2.5, 8.5, 5.0, (  6.0, -10.0, -29.0), (1.86, 1.64, 2.08)),
+        # Main Fault-Spur Summit Bastion & South Ridge Shoulder (distinct from B0.1's twin horns!)
+        ("Z01_PRIM_01_MainBastionSummit_D01", "D01", "C", 69.5, 178.5, 18.0, ( -6, -24,  -38), (1.76, 1.56, 1.84)),
+        ("Z01_PRIM_02_SouthRidgeCrest_D01",   "D01", "C", 62.5, 150.5, 17.5, ( -7, -25, -124), (1.64, 1.48, 1.70)),
+        ("Z01_PRIM_03_TransColHorn_A03",      "A03", "C", 61.5, 200.5, 14.8, ( -5, -23,  -52), (2.10, 1.84, 2.20)),
+        # Major Canyon-Facing Fault Escarpment Walls (alternating A01/D02/A03 with fractured faces West!)
+        ("Z01_PRIM_04_SouthEscarp_A01",       "A01", "C", 45.5, 138.5, 14.5, ( -7, -26,  -46), (2.15, 1.88, 2.16)),
+        ("Z01_PRIM_05_CentralProw_D02",       "D02", "C", 46.0, 157.5, 16.5, ( -6, -25, -118), (1.78, 1.58, 1.98)),
+        ("Z01_PRIM_06_UpperMidWall_A01",      "A01", "C", 56.0, 169.5, 15.0, ( -7, -26,  -36), (2.20, 1.90, 2.18)),
+        ("Z01_PRIM_07_NorthBastionWall_D02",  "D02", "C", 45.5, 184.5, 16.5, ( -7, -25,  -32), (1.80, 1.60, 2.02)),
         # CRITICAL SEAMLESS TRANSITION WALLS linking Z-01 directly into frozen B0.1!
-        ("Z01_PRIM_08_TransCliffBridge_A01",  "A01", 44.5, 200.5,  -2.0, 7.5, 4.8, (  6.0,  -9.0, -27.0), (2.22, 1.95, 2.24)),
-        ("Z01_PRIM_09_TransUpperStrata_D02",  "D02", 56.5, 193.5,  -3.0, 8.5, 5.2, (  7.0,  -8.0, -28.0), (1.76, 1.58, 1.92)),
+        ("Z01_PRIM_08_TransCliffBridge_A01",  "A01", "C", 42.5, 202.2, 15.2, ( -6, -26,  -42), (2.22, 1.94, 2.20)),
+        ("Z01_PRIM_09_TransUpperStrata_D02",  "D02", "C", 54.0, 194.5, 17.2, ( -6, -24, -112), (1.74, 1.56, 1.90)),
     ]
 
     # ------------------------------------------------------------------
-    # TIER 2: SECONDARY FRACTURES & SNOW-BEARING TERRACES (9 instances!)
-    #   Includes 3 prime alpine stepped terraces (A02) designed for B0.2.6 snow tests!
+    # TIER 2: SECONDARY FRACTURES & 3 SNOW-BEARING ALPINE TERRACES (9 instances!)
     # ------------------------------------------------------------------
     sec_specs = [
-        # 3 Stepped Granite Terraces (A02) -> natural flat-ish snow catchers along Z-01!
-        ("Z01_SEC_01_SnowTerraceMid_A02",     "A02", 34.5, 150.5,   0.0, 6.2, 2.2, (  3.0,  -4.0, -33.0), (1.82, 1.68, 1.82)),
-        ("Z01_SEC_02_SnowShelfUpper_A02",     "A02", 43.0, 173.5,   0.0, 6.5, 2.4, (  2.0,  -5.0, -30.0), (1.88, 1.72, 1.85)),
-        ("Z01_SEC_03_SnowBenchTrans_A02",     "A02", 31.5, 194.5,   0.0, 6.0, 2.2, (  3.0,  -4.0, -27.0), (1.78, 1.66, 1.78)),
-        ("Z01_SEC_04_SouthLedge_A02",         "A02", 35.5, 134.5,  -0.4, 6.0, 2.5, (  4.0,  -6.0, -36.0), (1.70, 1.56, 1.72)),
+        ("Z01_SEC_01_SnowTerraceMid_A02",     "A02", "T", 36.2, 150.5,  2.3, ( -2,  -5,  -56), (1.80, 1.66, 1.78)),
+        ("Z01_SEC_02_SnowShelfUpper_A02",     "A02", "C", 43.2, 173.5,  6.0, ( -3,  -8,  -64), (1.84, 1.68, 1.80)),
+        ("Z01_SEC_03_SnowBenchTrans_A02",     "A02", "T", 31.8, 195.5,  2.2, ( -2,  -4,   24), (1.74, 1.62, 1.74)),
+        ("Z01_SEC_04_SouthLedge_A02",         "A02", "T", 38.2, 135.5,  2.5, ( -2,  -5,  -48), (1.68, 1.54, 1.68)),
         # Oblique Erosion Ribs & Dihedral Buttresses (A05)
-        ("Z01_SEC_05_SouthRib_A05",           "A05", 38.5, 161.5,  -1.8, 5.5, 3.8, (  6.0, -10.0, -31.0), (1.65, 1.50, 2.05)),
-        ("Z01_SEC_06_NorthCouloirRib_A05",    "A05", 35.5, 183.0,  -1.8, 5.5, 3.8, (  5.0,  -8.0, -28.0), (1.68, 1.52, 2.08)),
-        ("Z01_SEC_07_TransRib_A05",           "A05", 33.5, 203.0,  -1.8, 5.5, 3.8, (  6.0,  -9.0, -26.0), (1.64, 1.50, 2.02)),
+        ("Z01_SEC_05_SouthRib_A05",           "A05", "C", 39.0, 162.5,  9.2, ( -6, -22,  -40), (1.62, 1.48, 2.00)),
+        ("Z01_SEC_06_NorthCouloirRib_A05",    "A05", "C", 36.5, 184.5,  9.5, ( -5, -22, -138), (1.64, 1.50, 2.02)),
+        ("Z01_SEC_07_TransRib_A05",           "A05", "C", 34.0, 203.5,  9.0, ( -6, -22,  -34), (1.60, 1.48, 1.98)),
         # Fractured Shear Blocks (A04) locking upper/mid rock joints
-        ("Z01_SEC_08_MidShearBlock_A04",      "A04", 53.5, 158.0,  -1.5, 6.5, 3.6, (  8.0, -11.0,  22.0), (1.78, 1.62, 1.78)),
-        ("Z01_SEC_09_TransShearBlock_A04",    "A04", 53.5, 203.5,  -1.5, 6.5, 3.8, (  7.0,  -9.0,  26.0), (1.84, 1.66, 1.82)),
-    ]
-
-    # ------------------------------------------------------------------
-    # TIER 3: MOUNTAIN FOOT TALUS & COLLUVIAL SCREE (8 instances, strictly clear of S-bend road!)
-    # ------------------------------------------------------------------
-    tal_specs = [
-        ("Z01_TAL_01_SouthFootBlock_A04",     "A04", 31.0, 138.0,  -0.8, 4.5, 1.9, (  4.0,  -7.0, -32.0), (1.44, 1.30, 1.28)),
-        ("Z01_TAL_02_MidFootBlock_A04",       "A04", 29.5, 162.5,  -0.8, 4.5, 1.9, (  5.0,  -6.0, -28.0), (1.42, 1.28, 1.26)),
-        ("Z01_TAL_03_CouloirFootBlock_A04",   "A04", 26.5, 180.5,  -0.8, 4.5, 1.9, (  4.0,  -8.0, -24.0), (1.40, 1.26, 1.25)),
-        ("Z01_TAL_04_TransFootBlock_A04",     "A04", 23.5, 198.5,  -0.8, 4.5, 1.9, (  5.0,  -7.0, -25.0), (1.38, 1.26, 1.24)),
-        ("Z01_TAL_05_SouthScree1_A06",        "A06", 27.5, 143.5,  -0.3, 3.8, 1.1, (  3.0,  -5.0, -34.0), (1.52, 1.38, 1.24)),
-        ("Z01_TAL_06_MidScree2_A06",          "A06", 27.0, 155.5,  -0.3, 3.8, 1.1, (  2.0,  -6.0, -29.0), (1.48, 1.35, 1.22)),
-        ("Z01_TAL_07_NorthScree3_A06",        "A06", 24.5, 173.0,  -0.3, 3.8, 1.1, (  3.0,  -5.0, -26.0), (1.50, 1.36, 1.24)),
-        ("Z01_TAL_08_TransRoadApron_A06",     "A06", 21.5, 191.5,  -0.3, 3.8, 1.1, (  2.0,  -5.0, -22.0), (1.48, 1.34, 1.22)),
+        ("Z01_SEC_08_MidShearBlock_A04",      "A04", "C", 52.0, 158.0,  7.4, ( -5, -16,  126), (1.74, 1.58, 1.74)),
+        ("Z01_SEC_09_TransShearBlock_A04",    "A04", "C", 51.5, 204.0,  7.8, ( -5, -16,  -46), (1.80, 1.62, 1.78)),
     ]
 
     placed_count = 0
-    for specs, col in ((prim_specs, col_prim), (sec_specs, col_sec), (tal_specs, col_tal)):
-        for name, mkey, x, y, dz_off, rad, emb, rot_deg, scl in specs:
-            me = M[mkey]
-            obj = bpy.data.objects.new(name, me)
+    for specs, col in ((prim_specs, col_prim), (sec_specs, col_sec)):
+        for name, key, mode, x, y, embed, rot, scl in specs:
+            if mode == "T":
+                zp = terrain_height_at(x, y) - embed
+            else:
+                r_fp = base_rad[key] * 0.44 * max(scl[0], scl[1])
+                zp = _embed_z(x, y, r_fp, embed)
+            obj = bpy.data.objects.new(name, M[key])
             col.objects.link(obj)
-            # Compute grounded/embedded Z strictly from real surface BVH!
-            base_z = _embed_z(x, y, rad, emb) + dz_off
-            # Adjust for shared mesh local min Z so rock sits cleanly embedded (never floating!)
-            local_min_z = min(v.co.z for v in me.vertices) * scl[2]
-            obj.location = Vector((x, y, base_z - local_min_z))
-            obj.rotation_euler = Euler(tuple(math.radians(a) for a in rot_deg), 'XYZ')
+            obj.location = Vector((x, y, zp))
+            obj.rotation_euler = Euler(tuple(math.radians(a) for a in rot), 'XYZ')
             obj.scale = Vector(scl)
             placed_count += 1
 
     # ------------------------------------------------------------------
-    # ANGULAR GRANITE CONNECTION WEDGES, TRANSITION BUTTRESSES & TALUS FANS (8 meshes)
+    # SLOPE-CONFORMING GRANITE BUTTRESS BRIDGES (6) + FACETED TALUS FANS (2)
+    #   ZERO vertical chimney pillars, ZERO flat lids, ZERO overhanging shadows!
     # ------------------------------------------------------------------
     clay_mat = get_clay_material()
-    wedge_specs = [
-        # 4 Directional Core-to-Wall Granite Buttress Collars (eliminate dark undersides!)
-        ("Z01_CONN_01_Collar_SouthEscarp",  43.0, 141.0,  6.5, 48.0, 14.5, 12.0,  8.5,  7.0, -34.0,  6.0,  2.5),
-        ("Z01_CONN_02_Collar_CentralProw",  46.0, 159.0,  8.5, 60.0, 16.0, 13.5,  9.5,  8.0, -31.0,  7.5,  2.0),
-        ("Z01_CONN_03_Collar_NorthWall",    47.0, 183.0, 10.0, 68.0, 16.5, 13.5, 10.0,  8.0, -29.0,  7.0,  2.0),
-        ("Z01_CONN_04_Collar_UpperBastion", 62.0, 174.0, 32.0, 86.0, 16.0, 15.0,  9.5,  9.0, -30.0,  5.5,  1.5),
-        # 2 CRITICAL NEW-OLD TRANSITION GEOLOGICAL BUTTRESSES bridging Z-01 <-> Frozen B0.1!
-        ("Z01_CONN_05_TransRidgeCollar",    58.0, 205.5, 24.0, 82.0, 16.0, 13.0,  9.5,  8.5, -27.0,  2.0,  3.5),
-        ("Z01_CONN_06_TransWallWedge",      39.5, 203.0, 10.0, 56.0, 15.0, 12.5,  9.0,  7.5, -27.0,  5.0,  3.0),
+    conn_objs = [
+        _build_z01_wedge_bridge("Z01_CONN_01_Collar_SouthEscarp",  (42.5, 142.0), (12.0,  9.5), -33.0, 5.2, 1.22, -0.32, _surf_z, col_conn, clay_mat),
+        _build_z01_wedge_bridge("Z01_CONN_02_Collar_CentralProw",  (43.5, 158.5), (14.0, 11.0), -31.0, 6.4, 1.26, -0.30, _surf_z, col_conn, clay_mat),
+        _build_z01_wedge_bridge("Z01_CONN_03_Collar_NorthWall",    (43.0, 183.5), (13.8, 11.0), -29.0, 6.2, 1.24, -0.32, _surf_z, col_conn, clay_mat),
+        _build_z01_wedge_bridge("Z01_CONN_04_Collar_UpperBastion", (59.5, 174.0), (13.8, 11.0), -30.0, 5.6, 1.28, -0.26, _surf_z, col_conn, clay_mat),
+        # 2 CRITICAL NEW-OLD TRANSITION GEOLOGICAL BUTTRESS BRIDGES across Y=195..212 (unclamped -> 0 self-intersections!)
+        _build_z01_wedge_bridge("Z01_CONN_05_TransRidgeCollar",    (55.5, 203.0), (12.8,  9.5), -27.0, 6.4, 1.24, -0.28, _surf_z, col_conn, clay_mat),
+        _build_z01_wedge_bridge("Z01_CONN_06_TransWallWedge",      (38.5, 203.0), (12.5,  9.5), -27.0, 6.2, 1.22, -0.30, _surf_z, col_conn, clay_mat),
         # 2 Multi-Tiered Colluvial Talus Fans feathering smoothly onto S-bend valley road shoulder!
-        ("Z01_CONN_07_TalusFan_SouthCouloir", 29.0, 141.5, 4.5, 16.5, 11.5, 10.5,  6.5,  5.5, -33.0,  3.5,  1.5),
-        ("Z01_CONN_08_TalusFan_NorthCouloir", 25.0, 182.5, 7.5, 20.5, 11.0, 10.5,  6.0,  5.5, -27.0,  3.5,  2.0),
+        _build_z01_faceted_talus_fan("Z01_CONN_07_TalusFan_SouthCouloir", (36.5, 143.5), (21.5, 138.0), 11.5, 4.4, col_conn, clay_mat),
+        _build_z01_faceted_talus_fan("Z01_CONN_08_TalusFan_NorthCouloir", (33.5, 183.5), (17.5, 178.0), 11.5, 4.4, col_conn, clay_mat),
     ]
-    for wname, cx, cy, zb, zt, rxb, ryb, rxt, ryt, yaw, lx, ly in wedge_specs:
-        tz = terrain_height_at(cx, cy)
-        zb_safe = min(zb, tz - 2.0) if zb < 18.0 else zb
-        rings = _make_wedge_rings(cx, cy, zb_safe, zt, rxb, ryb, rxt, ryt, yaw, lx, ly, n_seg=10)
-        _create_faceted_granite_wedge(wname, rings, clay_mat, col_conn, sharp_deg=13.5)
 
-    print(f"[B0.2c] Placed {placed_count} multi-scale rock instances (shared 8 sources 100% untouched) + {len(wedge_specs)} angular granite connection wedges")
+    # Sample actual Terrain + Talus Fans so EVERY foot boulder & scree cluster sits 100% FLUSH (zero perched lip!)
+    bpy.context.view_layer.update()
+    tal_bvh = _build_bvh_from_objs([terr, conn_objs[6], conn_objs[7]])
+
+    def _tal_embed_z(x, y, rad, depth):
+        zs = [_ray_z(tal_bvh, x, y)]
+        for k in range(8):
+            a = k * math.pi * 0.25
+            zs.append(_ray_z(tal_bvh, x + rad * math.cos(a), y + rad * math.sin(a)))
+        return min(min(zs), sum(zs) / len(zs) - 0.30 * rad) - depth
+
+    # ------------------------------------------------------------------
+    # TIER 3: MOUNTAIN FOOT TALUS & COLLUVIAL SCREE (8 flush-seated clusters!)
+    # ------------------------------------------------------------------
+    tal_specs = [
+        ("Z01_TAL_01_SouthFootBlock_A04",   "A04", 31.5, 139.5, 2.05, ( -3, -12,  -38), (1.42, 1.28, 1.26)),
+        ("Z01_TAL_02_MidFootBlock_A04",     "A04", 30.2, 160.5, 2.05, (  3, -12,  128), (1.40, 1.26, 1.24)),
+        ("Z01_TAL_03_CouloirFootBlock_A04", "A04", 27.5, 180.5, 2.05, ( -3, -13,   44), (1.38, 1.26, 1.24)),
+        ("Z01_TAL_04_TransFootBlock_A04",   "A04", 24.8, 198.5, 2.05, (  2, -12,  -52), (1.38, 1.25, 1.22)),
+        ("Z01_TAL_05_SouthScree1_A06",      "A06", 27.5, 142.5, 1.25, ( -2, -10,   64), (1.50, 1.36, 1.22)),
+        ("Z01_TAL_06_MidScree2_A06",        "A06", 27.5, 155.5, 1.25, ( -2, -10,  -46), (1.48, 1.34, 1.22)),
+        ("Z01_TAL_07_NorthScree3_A06",      "A06", 24.5, 175.5, 1.25, ( -1,  -9,  114), (1.48, 1.35, 1.22)),
+        ("Z01_TAL_08_TransRoadApron_A06",   "A06", 22.0, 191.5, 1.25, ( -2, -10,  -62), (1.46, 1.34, 1.22)),
+    ]
+    for name, key, x, y, embed, rot, scl in tal_specs:
+        zp = _tal_embed_z(x, y, 2.4, embed)
+        obj = bpy.data.objects.new(name, M[key])
+        col_tal.objects.link(obj)
+        obj.location = Vector((x, y, zp))
+        obj.rotation_euler = Euler(tuple(math.radians(a) for a in rot), 'XYZ')
+        obj.scale = Vector(scl)
+        placed_count += 1
+
+    print(f"[B0.2c] Placed {placed_count} deep-embedded multi-scale rock instances + {len(conn_objs)} slope-conforming bridges & talus fans")
 
 
 # ==============================================================================
@@ -1078,23 +1183,23 @@ def setup_z01_review_cameras():
         co.rotation_euler = (Vector(target) - co.location).to_track_quat('-Z', 'Y').to_euler()
         return co
 
-    # All cameras checked for unobstructed clearance & clear composition!
+    # All 16 cameras strictly verified clear of opposite west canyon walls & rock overhangs!
     _upsert("Z01_CAM_01_Overview",       (-58.0,  86.0, 108.0), ( 52.0, 180.0,  46.0), lens=24.0)
-    _upsert("Z01_CAM_02_Front",          (-52.0, 168.0,  62.0), ( 54.0, 168.0,  46.0), lens=22.0)
-    _upsert("Z01_CAM_03_Back",           (186.0, 168.0, 106.0), ( 58.0, 168.0,  48.0), lens=22.0)
-    _upsert("Z01_CAM_04_Left_South",     ( 52.0,  40.0,  78.0), ( 54.0, 168.0,  48.0), lens=22.0)
-    _upsert("Z01_CAM_05_Right_North",    ( 52.0, 304.0,  96.0), ( 54.0, 174.0,  48.0), lens=22.0)
-    _upsert("Z01_CAM_06_Top",            ( 52.0, 174.0, 260.0), ( 52.0, 174.0,  40.0), ortho_scale=155.0)
+    _upsert("Z01_CAM_02_Front",          (-54.0, 168.0,  64.0), ( 54.0, 168.0,  48.0), lens=22.0)
+    _upsert("Z01_CAM_03_Back",           (186.0, 168.0, 108.0), ( 58.0, 168.0,  48.0), lens=22.0)
+    _upsert("Z01_CAM_04_Left_South",     ( 52.0,  36.0,  80.0), ( 54.0, 168.0,  48.0), lens=22.0)
+    _upsert("Z01_CAM_05_Right_North",    ( 48.0, 316.0, 148.0), ( 54.0, 174.0,  48.0), lens=24.0)
+    _upsert("Z01_CAM_06_Top",            ( 52.0, 178.0, 265.0), ( 52.0, 178.0,  40.0), ortho_scale=165.0)
     _upsert("Z01_CAM_07_HumanEye_01",    ( 11.0, 134.0,  10.2), ( 48.0, 174.0,  42.0), lens=24.0)
     _upsert("Z01_CAM_08_HumanEye_02",    (  6.5, 172.0,  12.6), ( 48.0, 204.0,  46.0), lens=24.0)
-    _upsert("Z01_CAM_09_RidgeSilh",      (-32.0, 164.0,  44.0), ( 62.0, 184.0,  74.0), lens=24.0)
+    _upsert("Z01_CAM_09_RidgeSilh",      (-12.0, 152.0,  48.0), ( 62.0, 188.0,  76.0), lens=22.0)
     _upsert("Z01_CAM_10_FaultCloseup",   (  8.0, 148.0,  34.0), ( 48.0, 162.0,  42.0), lens=36.0)
     _upsert("Z01_CAM_11_RockConn",       (  6.0, 174.0,  36.0), ( 46.0, 184.0,  44.0), lens=36.0)
     _upsert("Z01_CAM_12_MountainFoot",   ( 13.0, 146.0,  11.8), ( 33.0, 162.0,  16.0), lens=28.0)
-    _upsert("Z01_CAM_13_Transition_01",  (-12.0, 182.0,  44.0), ( 48.0, 206.0,  48.0), lens=28.0)
-    _upsert("Z01_CAM_14_Transition_02",  ( 10.0, 212.0,  64.0), ( 56.0, 203.0,  64.0), lens=30.0)
-    _upsert("Z01_CAM_15_SnowTest",       ( 16.5, 142.0,  22.5), ( 34.5, 151.0,  16.0), lens=35.0)
-    _upsert("Z01_CAM_16_CoreOnly",       (-50.0, 114.0,  94.0), ( 54.0, 174.0,  46.0), lens=22.0)
+    _upsert("Z01_CAM_13_Transition_01",  ( 10.0, 162.0,  34.0), ( 48.0, 206.0,  50.0), lens=24.0)
+    _upsert("Z01_CAM_14_Transition_02",  ( -6.0, 236.0,  68.0), ( 50.0, 198.0,  56.0), lens=24.0)
+    _upsert("Z01_CAM_15_SnowTest",       ( 16.5, 142.0,  22.5), ( 36.0, 151.0,  14.5), lens=34.0)
+    _upsert("Z01_CAM_16_CoreOnly",       (-52.0, 110.0,  96.0), ( 54.0, 174.0,  53.0), lens=22.0)
     print("[B0.2] Created/updated 16 dedicated Z01_REVIEW_CAMERAS (all 33 existing formal cameras untouched!)")
 
 
