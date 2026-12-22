@@ -1,0 +1,36 @@
+{
+  "stage": "3A.2B.0.2",
+  "generated_utc": "2026-12-22T17:06:00Z",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
+  "blend_sha256": "f667430443d47eafc8db9430c94fa92103038f3852534bb967226943afadabe6",
+  "before_b01_baseline": {
+    "geology_cores_total": 10,
+    "active_mesh_objects": 172,
+    "full_scene_instanced_verts": 584116,
+    "full_scene_instanced_triangles": 1167670,
+    "blend_size_mb": 6.475
+  },
+  "after_b02_expansion": {
+    "new_geology_cores": 1,
+    "geology_cores_total": 11,
+    "new_z01_rock_instances": 26,
+    "superseded_old_z01_rocks_archived": 15,
+    "net_rock_instances_delta": 11,
+    "new_z01_connection_meshes": 8,
+    "new_z01_snow_meshes": 3,
+    "z01_region_verts": 121905,
+    "z01_region_triangles": 243810,
+    "active_mesh_objects": 195,
+    "unique_mesh_datablocks": 43,
+    "full_scene_instanced_verts": 658648,
+    "full_scene_instanced_triangles": 1316684,
+    "delta_full_scene_verts": 74532,
+    "delta_full_scene_triangles": 149014,
+    "tri_budget_limit": 1500000,
+    "within_1_5m_budget": true,
+    "blend_size_mb": 8.478,
+    "audit_elapsed_sec": 14.9,
+    "peak_rss_memory_mb": 817.4,
+    "current_rss_memory_mb": 817.4
+  }
+}

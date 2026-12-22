@@ -1,0 +1,418 @@
+{
+  "stage": "3A.2B.0.2",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
+  "blend_sha256": "f667430443d47eafc8db9430c94fa92103038f3852534bb967226943afadabe6",
+  "shared_rock_meshes_8_topology": {
+    "A01": {
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "verts": 2841,
+      "faces": 5680,
+      "triangles": 5680,
+      "dims_xyz_m": [
+        14.008,
+        13.253,
+        12.712
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "A02": {
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "verts": 3101,
+      "faces": 6200,
+      "triangles": 6200,
+      "dims_xyz_m": [
+        11.107,
+        12.38,
+        3.858
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "A03": {
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "verts": 3001,
+      "faces": 5998,
+      "triangles": 5998,
+      "dims_xyz_m": [
+        10.925,
+        9.637,
+        13.427
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "A04": {
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "verts": 2696,
+      "faces": 5396,
+      "triangles": 5396,
+      "dims_xyz_m": [
+        14.555,
+        6.745,
+        4.936
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "A05": {
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "verts": 2348,
+      "faces": 4700,
+      "triangles": 4700,
+      "dims_xyz_m": [
+        9.867,
+        9.215,
+        10.526
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "A06": {
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "verts": 2705,
+      "faces": 5400,
+      "triangles": 5400,
+      "dims_xyz_m": [
+        8.464,
+        5.786,
+        2.09
+      ],
+      "connected_components": 5,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 479
+    },
+    "D01": {
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "verts": 3954,
+      "faces": 7885,
+      "triangles": 7908,
+      "dims_xyz_m": [
+        20.302,
+        18.035,
+        20.6
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "D02": {
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "verts": 3805,
+      "faces": 7609,
+      "triangles": 7632,
+      "dims_xyz_m": [
+        18.932,
+        14.994,
+        19.317
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    }
+  },
+  "z01_sculpted_core_topology": {
+    "mesh_name": "Z01_GEO_Core_EastMid_Sculpted",
+    "verts": 34876,
+    "faces": 69748,
+    "triangles": 69748,
+    "dims_xyz_m": [
+      80.0,
+      90.0,
+      103.693
+    ],
+    "connected_components": 1,
+    "open_boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "is_closed_manifold": true,
+    "degenerate_faces": 0,
+    "inconsistent_normal_edges": 0,
+    "illegal_intra_mesh_self_intersections": 0,
+    "inter_component_contacts": 0
+  },
+  "b01_frozen_core_topology": {
+    "mesh_name": "R1_GEO_Core_ExitEast_Sculpted",
+    "verts": 36733,
+    "faces": 73462,
+    "triangles": 73462,
+    "dims_xyz_m": [
+      70.0,
+      58.0,
+      112.932
+    ],
+    "connected_components": 1,
+    "open_boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "is_closed_manifold": true,
+    "degenerate_faces": 0,
+    "inconsistent_normal_edges": 0,
+    "illegal_intra_mesh_self_intersections": 0,
+    "inter_component_contacts": 0
+  },
+  "z01_connection_meshes_8_topology": {
+    "Z01_CONN_01_Collar_SouthEscarp": {
+      "mesh_name": "Z01_CONN_01_Collar_SouthEscarp",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        34.133,
+        32.487,
+        55.346
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_02_Collar_CentralProw": {
+      "mesh_name": "Z01_CONN_02_Collar_CentralProw",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        39.571,
+        37.272,
+        59.128
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_03_Collar_NorthWall": {
+      "mesh_name": "Z01_CONN_03_Collar_NorthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        38.982,
+        36.537,
+        69.168
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_04_Collar_UpperBastion": {
+      "mesh_name": "Z01_CONN_04_Collar_UpperBastion",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        39.091,
+        36.795,
+        73.437
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_05_TransRidgeCollar": {
+      "mesh_name": "Z01_CONN_05_TransRidgeCollar",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        35.208,
+        31.977,
+        55.582
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_06_TransWallWedge": {
+      "mesh_name": "Z01_CONN_06_TransWallWedge",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        34.609,
+        31.672,
+        49.753
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_07_TalusFan_SouthCouloir": {
+      "mesh_name": "Z01_CONN_07_TalusFan_SouthCouloir",
+      "verts": 1144,
+      "faces": 2284,
+      "triangles": 2284,
+      "dims_xyz_m": [
+        21.548,
+        20.987,
+        13.047
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_CONN_08_TalusFan_NorthCouloir": {
+      "mesh_name": "Z01_CONN_08_TalusFan_NorthCouloir",
+      "verts": 1144,
+      "faces": 2284,
+      "triangles": 2284,
+      "dims_xyz_m": [
+        21.421,
+        21.129,
+        13.626
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    }
+  },
+  "z01_snow_meshes_3_topology": {
+    "Z01_SNOW_01_MidTerrace": {
+      "mesh_name": "Z01_SNOW_01_MidTerrace",
+      "verts": 570,
+      "faces": 1136,
+      "triangles": 1136,
+      "dims_xyz_m": [
+        8.0,
+        6.857,
+        4.435
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_SNOW_02_UpperShelf": {
+      "mesh_name": "Z01_SNOW_02_UpperShelf",
+      "verts": 574,
+      "faces": 1148,
+      "triangles": 1148,
+      "dims_xyz_m": [
+        8.381,
+        6.857,
+        4.276
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "Z01_SNOW_03_TransBench": {
+      "mesh_name": "Z01_SNOW_03_TransBench",
+      "verts": 546,
+      "faces": 1088,
+      "triangles": 1088,
+      "dims_xyz_m": [
+        7.238,
+        6.514,
+        4.569
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    }
+  },
+  "all_z01_topology_clean": true,
+  "scene_integrity": {
+    "blend_reopen_ok": true,
+    "missing_external_dependencies": [],
+    "missing_dependency_count": 0,
+    "active_scene_mesh_objects": 195,
+    "unique_mesh_datablocks": 43
+  }
+}
