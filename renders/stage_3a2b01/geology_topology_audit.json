@@ -1,0 +1,373 @@
+{
+  "stage": "3A.2B.0-B0.1",
+  "blend_file": "dragonspine_geology_finalized_v3a2b01.blend",
+  "blend_sha256": "d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5",
+  "shared_rock_meshes_8_topology": {
+    "A01": {
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "verts": 2841,
+      "faces": 5680,
+      "triangles": 5680,
+      "dims_xyz_m": [
+        14.008,
+        13.253,
+        12.712
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A02": {
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "verts": 3101,
+      "faces": 6200,
+      "triangles": 6200,
+      "dims_xyz_m": [
+        11.107,
+        12.38,
+        3.858
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A03": {
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "verts": 3001,
+      "faces": 5998,
+      "triangles": 5998,
+      "dims_xyz_m": [
+        10.925,
+        9.637,
+        13.427
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A04": {
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "verts": 2696,
+      "faces": 5396,
+      "triangles": 5396,
+      "dims_xyz_m": [
+        14.555,
+        6.745,
+        4.936
+      ],
+      "connected_components": 2,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A05": {
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "verts": 2348,
+      "faces": 4700,
+      "triangles": 4700,
+      "dims_xyz_m": [
+        9.867,
+        9.215,
+        10.526
+      ],
+      "connected_components": 2,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "A06": {
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "verts": 2705,
+      "faces": 5400,
+      "triangles": 5400,
+      "dims_xyz_m": [
+        8.464,
+        5.786,
+        2.09
+      ],
+      "connected_components": 5,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 479,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "D01": {
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "verts": 3954,
+      "faces": 7885,
+      "triangles": 7908,
+      "dims_xyz_m": [
+        20.302,
+        18.035,
+        20.6
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "D02": {
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "verts": 3805,
+      "faces": 7609,
+      "triangles": 7632,
+      "dims_xyz_m": [
+        18.932,
+        14.994,
+        19.317
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    }
+  },
+  "b01_sculpted_core_topology": {
+    "mesh_name": "R1_GEO_Core_ExitEast_Sculpted",
+    "verts": 36733,
+    "faces": 73462,
+    "triangles": 73462,
+    "dims_xyz_m": [
+      70.0,
+      58.0,
+      112.932
+    ],
+    "connected_components": 1,
+    "open_boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "is_closed_manifold": true,
+    "degenerate_faces": 0,
+    "inconsistent_normal_edges": 0,
+    "illegal_intra_mesh_self_intersections": 0,
+    "inter_component_contacts": 0,
+    "bvh_false_positives_non_piercing": 0
+  },
+  "b01_connection_meshes_7_topology": {
+    "R1_CONN_01_Collar_SouthWall": {
+      "mesh_name": "R1_CONN_01_Collar_SouthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        32.481,
+        24.709,
+        59.582
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 100
+    },
+    "R1_CONN_02_Collar_CentralProw": {
+      "mesh_name": "R1_CONN_02_Collar_CentralProw",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        40.579,
+        37.897,
+        80.046
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "R1_CONN_03_Collar_NorthWall": {
+      "mesh_name": "R1_CONN_03_Collar_NorthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        38.781,
+        28.55,
+        71.092
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 62
+    },
+    "R1_CONN_04_Collar_UpperRidge": {
+      "mesh_name": "R1_CONN_04_Collar_UpperRidge",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        38.182,
+        35.501,
+        70.568
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "R1_CONN_05_TalusCone_MainCouloir": {
+      "mesh_name": "R1_CONN_05_TalusCone_MainCouloir",
+      "verts": 1144,
+      "faces": 2284,
+      "triangles": 2284,
+      "dims_xyz_m": [
+        21.126,
+        20.269,
+        12.701
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "R1_CONN_06_TalusCone_NorthCouloir": {
+      "mesh_name": "R1_CONN_06_TalusCone_NorthCouloir",
+      "verts": 1144,
+      "faces": 2284,
+      "triangles": 2284,
+      "dims_xyz_m": [
+        20.639,
+        19.121,
+        12.102
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    },
+    "R1_CONN_07_Wedge_CentralNotch": {
+      "mesh_name": "R1_CONN_07_Wedge_CentralNotch",
+      "verts": 448,
+      "faces": 892,
+      "triangles": 892,
+      "dims_xyz_m": [
+        26.014,
+        24.82,
+        36.981
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0,
+      "bvh_false_positives_non_piercing": 0
+    }
+  },
+  "before_after_geometry_comparison": {
+    "stage_3a2ar2_before": {
+      "rock_source_assets": 8,
+      "r1_rock_instances": 23,
+      "geology_cores_total": 10,
+      "r1_connection_meshes": 6,
+      "core_verts": 36733,
+      "core_triangles": 73462,
+      "test_region_verts": 111800,
+      "test_region_triangles": 223546,
+      "full_scene_instanced_verts": 583668,
+      "full_scene_instanced_triangles": 1166778,
+      "blend_size_mb": 6.484
+    },
+    "stage_3a2b01_after": {
+      "rock_source_assets": 8,
+      "r1_rock_instances": 23,
+      "geology_cores_total": 10,
+      "r1_connection_meshes": 7,
+      "core_verts": 36733,
+      "core_triangles": 73462,
+      "test_region_verts": 112248,
+      "test_region_triangles": 224438,
+      "full_scene_instanced_verts": 584116,
+      "full_scene_instanced_triangles": 1167670,
+      "blend_size_mb": 6.475,
+      "audit_elapsed_sec": 17.83
+    },
+    "delta": {
+      "rock_instances": 0,
+      "connection_meshes": 1,
+      "core_triangles": 0,
+      "test_region_triangles": 892,
+      "full_scene_instanced_triangles": 892,
+      "blend_size_mb": -0.009
+    }
+  },
+  "scene_integrity": {
+    "blend_reopen_ok": true,
+    "missing_external_dependencies": [],
+    "missing_dependency_count": 0,
+    "active_scene_mesh_objects": 172,
+    "unique_mesh_datablocks": 31
+  }
+}
