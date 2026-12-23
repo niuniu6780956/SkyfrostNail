@@ -1,0 +1,299 @@
+{
+  "stage": "3A.2B.0.2R",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02r.blend",
+  "blend_sha256": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+  "status": "PASS",
+  "b01_zone_remained_100pct_frozen": true,
+  "z01_core_to_b01_core_true_tri_intersections": 1251,
+  "back_slope_bridge_to_z01_core_tris": 1522,
+  "back_slope_bridge_to_b01_core_tris": 999,
+  "cross_region_object_contact_pairs_count": 36,
+  "total_cross_region_true_tri_contacts": 11995,
+  "ridge_continuity_profile_y184_to_224": [
+    {
+      "y_m": 184,
+      "crest_x_m": 68.0,
+      "crest_z_m": 98.92
+    },
+    {
+      "y_m": 188,
+      "crest_x_m": 68.0,
+      "crest_z_m": 93.58
+    },
+    {
+      "y_m": 192,
+      "crest_x_m": 64.0,
+      "crest_z_m": 89.1
+    },
+    {
+      "y_m": 196,
+      "crest_x_m": 64.0,
+      "crest_z_m": 90.49
+    },
+    {
+      "y_m": 200,
+      "crest_x_m": 64.0,
+      "crest_z_m": 90.64
+    },
+    {
+      "y_m": 204,
+      "crest_x_m": 64.0,
+      "crest_z_m": 87.92
+    },
+    {
+      "y_m": 208,
+      "crest_x_m": 58.0,
+      "crest_z_m": 91.43
+    },
+    {
+      "y_m": 212,
+      "crest_x_m": 56.0,
+      "crest_z_m": 96.01
+    },
+    {
+      "y_m": 216,
+      "crest_x_m": 58.0,
+      "crest_z_m": 93.52
+    },
+    {
+      "y_m": 220,
+      "crest_x_m": 56.0,
+      "crest_z_m": 92.77
+    },
+    {
+      "y_m": 224,
+      "crest_x_m": 58.0,
+      "crest_z_m": 89.08
+    }
+  ],
+  "east_back_slope_x70_profile_y184_to_224": [
+    {
+      "y_m": 184,
+      "back_x70_z_m": 96.86
+    },
+    {
+      "y_m": 188,
+      "back_x70_z_m": 74.95
+    },
+    {
+      "y_m": 192,
+      "back_x70_z_m": 73.42
+    },
+    {
+      "y_m": 196,
+      "back_x70_z_m": 70.78
+    },
+    {
+      "y_m": 200,
+      "back_x70_z_m": 67.12
+    },
+    {
+      "y_m": 204,
+      "back_x70_z_m": 61.66
+    },
+    {
+      "y_m": 208,
+      "back_x70_z_m": 58.76
+    },
+    {
+      "y_m": 212,
+      "back_x70_z_m": 76.59
+    },
+    {
+      "y_m": 216,
+      "back_x70_z_m": 73.34
+    },
+    {
+      "y_m": 220,
+      "back_x70_z_m": 49.02
+    },
+    {
+      "y_m": 224,
+      "back_x70_z_m": 49.71
+    }
+  ],
+  "min_connecting_saddle_z_m": 87.92,
+  "min_back_slope_x70_z_m": 58.76,
+  "detailed_cross_region_contacts": [
+    {
+      "z01_object": "Z01_PRIM_03_TransColHorn_A03",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 364
+    },
+    {
+      "z01_object": "Z01_PRIM_03_TransColHorn_A03",
+      "b01_object": "R1_PRIM_07_SouthRidgeSpur_A03",
+      "true_tri_contact_pairs": 293
+    },
+    {
+      "z01_object": "Z01_PRIM_08_TransCliffBridge_A01",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 518
+    },
+    {
+      "z01_object": "Z01_PRIM_08_TransCliffBridge_A01",
+      "b01_object": "R1_CONN_01_Collar_SouthWall",
+      "true_tri_contact_pairs": 446
+    },
+    {
+      "z01_object": "Z01_PRIM_08_TransCliffBridge_A01",
+      "b01_object": "R1_PRIM_01_SouthFaultWall_D02",
+      "true_tri_contact_pairs": 594
+    },
+    {
+      "z01_object": "Z01_PRIM_08_TransCliffBridge_A01",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 222
+    },
+    {
+      "z01_object": "Z01_PRIM_09_TransUpperStrata_D02",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 303
+    },
+    {
+      "z01_object": "Z01_PRIM_09_TransUpperStrata_D02",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 55
+    },
+    {
+      "z01_object": "Z01_PRIM_09_TransUpperStrata_D02",
+      "b01_object": "R1_PRIM_07_SouthRidgeSpur_A03",
+      "true_tri_contact_pairs": 111
+    },
+    {
+      "z01_object": "Z01_SEC_03_SnowBenchTrans_A02",
+      "b01_object": "R1_SEC_02_SouthBench_A02",
+      "true_tri_contact_pairs": 16
+    },
+    {
+      "z01_object": "Z01_SEC_07_TransRib_A05",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 351
+    },
+    {
+      "z01_object": "Z01_SEC_07_TransRib_A05",
+      "b01_object": "R1_CONN_01_Collar_SouthWall",
+      "true_tri_contact_pairs": 451
+    },
+    {
+      "z01_object": "Z01_SEC_07_TransRib_A05",
+      "b01_object": "R1_PRIM_01_SouthFaultWall_D02",
+      "true_tri_contact_pairs": 597
+    },
+    {
+      "z01_object": "Z01_SEC_07_TransRib_A05",
+      "b01_object": "R1_SEC_02_SouthBench_A02",
+      "true_tri_contact_pairs": 137
+    },
+    {
+      "z01_object": "Z01_SEC_09_TransShearBlock_A04",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 208
+    },
+    {
+      "z01_object": "Z01_SEC_09_TransShearBlock_A04",
+      "b01_object": "R1_CONN_01_Collar_SouthWall",
+      "true_tri_contact_pairs": 72
+    },
+    {
+      "z01_object": "Z01_SEC_09_TransShearBlock_A04",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 206
+    },
+    {
+      "z01_object": "Z01_TAL_04_TransFootBlock_A04",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 167
+    },
+    {
+      "z01_object": "Z01_TAL_04_TransFootBlock_A04",
+      "b01_object": "R1_CONN_05_TalusCone_MainCouloir",
+      "true_tri_contact_pairs": 30
+    },
+    {
+      "z01_object": "Z01_TAL_04_TransFootBlock_A04",
+      "b01_object": "R1_SEC_02_SouthBench_A02",
+      "true_tri_contact_pairs": 81
+    },
+    {
+      "z01_object": "Z01_TAL_04_TransFootBlock_A04",
+      "b01_object": "R1_TAL_04_FanScree1_A06",
+      "true_tri_contact_pairs": 46
+    },
+    {
+      "z01_object": "Z01_CONN_05_TransRidgeCollar",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 1157
+    },
+    {
+      "z01_object": "Z01_CONN_05_TransRidgeCollar",
+      "b01_object": "R1_PRIM_01_SouthFaultWall_D02",
+      "true_tri_contact_pairs": 63
+    },
+    {
+      "z01_object": "Z01_CONN_05_TransRidgeCollar",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 273
+    },
+    {
+      "z01_object": "Z01_CONN_05_TransRidgeCollar",
+      "b01_object": "R1_PRIM_07_SouthRidgeSpur_A03",
+      "true_tri_contact_pairs": 392
+    },
+    {
+      "z01_object": "Z01_CONN_06_TransWallWedge",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 534
+    },
+    {
+      "z01_object": "Z01_CONN_06_TransWallWedge",
+      "b01_object": "R1_CONN_01_Collar_SouthWall",
+      "true_tri_contact_pairs": 454
+    },
+    {
+      "z01_object": "Z01_CONN_06_TransWallWedge",
+      "b01_object": "R1_PRIM_01_SouthFaultWall_D02",
+      "true_tri_contact_pairs": 385
+    },
+    {
+      "z01_object": "Z01_CONN_06_TransWallWedge",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 132
+    },
+    {
+      "z01_object": "Z01_CONN_06_TransWallWedge",
+      "b01_object": "R1_SEC_02_SouthBench_A02",
+      "true_tri_contact_pairs": 229
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_GEO_Core_ExitEast_Sculpted",
+      "true_tri_contact_pairs": 999
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_CONN_04_Collar_UpperRidge",
+      "true_tri_contact_pairs": 31
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_PRIM_04_MidStrataTurn_A01",
+      "true_tri_contact_pairs": 90
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_PRIM_05_UpperBastion_D01",
+      "true_tri_contact_pairs": 85
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_PRIM_07_SouthRidgeSpur_A03",
+      "true_tri_contact_pairs": 553
+    },
+    {
+      "z01_object": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "b01_object": "R1_SEC_08_FractureBlock2_A04",
+      "true_tri_contact_pairs": 99
+    }
+  ]
+}

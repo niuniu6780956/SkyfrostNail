@@ -1,0 +1,25 @@
+{
+  "stage": "3A.2B.0.2R",
+  "generated_utc": "2026-12-23T03:11:17Z",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02r.blend",
+  "blend_sha256": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+  "before_b02_baseline": {
+    "z01_rock_instances": 26,
+    "z01_connection_meshes": 8,
+    "full_scene_instanced_verts": 658636,
+    "full_scene_instanced_triangles": 1316660,
+    "blend_size_mb": 8.481
+  },
+  "after_b02r_refinement": {
+    "z01_rock_instances": 29,
+    "z01_connection_meshes": 11,
+    "full_scene_instanced_verts": 670705,
+    "full_scene_instanced_triangles": 1340780,
+    "delta_triangles_vs_b02": 24120,
+    "within_50k_delta_budget": true,
+    "within_1_5m_total_budget": true,
+    "blend_size_mb": 8.593,
+    "audit_elapsed_sec": 15.13,
+    "peak_rss_memory_mb": 838.7
+  }
+}
