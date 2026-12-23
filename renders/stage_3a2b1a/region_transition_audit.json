@@ -1,0 +1,234 @@
+{
+  "stage": "3A.2B.1A",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1a.blend",
+  "blend_sha256": "2cc665aa0346ba590ffc810039ba35303baaa4ecb57f951da454a4c84b09e7d5",
+  "status": "PASS",
+  "z02a_core_to_legacy_c3_true_tris": 1017,
+  "z02a_core_to_legacy_c5_true_tris": 841,
+  "west_back_bridge_to_z02a_tris": 6875,
+  "west_back_bridge_to_legacy_tris": 613,
+  "south_bridge_to_legacy_c3_tris": 204,
+  "north_bridge_to_legacy_c5_tris": 199,
+  "min_ridge_z_y180_to_260_m": 87.32,
+  "min_west_back_x_minus90_z_m": 70.52,
+  "ridge_continuity_profile_y176_to_268": [
+    {
+      "y_m": 176,
+      "crest_x_m": -77.0,
+      "crest_z_m": 96.34
+    },
+    {
+      "y_m": 180,
+      "crest_x_m": -80.0,
+      "crest_z_m": 97.1
+    },
+    {
+      "y_m": 184,
+      "crest_x_m": -80.0,
+      "crest_z_m": 97.84
+    },
+    {
+      "y_m": 188,
+      "crest_x_m": -53.0,
+      "crest_z_m": 89.16
+    },
+    {
+      "y_m": 192,
+      "crest_x_m": -50.0,
+      "crest_z_m": 92.24
+    },
+    {
+      "y_m": 196,
+      "crest_x_m": -59.0,
+      "crest_z_m": 102.89
+    },
+    {
+      "y_m": 200,
+      "crest_x_m": -59.0,
+      "crest_z_m": 96.68
+    },
+    {
+      "y_m": 204,
+      "crest_x_m": -59.0,
+      "crest_z_m": 95.24
+    },
+    {
+      "y_m": 208,
+      "crest_x_m": -62.0,
+      "crest_z_m": 90.67
+    },
+    {
+      "y_m": 212,
+      "crest_x_m": -95.0,
+      "crest_z_m": 92.13
+    },
+    {
+      "y_m": 216,
+      "crest_x_m": -95.0,
+      "crest_z_m": 89.57
+    },
+    {
+      "y_m": 220,
+      "crest_x_m": -95.0,
+      "crest_z_m": 87.32
+    },
+    {
+      "y_m": 224,
+      "crest_x_m": -74.0,
+      "crest_z_m": 91.03
+    },
+    {
+      "y_m": 228,
+      "crest_x_m": -77.0,
+      "crest_z_m": 97.49
+    },
+    {
+      "y_m": 232,
+      "crest_x_m": -74.0,
+      "crest_z_m": 107.42
+    },
+    {
+      "y_m": 236,
+      "crest_x_m": -68.0,
+      "crest_z_m": 112.09
+    },
+    {
+      "y_m": 240,
+      "crest_x_m": -68.0,
+      "crest_z_m": 113.11
+    },
+    {
+      "y_m": 244,
+      "crest_x_m": -74.0,
+      "crest_z_m": 100.83
+    },
+    {
+      "y_m": 248,
+      "crest_x_m": -68.0,
+      "crest_z_m": 101.41
+    },
+    {
+      "y_m": 252,
+      "crest_x_m": -65.0,
+      "crest_z_m": 104.76
+    },
+    {
+      "y_m": 256,
+      "crest_x_m": -68.0,
+      "crest_z_m": 107.0
+    },
+    {
+      "y_m": 260,
+      "crest_x_m": -74.0,
+      "crest_z_m": 108.77
+    },
+    {
+      "y_m": 264,
+      "crest_x_m": -71.0,
+      "crest_z_m": 113.7
+    },
+    {
+      "y_m": 268,
+      "crest_x_m": -77.0,
+      "crest_z_m": 115.15
+    }
+  ],
+  "west_back_slope_x_minus90_profile": [
+    {
+      "y_m": 176,
+      "back_x_minus90_z_m": 88.55
+    },
+    {
+      "y_m": 180,
+      "back_x_minus90_z_m": 89.23
+    },
+    {
+      "y_m": 184,
+      "back_x_minus90_z_m": 88.95
+    },
+    {
+      "y_m": 188,
+      "back_x_minus90_z_m": 76.89
+    },
+    {
+      "y_m": 192,
+      "back_x_minus90_z_m": 70.52
+    },
+    {
+      "y_m": 196,
+      "back_x_minus90_z_m": 76.01
+    },
+    {
+      "y_m": 200,
+      "back_x_minus90_z_m": 78.6
+    },
+    {
+      "y_m": 204,
+      "back_x_minus90_z_m": 78.28
+    },
+    {
+      "y_m": 208,
+      "back_x_minus90_z_m": 79.42
+    },
+    {
+      "y_m": 212,
+      "back_x_minus90_z_m": 82.12
+    },
+    {
+      "y_m": 216,
+      "back_x_minus90_z_m": 82.36
+    },
+    {
+      "y_m": 220,
+      "back_x_minus90_z_m": 85.07
+    },
+    {
+      "y_m": 224,
+      "back_x_minus90_z_m": 87.22
+    },
+    {
+      "y_m": 228,
+      "back_x_minus90_z_m": 88.38
+    },
+    {
+      "y_m": 232,
+      "back_x_minus90_z_m": 95.13
+    },
+    {
+      "y_m": 236,
+      "back_x_minus90_z_m": 93.21
+    },
+    {
+      "y_m": 240,
+      "back_x_minus90_z_m": 93.26
+    },
+    {
+      "y_m": 244,
+      "back_x_minus90_z_m": 93.84
+    },
+    {
+      "y_m": 248,
+      "back_x_minus90_z_m": 89.75
+    },
+    {
+      "y_m": 252,
+      "back_x_minus90_z_m": 83.54
+    },
+    {
+      "y_m": 256,
+      "back_x_minus90_z_m": 96.97
+    },
+    {
+      "y_m": 260,
+      "back_x_minus90_z_m": 103.29
+    },
+    {
+      "y_m": 264,
+      "back_x_minus90_z_m": 105.92
+    },
+    {
+      "y_m": 268,
+      "back_x_minus90_z_m": 109.44
+    }
+  ]
+}

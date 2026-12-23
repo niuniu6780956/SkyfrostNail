@@ -1,0 +1,441 @@
+{
+  "stage": "3A.2B.1A",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1a.blend",
+  "blend_sha256": "2cc665aa0346ba590ffc810039ba35303baaa4ecb57f951da454a4c84b09e7d5",
+  "summary": {
+    "z02a_rock_instances": 20,
+    "z02a_connection_meshes": 8,
+    "floating_rock_count": 0,
+    "floating_rocks": [],
+    "talus_ungrounded_count": 0,
+    "all_connection_meshes_grounded": true,
+    "contact_distinction_summary": {
+      "rock_neighbor_aabb_overlap_pairs": 36,
+      "rock_neighbor_true_tri_contact_pairs": 25,
+      "aabb_only_false_contact_pairs_filtered": 11,
+      "intentional_cross_object_embedding_tri_pairs": 31825,
+      "single_mesh_illegal_intra_self_intersections": 0
+    },
+    "cameras_clearance": [
+      {
+        "camera": "Z02A_CAM_01_Overview",
+        "type": "PERSP",
+        "lens_mm": 22.0,
+        "min_clearance_m": 32.91,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_02_Front",
+        "type": "PERSP",
+        "lens_mm": 22.0,
+        "min_clearance_m": 17.82,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_03_Back",
+        "type": "PERSP",
+        "lens_mm": 22.0,
+        "min_clearance_m": 60.69,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_04_Left_North",
+        "type": "PERSP",
+        "lens_mm": 24.0,
+        "min_clearance_m": 12.77,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_05_Right_South",
+        "type": "PERSP",
+        "lens_mm": 24.0,
+        "min_clearance_m": 25.38,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_06_Top",
+        "type": "ORTHO",
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_07_HumanEye_01",
+        "type": "PERSP",
+        "lens_mm": 24.0,
+        "min_clearance_m": 3.01,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_08_HumanEye_02",
+        "type": "PERSP",
+        "lens_mm": 24.0,
+        "min_clearance_m": 3.05,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_09_RidgeSilh",
+        "type": "PERSP",
+        "lens_mm": 24.0,
+        "min_clearance_m": 8.57,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_10_FaultCloseup",
+        "type": "PERSP",
+        "lens_mm": 35.0,
+        "min_clearance_m": 25.76,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_11_RockConn",
+        "type": "PERSP",
+        "lens_mm": 36.0,
+        "min_clearance_m": 18.76,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_12_MountainFoot",
+        "type": "PERSP",
+        "lens_mm": 26.0,
+        "min_clearance_m": 9.79,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_13_Transition",
+        "type": "PERSP",
+        "lens_mm": 22.0,
+        "min_clearance_m": 26.08,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_14_EastWestBal",
+        "type": "PERSP",
+        "lens_mm": 21.0,
+        "min_clearance_m": 17.7,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_15_SnowClose_L",
+        "type": "PERSP",
+        "lens_mm": 40.0,
+        "min_clearance_m": 9.76,
+        "status": "PASS"
+      },
+      {
+        "camera": "Z02A_CAM_16_SnowClose_R",
+        "type": "PERSP",
+        "lens_mm": 40.0,
+        "min_clearance_m": 14.26,
+        "status": "PASS"
+      }
+    ],
+    "all_cameras_clear": true
+  },
+  "connection_meshes_grounding": [
+    {
+      "connection_mesh": "Z02A_CONN_01_Collar_SouthBend",
+      "z02a_core_true_tri_pairs": 1381,
+      "legacy_c3_true_tri_pairs": 90,
+      "legacy_c5_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 6,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_02_Collar_CentralCirque",
+      "z02a_core_true_tri_pairs": 776,
+      "legacy_c3_true_tri_pairs": 79,
+      "legacy_c5_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_03_Collar_NorthWall",
+      "z02a_core_true_tri_pairs": 1214,
+      "legacy_c3_true_tri_pairs": 0,
+      "legacy_c5_true_tri_pairs": 114,
+      "terrain_true_tri_pairs": 0,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_04_TransBridge_South",
+      "z02a_core_true_tri_pairs": 909,
+      "legacy_c3_true_tri_pairs": 204,
+      "legacy_c5_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_05_TransBridge_North",
+      "z02a_core_true_tri_pairs": 1125,
+      "legacy_c3_true_tri_pairs": 0,
+      "legacy_c5_true_tri_pairs": 199,
+      "terrain_true_tri_pairs": 0,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_06_BackSlope_WestBridge",
+      "z02a_core_true_tri_pairs": 6875,
+      "legacy_c3_true_tri_pairs": 386,
+      "legacy_c5_true_tri_pairs": 227,
+      "terrain_true_tri_pairs": 283,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_07_TalusFan_SouthCouloir",
+      "z02a_core_true_tri_pairs": 85,
+      "legacy_c3_true_tri_pairs": 224,
+      "legacy_c5_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 187,
+      "grounded_status": "PASS"
+    },
+    {
+      "connection_mesh": "Z02A_CONN_08_TalusFan_NorthGate",
+      "z02a_core_true_tri_pairs": 50,
+      "legacy_c3_true_tri_pairs": 216,
+      "legacy_c5_true_tri_pairs": 126,
+      "terrain_true_tri_pairs": 169,
+      "grounded_status": "PASS"
+    }
+  ],
+  "per_rock_instance_fusion_audit": [
+    {
+      "instance": "Z02A_PRIM_01_NorthBastionCrown_D01",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_D01_StratifiedRidgeMass",
+      "z02a_core_true_tri_pairs": 896,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 1045,
+      "neighbor_aabb_overlaps": 4,
+      "neighbor_true_tri_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_02_SouthBendBastion_D01",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_D01_StratifiedRidgeMass",
+      "z02a_core_true_tri_pairs": 614,
+      "legacy_cores_true_tri_pairs": 104,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 958,
+      "neighbor_aabb_overlaps": 3,
+      "neighbor_true_tri_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_03_NorthAreteSpur_A03",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_A03_JaggedRidgePeak",
+      "z02a_core_true_tri_pairs": 334,
+      "legacy_cores_true_tri_pairs": 269,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 1205,
+      "neighbor_aabb_overlaps": 3,
+      "neighbor_true_tri_contacts": 2,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_04_LowerBendCliff_A01",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "z02a_core_true_tri_pairs": 480,
+      "legacy_cores_true_tri_pairs": 265,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 1183,
+      "neighbor_aabb_overlaps": 5,
+      "neighbor_true_tri_contacts": 4,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_05_CentralCirqueWall_D02",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_D02_FracturedCliffEscarpment",
+      "z02a_core_true_tri_pairs": 693,
+      "legacy_cores_true_tri_pairs": 133,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 1240,
+      "neighbor_aabb_overlaps": 10,
+      "neighbor_true_tri_contacts": 7,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_06_UpperNorthWall_A01",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_A01_TiltedFaultWall",
+      "z02a_core_true_tri_pairs": 407,
+      "legacy_cores_true_tri_pairs": 98,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 625,
+      "neighbor_aabb_overlaps": 8,
+      "neighbor_true_tri_contacts": 6,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_PRIM_07_ExitGateButtress_D02",
+      "collection": "Z02A_PRIMARY_STRATA",
+      "shared_mesh": "ROCK_D02_FracturedCliffEscarpment",
+      "z02a_core_true_tri_pairs": 668,
+      "legacy_cores_true_tri_pairs": 372,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 1585,
+      "neighbor_aabb_overlaps": 7,
+      "neighbor_true_tri_contacts": 5,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_01_SouthSnowTerrace_A02",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "z02a_core_true_tri_pairs": 317,
+      "legacy_cores_true_tri_pairs": 71,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 713,
+      "neighbor_aabb_overlaps": 3,
+      "neighbor_true_tri_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_02_CirqueSnowShelf_A02",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "z02a_core_true_tri_pairs": 224,
+      "legacy_cores_true_tri_pairs": 337,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 570,
+      "neighbor_aabb_overlaps": 4,
+      "neighbor_true_tri_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_03_NorthGateBench_A02",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A02_SteppedTerrace",
+      "z02a_core_true_tri_pairs": 253,
+      "legacy_cores_true_tri_pairs": 294,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 563,
+      "neighbor_aabb_overlaps": 4,
+      "neighbor_true_tri_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_04_SouthCouloirRib_A05",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "z02a_core_true_tri_pairs": 290,
+      "legacy_cores_true_tri_pairs": 165,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 583,
+      "neighbor_aabb_overlaps": 3,
+      "neighbor_true_tri_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_05_NorthCouloirRib_A05",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A05_ErodedPillar",
+      "z02a_core_true_tri_pairs": 294,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 696,
+      "neighbor_aabb_overlaps": 6,
+      "neighbor_true_tri_contacts": 5,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_06_SouthTransitionBlock_A04",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "z02a_core_true_tri_pairs": 0,
+      "legacy_cores_true_tri_pairs": 178,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 670,
+      "neighbor_aabb_overlaps": 2,
+      "neighbor_true_tri_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_SEC_07_UpperShearBlock_A04",
+      "collection": "Z02A_SECONDARY_FRACTURES",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "z02a_core_true_tri_pairs": 338,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 320,
+      "neighbor_aabb_overlaps": 6,
+      "neighbor_true_tri_contacts": 3,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_01_SouthFootBlock_A04",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "z02a_core_true_tri_pairs": 248,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 213,
+      "neighbor_aabb_overlaps": 1,
+      "neighbor_true_tri_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_02_MidCouloirBlock_A04",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "z02a_core_true_tri_pairs": 274,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 562,
+      "neighbor_aabb_overlaps": 2,
+      "neighbor_true_tri_contacts": 1,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_03_NorthGateBlock_A04",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A04_FracturedBoulder",
+      "z02a_core_true_tri_pairs": 247,
+      "legacy_cores_true_tri_pairs": 173,
+      "terrain_true_tri_pairs": 0,
+      "connection_mesh_tri_pairs": 267,
+      "neighbor_aabb_overlaps": 0,
+      "neighbor_true_tri_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_04_SouthRoadScree_A06",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "z02a_core_true_tri_pairs": 162,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 173,
+      "connection_mesh_tri_pairs": 131,
+      "neighbor_aabb_overlaps": 0,
+      "neighbor_true_tri_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_05_MidBendScree_A06",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "z02a_core_true_tri_pairs": 179,
+      "legacy_cores_true_tri_pairs": 0,
+      "terrain_true_tri_pairs": 20,
+      "connection_mesh_tri_pairs": 244,
+      "neighbor_aabb_overlaps": 1,
+      "neighbor_true_tri_contacts": 0,
+      "support_status": "PASS"
+    },
+    {
+      "instance": "Z02A_TAL_06_NorthExitScree_A06",
+      "collection": "Z02A_TALUS_TRANSITION",
+      "shared_mesh": "ROCK_A06_TalusScreeCluster",
+      "z02a_core_true_tri_pairs": 192,
+      "legacy_cores_true_tri_pairs": 227,
+      "terrain_true_tri_pairs": 149,
+      "connection_mesh_tri_pairs": 109,
+      "neighbor_aabb_overlaps": 0,
+      "neighbor_true_tri_contacts": 0,
+      "support_status": "PASS"
+    }
+  ]
+}
