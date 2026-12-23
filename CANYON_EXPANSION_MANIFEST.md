@@ -1,10 +1,10 @@
-# Stage 3A.2B.0.2 / 0.2R — Z-01 相邻峡谷扩建与局部精修清单（CANYON_EXPANSION_MANIFEST）
+# Stage 3A.2B.0.2 / 0.2R / 1A — 峡谷分区扩建资产与地质结构清单（CANYON_EXPANSION_MANIFEST）
 
-> **最新阶段**：Stage 3A.2B.0.2R（Z-01 局部地质融合精修，基线 B0.2 `b3ccd6b25110ce45479903cb93ff4f5aabe637bc`）  
-> **分支**：`stage-3a2b0-canyon-expansion`  
-> **最新交付工程（B0.2R）**：`dragonspine_canyon_expansion_v3a2b02r.blend`（Git LFS 托管，SHA-256：`2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07`，体积 `8.593 MB`，全场景 `1,340,780` 三角面，较 B0.2 净增 `+24,120 ≤ 50,000`）  
-> **保留基线工程（B0.2）**：`dragonspine_canyon_expansion_v3a2b02.blend`（Git LFS 托管，SHA-256：`560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c`，体积 `8.481 MB`，100% 保留未覆盖）  
-> **上游冻结基线（B0.1）**：`dragonspine_geology_finalized_v3a2b01.blend`（SHA-256：`d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5`，B0.1 全部 `R1_*` 对象 100% 零改动）
+> **最新阶段**：Stage 3A.2B.1A（西岸北段 `Z-02A` 地质扩建，基线 B0.2R `e18429b048b5d9de036403c9175797c1f4c91e05`）  
+> **最新分支**：`stage-3a2b1a-west-north-expansion`  
+> **最新交付工程（B1A）**：`dragonspine_canyon_expansion_v3a2b1a.blend`（Git LFS 托管，SHA-256：`12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a`，体积 `10.118 MB`，全场景 `1,452,298` 三角面，较 B0.2R 净增 `+111,518 ≤ 120,000`）  
+> **冻结基线工程（B0.2R）**：`dragonspine_canyon_expansion_v3a2b02r.blend`（Git LFS 托管，SHA-256：`2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07`，体积 `8.593 MB`，100% 冻结未改动）  
+> **历史保留工程（B0.2 / B0.1）**：`dragonspine_canyon_expansion_v3a2b02.blend` 与 `dragonspine_geology_finalized_v3a2b01.blend` 100% 完整保留零覆盖。
 
 ---
 
@@ -142,3 +142,26 @@
 
 ### 7.5 同步重算 Z-01 风积雪（`Z01_SNOW_TEST`，原版未改 `verify_snow_physics` 6/6 PASS）
 - `Z01_SNOW_01_MidTerrace`（`932` 面）、`Z01_SNOW_02_UpperShelf`（`1,288` 面）、`Z01_SNOW_03_TransBench`（`1,052` 面）全部 `max_hover=0.0m, float=0.0%, regions=0, nm=0, deg=0, selfInt=0` PASS。
+
+---
+
+## 八、Stage 3A.2B.1A 西岸北段（`Z-02A`）新增资产清单
+
+> **施工范围**：`X=[-95.0, -10.0]m, Y=[185.0, 255.0]m`（南/北/西实心咬合 `Y∈[178,263], X∈[-102,-10]`）；归档 13 个旧 Z-02A 岩体至 `Z02A_BASELINE_REFERENCE`（`-81,776` 面）；仅局部内凹 `GEO_Core_03 / GEO_Core_05` 内区 `428` 顶点（区外 `0.000m` 漂移）。东岸 `B0.1 (R1_*)`、`Z-01 (Z01_*)`、`213` 严格冻结对象、`8` 共享岩源与 `49` 既有相机 100% 零改动。
+
+### 8.1 独立西岸花岗岩核心（`Z02A_GEOLOGY_CORE`，1 个）
+- `Z02A_GEO_Core_WestNorth_Sculpted`：`25,956` 顶点 / `51,908` 三角面，`maxZ=114.80m`，`+22°→+28°` 反向共轭走向 + 47 平面连续内削 + `13.0°` 锐边，单连通全闭合零自交。
+
+### 8.2 三级西岸岩体实例（20 个，100% 复用 8 款冻结共享源网格，`floating=0`）
+- **一级主岩体（`Z02A_PRIMARY_STRATA`，7 个）**：`Z02A_PRIM_01_NorthBastionCrown_D01`、`Z02A_PRIM_02_SouthBendBastion_D01`、`Z02A_PRIM_03_NorthAreteSpur_A03`、`Z02A_PRIM_04_LowerBendCliff_A01`、`Z02A_PRIM_05_CentralCirqueWall_D02`、`Z02A_PRIM_06_UpperNorthWall_A01`、`Z02A_PRIM_07_ExitGateButtress_D02`；
+- **二级次级岩层（`Z02A_SECONDARY_FRACTURES`，7 个）**：`Z02A_SEC_01_SouthSnowTerrace_A02`、`Z02A_SEC_02_CirqueSnowShelf_A02`、`Z02A_SEC_03_NorthGateBench_A02`、`Z02A_SEC_04_SouthCouloirRib_A05`、`Z02A_SEC_05_NorthCouloirRib_A05`、`Z02A_SEC_06_SouthTransitionBlock_A04`、`Z02A_SEC_07_UpperShearBlock_A04`；
+- **三级坡脚碎岩（`Z02A_TALUS_TRANSITION`，6 个，道路零侵入）**：`Z02A_TAL_01_SouthFootBlock_A04`、`Z02A_TAL_02_MidCouloirBlock_A04`、`Z02A_TAL_03_NorthGateBlock_A04`、`Z02A_TAL_04_SouthRoadScree_A06`、`Z02A_TAL_05_MidBendScree_A06`、`Z02A_TAL_06_NorthExitScree_A06`。
+
+### 8.3 全闭合地质连接与倒石堆扇（`Z02A_CONNECTION_GEOMETRY`，8 个，均 `open=0, nm=0, deg=0, intra=0`）
+- `Z02A_CONN_01_Collar_SouthBend`（`1,916` 面）、`Z02A_CONN_02_Collar_CentralCirque`（`1,916` 面）、`Z02A_CONN_03_Collar_NorthWall`（`1,916` 面）、`Z02A_CONN_04_TransBridge_South`（`1,916` 面）、`Z02A_CONN_05_TransBridge_North`（`1,916` 面）、`Z02A_CONN_06_BackSlope_WestBridge`（`2,236` 面）、`Z02A_CONN_07_TalusFan_SouthCouloir`（`2,108` 面）、`Z02A_CONN_08_TalusFan_NorthGate`（`2,108` 面）。
+
+### 8.4 局部风积雪验证体（`Z02A_SNOW_TEST`，5 个新增 + 6 个保留 = 11/11 PASS）
+- `Z02A_SNOW_01_SouthTerrace`（`1,124` 面）、`Z02A_SNOW_02_CirqueBench`（`1,204` 面）、`Z02A_SNOW_03_MidWallShelf`（`1,044` 面）、`Z02A_SNOW_04_NorthUpperBench`（`980` 面）、`Z02A_SNOW_05_FootApronDrift`（`1,384` 面），全部通过未改版 `verify_snow_physics.py`。
+
+### 8.5 专用验收相机（`Z02A_REVIEW_CAMERAS`，16 台全净空 PASS）
+- 新增 `Z02A_CAM_01..16`（16/16 净空 PASS），既有 `49` 台正式相机 100% 零改动。

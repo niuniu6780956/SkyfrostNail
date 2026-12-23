@@ -1,0 +1,43 @@
+{
+  "stage": "3A.2B.1A",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1a.blend",
+  "blend_sha256": "12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a",
+  "before_b02r_blend_file": "dragonspine_canyon_expansion_v3a2b02r.blend",
+  "before_b02r_blend_sha256": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+  "generated_utc": "2026-12-23T08:09:08Z",
+  "render_engine": "CYCLES (CPU, OpenImageDenoise, AgX - Medium High Contrast, exposure=-0.05)",
+  "total_render_wall_sec": 103.5,
+  "all_before_panels_from_actual_b02r_blend": true,
+  "required_20_renders": [
+    "Z02A_Region_Map.png",
+    "Z02A_Baseline_Clay.png",
+    "Z02A_Spatial_Blockout.png",
+    "Z02A_CoreOnly.png",
+    "Z02A_Final_Overview.png",
+    "Z02A_Final_Front.png",
+    "Z02A_Final_Back.png",
+    "Z02A_Final_Left.png",
+    "Z02A_Final_Right.png",
+    "Z02A_Final_Top.png",
+    "Z02A_HumanEye_01.png",
+    "Z02A_HumanEye_02.png",
+    "Z02A_Ridge_Silhouette.png",
+    "Z02A_FaultStrata_Closeup.png",
+    "Z02A_RockCore_Connection.png",
+    "Z02A_MountainFoot.png",
+    "Z02A_Region_Transition.png",
+    "Canyon_EastWest_Balance.png",
+    "B02R_vs_B1A_Overview.png",
+    "Z02A_SnowRock_Closeup.png"
+  ],
+  "all_20_present": true,
+  "per_view_parameters": {
+    "Z02A_SnowRock_Closeup.png": {
+      "camera": "Z02A_CAM_15_SnowClose_L + Z02A_CAM_16_SnowClose_R",
+      "mode": "full_snow",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 22,
+      "render_sec": 101.8
+    }
+  }
+}
