@@ -829,6 +829,132 @@ def _build_z02a_faceted_talus_fan(name, apex_xy, toe_xy, half_width, thickness, 
 # ==============================================================================
 # STEP 4 (B1A.4): 5 REPRESENTATIVE SKY-OPEN WIND-DRIFTED SNOWPACKS (4-8 REQUIRED!)
 # ==============================================================================
+def _build_z02a_clean_snow(snow_name, rock_obj, world_center_xy, rx=4.6, ry=4.2,
+                           thick_back=0.74, thick_front=0.18, wind_dir=(0.75, 0.66)):
+    """Step-safe wind-drifted snowpack builder: identical to build_z01_wind_drift_snow EXCEPT
+    rejects any grid cell with vertical cliff jump (max_z - min_z > 1.25m) so ZERO vertical
+    snow ribbons can ever bridge between upper and lower rock ledges!"""
+    hidden_prev = []
+    for cname in ("Z01_SNOW_TEST", "R1_SNOW_TEST", "SNOW_TEST", "Z02A_SNOW_TEST",
+                  "R1_BASELINE_REFERENCE", "Z01_BASELINE_REFERENCE", "Z02A_BASELINE_REFERENCE"):
+        col = bpy.data.collections.get(cname)
+        if col:
+            for o in col.objects:
+                if not o.hide_viewport:
+                    o.hide_viewport = True
+                    hidden_prev.append(o)
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    sc = bpy.context.scene
+
+    ctr_x, ctr_y = world_center_xy
+    nu, nv = 24, 24
+    pts_top = [[None] * nu for _ in range(nv)]
+    valid = [[False] * nu for _ in range(nv)]
+    wd = Vector((wind_dir[0], wind_dir[1])).normalized()
+
+    for j in range(nv):
+        v_norm = (j / (nv - 1)) * 2.0 - 1.0
+        for i in range(nu):
+            u_norm = (i / (nu - 1)) * 2.0 - 1.0
+            ang = math.atan2(v_norm, u_norm)
+            r_lim = 0.92 + 0.14 * math.sin(3.0 * ang + 0.7) + 0.08 * math.cos(5.0 * ang - 0.4)
+            r_rad = math.hypot(u_norm, v_norm)
+            if r_rad > r_lim:
+                continue
+            wx = ctr_x + u_norm * rx
+            wy = ctr_y + v_norm * ry
+            ok, loc, nrm, _, hit_obj, _ = sc.ray_cast(deps, Vector((wx, wy, 240.0)), Vector((0.0, 0.0, -1.0)))
+            if not ok or hit_obj != rock_obj or nrm.z < 0.46:
+                continue
+            edge_fade = _smoothstep(r_lim, r_lim * 0.30, r_rad)
+            wind_t = _clamp(0.5 + 0.5 * (u_norm * wd.x + v_norm * wd.y), 0.0, 1.0)
+            ripple = 0.05 * math.sin(wx * 0.95 + wy * 0.55) * edge_fade
+            thick = (thick_front + (thick_back - thick_front) * (wind_t ** 1.30)) * (0.28 + 0.72 * edge_fade) + ripple
+            thick = max(0.12, thick)
+            pts_top[j][i] = (loc.x, loc.y, loc.z, thick)
+            valid[j][i] = True
+
+    for o in hidden_prev:
+        o.hide_viewport = False
+
+    # Keep ONLY step-continuous cells (max_z - min_z <= 1.25m -> ZERO vertical cliff ribbons!)
+    cells = set()
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            if valid[j][i] and valid[j][i + 1] and valid[j + 1][i + 1] and valid[j + 1][i]:
+                zs = (pts_top[j][i][2], pts_top[j][i + 1][2], pts_top[j + 1][i + 1][2], pts_top[j + 1][i][2])
+                if (max(zs) - min(zs)) <= 1.25:
+                    cells.add((i, j))
+    if not cells:
+        raise RuntimeError(f"No valid continuous sky-open terrace cells found for {snow_name} on {rock_obj.name}")
+
+    visited = set()
+    best_comp = set()
+    for c in cells:
+        if c in visited:
+            continue
+        comp = set()
+        stack = [c]
+        while stack:
+            ci, cj = stack.pop()
+            if (ci, cj) in visited or (ci, cj) not in cells:
+                continue
+            visited.add((ci, cj))
+            comp.add((ci, cj))
+            for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nb = (ci + di, cj + dj)
+                if nb in cells and nb not in visited:
+                    stack.append(nb)
+        if len(comp) > len(best_comp):
+            best_comp = comp
+
+    bm = bmesh.new()
+    top_v, bot_v = {}, {}
+    for (ci, cj) in best_comp:
+        for di in (0, 1):
+            for dj in (0, 1):
+                key = (ci + di, cj + dj)
+                if key not in top_v:
+                    wx, wy, wz, th = pts_top[key[1]][key[0]]
+                    top_v[key] = bm.verts.new((wx, wy, wz + th))
+                    bot_v[key] = bm.verts.new((wx, wy, wz - 0.24))
+
+    for (ci, cj) in best_comp:
+        t00, t10, t11, t01 = top_v[(ci, cj)], top_v[(ci + 1, cj)], top_v[(ci + 1, cj + 1)], top_v[(ci, cj + 1)]
+        b00, b10, b11, b01 = bot_v[(ci, cj)], bot_v[(ci + 1, cj)], bot_v[(ci + 1, cj + 1)], bot_v[(ci, cj + 1)]
+        bm.faces.new((t00, t10, t11)); bm.faces.new((t00, t11, t01))
+        bm.faces.new((b00, b11, b10)); bm.faces.new((b00, b01, b11))
+
+    # Perimeter skirt walls where neighbor cell is absent
+    for (ci, cj) in best_comp:
+        if (ci, cj - 1) not in best_comp:
+            bm.faces.new((bot_v[(ci, cj)], bot_v[(ci + 1, cj)], top_v[(ci + 1, cj)]))
+            bm.faces.new((bot_v[(ci, cj)], top_v[(ci + 1, cj)], top_v[(ci, cj)]))
+        if (ci, cj + 1) not in best_comp:
+            bm.faces.new((bot_v[(ci + 1, cj + 1)], bot_v[(ci, cj + 1)], top_v[(ci, cj + 1)]))
+            bm.faces.new((bot_v[(ci + 1, cj + 1)], top_v[(ci, cj + 1)], top_v[(ci + 1, cj + 1)]))
+        if (ci - 1, cj) not in best_comp:
+            bm.faces.new((bot_v[(ci, cj + 1)], bot_v[(ci, cj)], top_v[(ci, cj)]))
+            bm.faces.new((bot_v[(ci, cj + 1)], top_v[(ci, cj)], top_v[(ci, cj + 1)]))
+        if (ci + 1, cj) not in best_comp:
+            bm.faces.new((bot_v[(ci + 1, cj)], bot_v[(ci + 1, cj + 1)], top_v[(ci + 1, cj + 1)]))
+            bm.faces.new((bot_v[(ci + 1, cj)], top_v[(ci + 1, cj + 1)], top_v[(ci + 1, cj)]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    for f in bm.faces:
+        f.smooth = True
+
+    col_snow = ensure_collection("Z02A_SNOW_TEST")
+    me = bpy.data.meshes.new(snow_name)
+    me.materials.append(get_snow_material())
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(snow_name, me)
+    col_snow.objects.link(obj)
+    return obj
+
+
 def build_z02a_snowpacks():
     col_snow = ensure_collection("Z02A_SNOW_TEST")
     for o in list(col_snow.objects):
@@ -838,8 +964,7 @@ def build_z02a_snowpacks():
             bpy.data.meshes.remove(me)
     bpy.context.view_layer.update()
 
-    # Use actual downward sky-open scene raycast (exact same criterion as build_z01_wind_drift_snow!)
-    # to pick the largest truly sky-open gentle terrace center on each candidate Z-02A rock/apron!
+    # Use actual downward sky-open scene raycast to pick the largest truly sky-open gentle terrace center!
     deps = bpy.context.evaluated_depsgraph_get()
     sc = bpy.context.scene
 
@@ -858,15 +983,13 @@ def build_z02a_snowpacks():
                     hits.append(loc.copy())
         if len(hits) < 6:
             return None, len(hits)
-        # Pick hit with maximum local neighbor density (broadest flat snow-catching bench!)
         best_pt, best_cnt = hits[0], -1
         for p in hits:
-            cnt = sum(1 for q in hits if math.hypot(p.x - q.x, p.y - q.y) < 3.5)
+            cnt = sum(1 for q in hits if math.hypot(p.x - q.x, p.y - q.y) < 3.5 and abs(p.z - q.z) < 1.8)
             if cnt > best_cnt:
                 best_cnt, best_pt = cnt, p
         return (best_pt.x, best_pt.y), len(hits)
 
-    # 5 diverse snow slots (with fallback priority per slot so we always get 5 crisp sky-open snowpacks!)
     slot_candidates = [
         ("Z02A_SNOW_01_SouthTerrace",    ["Z02A_SEC_01_SouthSnowTerrace_A02", "Z02A_PRIM_04_LowerBendCliff_A01", "Z02A_PRIM_02_SouthBendBastion_D01"], 4.6, 4.2, 0.72, 0.18),
         ("Z02A_SNOW_02_CirqueBench",     ["Z02A_SEC_02_CirqueSnowShelf_A02",  "Z02A_PRIM_05_CentralCirqueWall_D02", "Z02A_SEC_07_UpperShearBlock_A04"], 4.8, 4.4, 0.76, 0.20),
@@ -889,8 +1012,7 @@ def build_z02a_snowpacks():
             if cxy is None:
                 continue
             try:
-                sobj = build_z01_wind_drift_snow(sname, rock, cxy, rx=rx, ry=ry, thick_back=tb, thick_front=tf)
-                # Ensure strict closed manifold (zero corner pinch non-manifold edge!)
+                sobj = _build_z02a_clean_snow(sname, rock, cxy, rx=rx, ry=ry, thick_back=tb, thick_front=tf)
                 bm_chk = bmesh.new()
                 bm_chk.from_mesh(sobj.data)
                 nm_cnt = sum(1 for e in bm_chk.edges if not e.is_manifold)
@@ -900,14 +1022,10 @@ def build_z02a_snowpacks():
                     bpy.data.objects.remove(sobj, do_unlink=True)
                     if me_bad and me_bad.users == 0:
                         bpy.data.meshes.remove(me_bad)
-                    # Retry slightly tighter radius to avoid corner-only cell pinch
-                    sobj = build_z01_wind_drift_snow(sname, rock, cxy, rx=rx * 0.82, ry=ry * 0.82, thick_back=tb, thick_front=tf)
-                for c in list(sobj.users_collection):
-                    c.objects.unlink(sobj)
-                col_snow.objects.link(sobj)
+                    sobj = _build_z02a_clean_snow(sname, rock, cxy, rx=rx * 0.82, ry=ry * 0.82, thick_back=tb, thick_front=tf)
                 used_rocks.add(rname)
                 built_snow[sname] = sobj
-                print(f"  [B1A.4] Built {sname} on {rname} @ ({cxy[0]:.1f},{cxy[1]:.1f}) [hits={nhits}]: {len(sobj.data.polygons)} tris")
+                print(f"  [B1A.4] Built step-clean {sname} on {rname} @ ({cxy[0]:.1f},{cxy[1]:.1f}) [hits={nhits}]: {len(sobj.data.polygons)} tris")
                 placed = True
                 break
             except RuntimeError:
@@ -915,7 +1033,7 @@ def build_z02a_snowpacks():
         if not placed:
             raise RuntimeError(f"Could not place {sname} on any candidate in {cands}")
 
-    # Aim Z02A_CAM_15_SnowClose_L & Z02A_CAM_16_SnowClose_R cleanly at Z02A_SNOW_02 & Z02A_SNOW_04 (35 deg elevated!)
+    # Aim Z02A_CAM_15_SnowClose_L & Z02A_CAM_16_SnowClose_R cleanly at Z02A_SNOW_02 & Z02A_SNOW_04!
     for cam_name, sname in (("Z02A_CAM_15_SnowClose_L", "Z02A_SNOW_02_CirqueBench"),
                             ("Z02A_CAM_16_SnowClose_R", "Z02A_SNOW_04_NorthUpperBench")):
         cam = bpy.data.objects.get(cam_name)

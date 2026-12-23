@@ -1,7 +1,7 @@
 {
   "stage": "3A.2B.1A",
   "blend_file": "dragonspine_canyon_expansion_v3a2b1a.blend",
-  "blend_sha256": "2cc665aa0346ba590ffc810039ba35303baaa4ecb57f951da454a4c84b09e7d5",
+  "blend_sha256": "12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a",
   "shared_rock_meshes_8_topology": {
     "A01": {
       "mesh_name": "ROCK_A01_TiltedFaultWall",
@@ -338,7 +338,7 @@
       "dims_xyz_m": [
         8.4,
         6.574,
-        3.037
+        2.79
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -351,13 +351,13 @@
     },
     "Z02A_SNOW_02_CirqueBench": {
       "mesh_name": "Z02A_SNOW_02_CirqueBench",
-      "verts": 440,
-      "faces": 876,
-      "triangles": 876,
+      "verts": 604,
+      "faces": 1204,
+      "triangles": 1204,
       "dims_xyz_m": [
         9.183,
-        4.974,
-        16.854
+        7.27,
+        3.51
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -370,13 +370,13 @@
     },
     "Z02A_SNOW_03_MidWallShelf": {
       "mesh_name": "Z02A_SNOW_03_MidWallShelf",
-      "verts": 606,
-      "faces": 1208,
-      "triangles": 1208,
+      "verts": 524,
+      "faces": 1044,
+      "triangles": 1044,
       "dims_xyz_m": [
-        6.888,
-        5.99,
-        7.171
+        8.0,
+        6.574,
+        2.816
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -395,7 +395,7 @@
       "dims_xyz_m": [
         7.096,
         7.27,
-        3.089
+        2.852
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -408,13 +408,13 @@
     },
     "Z02A_SNOW_05_FootApronDrift": {
       "mesh_name": "Z02A_SNOW_05_FootApronDrift",
-      "verts": 696,
-      "faces": 1388,
-      "triangles": 1388,
+      "verts": 692,
+      "faces": 1384,
+      "triangles": 1384,
       "dims_xyz_m": [
         8.417,
         6.957,
-        8.894
+        8.638
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
