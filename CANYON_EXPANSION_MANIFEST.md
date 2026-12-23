@@ -1,9 +1,10 @@
-# Stage 3A.2B.0.2 — Z-01 相邻峡谷扩建资产与地质结构清单（CANYON_EXPANSION_MANIFEST）
+# Stage 3A.2B.0.2 / 0.2R — Z-01 相邻峡谷扩建与局部精修清单（CANYON_EXPANSION_MANIFEST）
 
-> **阶段**：Stage 3A.2B.0.2（相邻峡谷地质扩建与连续性验证）  
+> **最新阶段**：Stage 3A.2B.0.2R（Z-01 局部地质融合精修，基线 B0.2 `b3ccd6b25110ce45479903cb93ff4f5aabe637bc`）  
 > **分支**：`stage-3a2b0-canyon-expansion`  
-> **交付工程**：`dragonspine_canyon_expansion_v3a2b02.blend`（Git LFS 托管，SHA-256：`560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c`，体积 `8.481 MB`）  
-> **上游冻结基线**：`dragonspine_geology_finalized_v3a2b01.blend`（SHA-256：`d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5`，B0.1 全部 `R1_*` 对象 100% 零改动）
+> **最新交付工程（B0.2R）**：`dragonspine_canyon_expansion_v3a2b02r.blend`（Git LFS 托管，SHA-256：`2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07`，体积 `8.593 MB`，全场景 `1,340,780` 三角面，较 B0.2 净增 `+24,120 ≤ 50,000`）  
+> **保留基线工程（B0.2）**：`dragonspine_canyon_expansion_v3a2b02.blend`（Git LFS 托管，SHA-256：`560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c`，体积 `8.481 MB`，100% 保留未覆盖）  
+> **上游冻结基线（B0.1）**：`dragonspine_geology_finalized_v3a2b01.blend`（SHA-256：`d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5`，B0.1 全部 `R1_*` 对象 100% 零改动）
 
 ---
 
@@ -109,4 +110,35 @@
 
 ## 六、专用验收相机集合（`Z01_REVIEW_CAMERAS`，16 台，全部净空 PASS）
 
-原有 33 台正式相机（`REVIEW_CAMERAS` 13 + `R1_REVIEW_CAMERAS` 12 + `R2_INSPECTION_CAMERAS` 8）**100% 零改动**；新增 16 台 `Z01_CAM_01..16` 全部通过全场景岩壁/核心体净空审计（`16/16 PASS`）。
+原有 33 台正式相机（`REVIEW_CAMERAS` 13 + `R1_REVIEW_CAMERAS` 12 + `R2_INSPECTION_CAMERAS` 8）及 B0.2 新增 16 台 `Z01_CAM_01..16` 共 **49 台既有正式相机 100% 零改动**（`camera_drifts = []`），且全部通过全场景岩壁/核心体净空审计（`16/16 PASS`）。
+
+---
+
+## 七、Stage 3A.2B.0.2R 增量精修清单（严格限定 Z-01，零重构整山）
+
+> **约束核验**：B0.1 全部 `R1_*` 对象、`166` 个严格冻结对象、`8` 款共享源网格、`49` 台既有相机及 `9` 份历史保护文件（含 `v3a2b02.blend`）SHA-256 均 100% 零改动；全场景三角面净增 `+24,120`（≤ `+50,000` 预算）。
+
+### 7.1 核心原地精修（`+0` 三角面）
+- `Z01_GEO_Core_EastMid_Sculpted`：东北背坡（`X>64, Y>170`）平滑内收 `-12.1m` 至 `X=79.8m` 对齐冻结 B0.1 东麓 `X=80.0m`；SE 岩肩微锯齿区局域两轮弛豫；下中段（`Z=14..42m`）新增 6 道定向仅内削硬质花岗岩切面（保持 `34,876` 顶点 / `69,748` 面全闭合零自交）。
+
+### 7.2 既有 Z-01 岩石实例位姿深度嵌入精修（14 个）
+- 岩台与主壁融合：`Z01_SEC_04_SouthLedge_A02`、`Z01_SEC_01_SnowTerraceMid_A02`、`Z01_SEC_02_SnowShelfUpper_A02`、`Z01_PRIM_05_CentralProw_D02`、`Z01_PRIM_07_NorthBastionWall_D02`、`Z01_SEC_05_SouthRib_A05`、`Z01_SEC_06_NorthCouloirRib_A05`、`Z01_SEC_07_TransRib_A05`、`Z01_SEC_08_MidShearBlock_A04`（位移 `+2.0..+3.0m X`, `-1.8..-3.2m Z`，顺应 `-26°..-34°` 主断层倾角）；
+- 路缘碎石黑缝消除：`Z01_TAL_02_MidFootBlock_A04`（`-0.95m Z`）、`Z01_TAL_05/06/07/08`（`-0.55..-0.65m Z`）。
+
+### 7.3 新增/重建地质连接体（`Z01_CONNECTION_GEOMETRY` 扩至 11 个，全部全闭合流形）
+| 对象名称 | 变更类型 | 顶点数 | 三角面数 | 地质职责与接触审计 |
+|---|---|---:|---:|---|
+| `Z01_CONN_06_TransWallWedge` | 重建加厚 | `960` | `1,916` | `-27°` 跨区岩壁桥接（与 B0.1 真实嵌入 `1,734` 对三角） |
+| `Z01_CONN_09_BackSlope_ContinuityBridge` | **新建** | `1,904` | `3,804` | `X=[56..79.8], Y=[188..224]` 6 平面切削背坡连续桥（与 Z-01 咬合 `1,522` 对、与 B0.1 咬合 `999` 对，彻底消除背坡竖直折痕） |
+| `Z01_CONN_10_MidWall_FusionWedge` | **新建** | `960` | `1,916` | 中段岩壁与核心交界定向融合楔（`-30°`） |
+| `Z01_CONN_11_TalusFan_MidApron` | **新建** | `1,144` | `2,284` | 中段山脚多级块面缓冲倒石堆扇（道路 100% 净空） |
+
+### 7.4 新增重力分级山脚碎岩实例（`Z01_TALUS_TRANSITION` 扩至 11 个，全部复用冻结源网格）
+| 实例名称 | 共享源网格 | 世界坐标 `(X, Y)` | 潜深 / 缩放 | 接地审计 |
+|---|---|---|---|---|
+| `Z01_TAL_09_MidApronUpperBlock_A04` | `ROCK_A04_FracturedBoulder` | `(34.8, 165.0)` | `2.85m` / `(1.36, 1.24, 1.20)` | PASS |
+| `Z01_TAL_10_MidApronSlab_A04` | `ROCK_A04_FracturedBoulder` | `(29.8, 154.0)` | `2.35m` / `(1.18, 1.08, 1.02)` | PASS |
+| `Z01_TAL_11_MidApronScree_A06` | `ROCK_A06_TalusScreeCluster` | `(25.8, 162.5)` | `1.65m` / `(1.42, 1.30, 1.15)` | PASS |
+
+### 7.5 同步重算 Z-01 风积雪（`Z01_SNOW_TEST`，原版未改 `verify_snow_physics` 6/6 PASS）
+- `Z01_SNOW_01_MidTerrace`（`932` 面）、`Z01_SNOW_02_UpperShelf`（`1,288` 面）、`Z01_SNOW_03_TransBench`（`1,052` 面）全部 `max_hover=0.0m, float=0.0%, regions=0, nm=0, deg=0, selfInt=0` PASS。

@@ -1,0 +1,136 @@
+{
+  "stage": "3A.2B.0.2R",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b02r.blend",
+  "blend_sha256": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+  "before_b02_blend_file": "dragonspine_canyon_expansion_v3a2b02.blend",
+  "before_b02_blend_sha256": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
+  "generated_utc": "2026-12-23T03:32:42Z",
+  "render_engine": "CYCLES (CPU, OpenImageDenoise, AgX - Medium High Contrast, exposure=-0.05)",
+  "total_render_wall_sec": 1140.9,
+  "all_before_panels_from_actual_b02_blend": true,
+  "required_15_renders": [
+    "Refinement_Final_Overview.png",
+    "Refinement_Final_Front.png",
+    "Refinement_Final_Back_Isolated.png",
+    "Refinement_Final_Back_FullScene.png",
+    "Refinement_Final_Left.png",
+    "Refinement_Final_Right.png",
+    "Refinement_Final_Top.png",
+    "Refinement_HumanEye_01.png",
+    "Refinement_HumanEye_02.png",
+    "Refinement_RockCore_Closeup.png",
+    "Refinement_FaultStrata_Closeup.png",
+    "Refinement_MountainFoot.png",
+    "Refinement_SnowRock_Closeup.png",
+    "B02_vs_B02R_Geology_Comparison.png",
+    "B02_vs_B02R_BackSeam_Comparison.png"
+  ],
+  "all_15_present": true,
+  "per_view_parameters": {
+    "Refinement_Final_Overview.png": {
+      "camera": "Z01_CAM_01_Overview",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 70.5
+    },
+    "Refinement_Final_Front.png": {
+      "camera": "Z01_CAM_02_Front",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 46.2
+    },
+    "Refinement_Final_Back_Isolated.png": {
+      "camera": "Z01_CAM_03_Back",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 39.3
+    },
+    "Refinement_Final_Back_FullScene.png": {
+      "camera": "Z01_CAM_03_Back",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 51.2
+    },
+    "Refinement_Final_Left.png": {
+      "camera": "Z01_CAM_04_Left_South",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 36.0
+    },
+    "Refinement_Final_Right.png": {
+      "camera": "Z01_CAM_05_Right_North",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 38.5
+    },
+    "Refinement_Final_Top.png": {
+      "camera": "Z01_CAM_06_Top",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 74.8
+    },
+    "Refinement_HumanEye_01.png": {
+      "camera": "Z01_CAM_07_HumanEye_01",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 95.6
+    },
+    "Refinement_HumanEye_02.png": {
+      "camera": "Z01_CAM_08_HumanEye_02",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 100.8
+    },
+    "Refinement_RockCore_Closeup.png": {
+      "camera": "Z01_CAM_11_RockConn",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 114.9
+    },
+    "Refinement_FaultStrata_Closeup.png": {
+      "camera": "Z01_CAM_10_FaultCloseup",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 99.6
+    },
+    "Refinement_MountainFoot.png": {
+      "camera": "Z01_CAM_12_MountainFoot",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 126.0
+    },
+    "Refinement_SnowRock_Closeup.png": {
+      "camera": "Z01_CAM_15_SnowTest (Left: Z01_SNOW_01) + elevated 35deg Z01_SNOW_02 (Right)",
+      "mode": "full_snow",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 22,
+      "render_sec": 106.3
+    },
+    "B02_vs_B02R_Geology_Comparison.png": {
+      "camera": "Z01_CAM_11_RockConn",
+      "mode": "full_clay",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 20,
+      "render_sec": 103.2
+    },
+    "B02_vs_B02R_BackSeam_Comparison.png": {
+      "camera": "Z01_CAM_03_Back",
+      "mode": "z01_r1_region",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 20,
+      "render_sec": 34.2
+    }
+  }
+}
