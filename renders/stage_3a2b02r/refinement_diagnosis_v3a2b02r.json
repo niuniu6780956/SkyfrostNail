@@ -1,0 +1,110 @@
+{
+  "stage": "3A.2B.0.2R",
+  "phase": "R0_Diagnosis",
+  "baseline_commit": "b3ccd6b25110ce45479903cb93ff4f5aabe637bc",
+  "baseline_blend": "dragonspine_canyon_expansion_v3a2b02.blend",
+  "baseline_blend_sha256": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
+  "baseline_full_scene_triangles": 1316660,
+  "planned_delta_triangles_max": 50000,
+  "renders_inspected": [
+    "Expansion_Final_Overview.png",
+    "Expansion_Final_Back.png",
+    "Expansion_RockCore_Connection.png",
+    "Expansion_FaultStrata_Closeup.png",
+    "Expansion_MountainFoot.png",
+    "Expansion_Ridge_Silhouette.png",
+    "Old_New_Region_Transition_01.png",
+    "Old_New_Region_Transition_02.png",
+    "Canyon_Before_After_HumanEye.png",
+    "Expansion_SnowRock_Test.png"
+  ],
+  "defects": [
+    {
+      "id": "D-R01",
+      "category": "R2_BackSeam",
+      "severity": "P0",
+      "objects": ["Z01_GEO_Core_EastMid_Sculpted"],
+      "world_coords_m": [76.0, 206.0, 38.0],
+      "evidence_renders": ["Expansion_Final_Back.png"],
+      "description": "Z-01 east back slope extends to X=92m while frozen B0.1 ends at X=80m, creating a 12m east step-out and vertical V-crease between Y=204..214 on the east glacial back-headwall.",
+      "fix_plan": "Sweep Z-01 northeast back foot smoothly inward to X=79.8m across Y=176..214 (in-place on Z-01 core ONLY; B0.1 stays 100% frozen) and add sculpted closed-manifold Z01_CONN_09_BackSlope_ContinuityBridge spanning Y=192..224 directly into B0.1 back-headwall.",
+      "affected_neighbors": ["R1_GEO_Core_ExitEast_Sculpted (read-only contact)", "Z01_PRIM_01", "Z01_PRIM_03"]
+    },
+    {
+      "id": "D-R02",
+      "category": "R1_RockCoreFusion",
+      "severity": "P0",
+      "objects": ["Z01_SEC_04_SouthLedge_A02"],
+      "world_coords_m": [38.2, 135.5, 8.3],
+      "evidence_renders": ["Expansion_Final_Overview.png", "Expansion_Final_Front.png", "Expansion_Final_Left.png", "Expansion_Ridge_Silhouette.png"],
+      "description": "Flat horizontal thin rock slab protruding from lower-south slope casting a harsh dark undercut shadow.",
+      "fix_plan": "Embed +2.2m East and -1.6m Z into core/collar, tilt into cliff strata (-6, -15, -42 deg), and cradle underside with Z01_CONN_01_Collar_SouthEscarp.",
+      "affected_neighbors": ["Z01_PRIM_04_SouthEscarp_A01", "Z01_CONN_01_Collar_SouthEscarp"]
+    },
+    {
+      "id": "D-R03",
+      "category": "R1_RockCoreFusion",
+      "severity": "P0",
+      "objects": ["Z01_PRIM_05_CentralProw_D02", "Z01_PRIM_07_NorthBastionWall_D02", "Z01_SEC_05_SouthRib_A05", "Z01_SEC_06_NorthCouloirRib_A05"],
+      "world_coords_m": [44.0, 174.0, 32.0],
+      "evidence_renders": ["Expansion_RockCore_Connection.png", "Expansion_MountainFoot.png", "Canyon_Before_After_HumanEye.png"],
+      "description": "Exposed dark undercut crevice under CentralProw/SouthRib, sharp narrow protruding spike on left of RockCore_Connection, and smooth rounded D02 cheek facing canyon.",
+      "fix_plan": "Deepen embedding (+2.2..3.0m East, -2.0..2.8m Z), align fractured faces to -30deg strike, sink protruding A05 needle tip cleanly, and add directional Z01_CONN_10_MidWall_FusionWedge cradling the central rock-core junction.",
+      "affected_neighbors": ["Z01_GEO_Core_EastMid_Sculpted", "Z01_CONN_02", "Z01_CONN_03", "Z01_SNOW_02_UpperShelf"]
+    },
+    {
+      "id": "D-R04",
+      "category": "R1_TransitionSeam",
+      "severity": "P1",
+      "objects": ["Z01_PRIM_08_TransCliffBridge_A01", "Z01_SEC_07_TransRib_A05", "Z01_CONN_06_TransWallWedge"],
+      "world_coords_m": [38.0, 203.0, 36.0],
+      "evidence_renders": ["Old_New_Region_Transition_02.png"],
+      "description": "Narrow vertical dark shadow slit visible at upper-left-center of Transition_02 where Z01_SEC_07 meets frozen B0.1 south cliff wall.",
+      "fix_plan": "Shift Z01_SEC_07 (+1.8m X, +1.0m Y, -1.6m Z) and rebuild Z01_CONN_06_TransWallWedge with tighter -27deg granite buttress profile cradling the seam.",
+      "affected_neighbors": ["R1_PRIM_01_SouthFaultWall_D02 (frozen)", "R1_CONN_01_Collar_SouthWall (frozen)"]
+    },
+    {
+      "id": "D-R05",
+      "category": "R1_RockCoreFusion",
+      "severity": "P1",
+      "objects": ["Z01_SEC_08_MidShearBlock_A04"],
+      "world_coords_m": [52.0, 158.0, 35.2],
+      "evidence_renders": ["Expansion_FaultStrata_Closeup.png", "Canyon_Before_After_HumanEye.png"],
+      "description": "Isolated overhanging shear block casting deep dark triangular shadow beneath its lower edge on mid-upper cliff.",
+      "fix_plan": "Push +2.6m East and -2.6m Z deeper into core and tilt -22deg into dipping strata bed.",
+      "affected_neighbors": ["Z01_GEO_Core_EastMid_Sculpted", "Z01_PRIM_05_CentralProw_D02"]
+    },
+    {
+      "id": "D-R06",
+      "category": "R3_FaultRidge",
+      "severity": "P1",
+      "objects": ["Z01_GEO_Core_EastMid_Sculpted"],
+      "world_coords_m": [62.0, 146.0, 56.0],
+      "evidence_renders": ["Expansion_Ridge_Silhouette.png", "Expansion_Final_Left.png"],
+      "description": "Localized jagged micro-teeth patch on south-east shoulder and slightly smooth lower cliff skirt (Z=14..32m).",
+      "fix_plan": "Apply localized micro-tooth relaxation strictly on the jagged patch + crisp directional planar granite chiseling on lower cliff benches (in-place, +0 core tris).",
+      "affected_neighbors": ["Z01_PRIM_02_SouthRidgeCrest_D01", "Z01_SNOW_03_TransBench"]
+    },
+    {
+      "id": "D-R07",
+      "category": "R4_MountainFoot",
+      "severity": "P0",
+      "objects": ["Z01_TAL_05_SouthScree1_A06", "Z01_TAL_06_MidScree2_A06", "Z01_TAL_07_NorthScree3_A06", "Z01_TAL_08_TransRoadApron_A06", "Z01_TAL_02_MidFootBlock_A04"],
+      "world_coords_m": [26.0, 158.0, 8.5],
+      "evidence_renders": ["Expansion_MountainFoot.png"],
+      "description": "Dark shadow sliver under road-edge scree boulders (bottom-left) and large blank smooth core slope on right half of MountainFoot frame.",
+      "fix_plan": "Sink all road-edge scree clusters -0.55m deeper into colluvial fans, add Z01_CONN_11_TalusFan_MidApron across the blank mid-foot slope (clear of road), and add 3 gravity-graded talus instances (Z01_TAL_09..11, reusing A04/A06).",
+      "affected_neighbors": ["TERRAIN_Canyon_Road_And_Basin (frozen)", "Z01_CONN_07", "Z01_CONN_08"]
+    },
+    {
+      "id": "D-R08",
+      "category": "R5_SnowVerification",
+      "severity": "P2",
+      "objects": ["Z01_SNOW_01_MidTerrace", "Z01_SNOW_02_UpperShelf", "Z01_SNOW_03_TransBench"],
+      "world_coords_m": [44.0, 174.0, 53.0],
+      "evidence_renders": ["Expansion_SnowRock_Test.png"],
+      "description": "Rebuild any Z-01 snowpack affected by R1-R3 rock adjustments so all 6 snowpacks stay 100% sky-open & PASS under unmodified verify_snow_physics.py; elevate right close-up camera for clearer snow-ledge visibility.",
+      "affected_neighbors": ["Z01_PRIM_06", "Z01_PRIM_07", "Z01_PRIM_02"]
+    }
+  ]
+}
