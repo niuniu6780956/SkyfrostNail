@@ -1,0 +1,6700 @@
+{
+  "stage": "3A.2B.1A-B1A.0",
+  "generated_utc": "2026-12-23T07:03:31Z",
+  "baseline_commit": "e18429b048b5d9de036403c9175797c1f4c91e05",
+  "baseline_blend": "dragonspine_canyon_expansion_v3a2b02r.blend",
+  "baseline_blend_sha256": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+  "baseline_blend_size_mb": 8.593,
+  "baseline_active_verts": 670705,
+  "baseline_active_triangles": 1340780,
+  "z02a_superseded_archived_triangles": 81776,
+  "git_lfs_verified": true,
+  "blend_reopen_ok": true,
+  "missing_external_dependencies": [],
+  "verify_snow_physics_sha256": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
+  "z02a_construction_zone": {
+    "zone_id": "Z-02A",
+    "zone_name": "West-North Midground Bastion & Canyon-Bend Escarpment",
+    "x_min_m": -95.0,
+    "x_max_m": -10.0,
+    "y_min_m": 185.0,
+    "y_max_m": 255.0,
+    "south_interlock_y_min_m": 178.0,
+    "north_interlock_y_max_m": 263.0,
+    "west_interlock_x_min_m": -102.0,
+    "z_range_planned_m": [
+      11.0,
+      112.0
+    ],
+    "preferred_delta_tris_max": 120000,
+    "target_full_scene_tri_budget_max": 1500000
+  },
+  "z02a_superseded_old_rocks_13": [
+    "CONN_L06_ExitJoin_A04",
+    "CONN_L07_MG_BG_Link_A01",
+    "FW_L09_UpperBend_D02",
+    "FW_L10_ExitWall_D02",
+    "FW_L11_ExitPortal_A03",
+    "FW_L15_UpperCliff4_A03",
+    "FW_L16_UpperCliff5_D02",
+    "PM_L07_MG_Bastion3_D01",
+    "SEC_L07_ExitTerrace_A02",
+    "SEC_L09_ExitRib_A05",
+    "SEC_L10_ExitGateLedge_A02",
+    "TAL_L11_ExitScree_A06",
+    "TAL_L12_ExitApron_A06"
+  ],
+  "z02a_local_recess_cores_2": [
+    "GEO_Core_03_Left_MG_Bastion",
+    "GEO_Core_05_Back_West_PeakRange"
+  ],
+  "baseline_verification": {
+    "shared_rocks_8_topo_all_pass": true,
+    "snow_physics_6_of_6_pass": true,
+    "snow_details": {
+      "R1_SNOW_ExitTerrace": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      },
+      "SNOW_3A2AR_FG_Terrace": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      },
+      "SNOW_3A2AR_Mid_Ledge": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      },
+      "Z01_SNOW_01_MidTerrace": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      },
+      "Z01_SNOW_02_UpperShelf": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      },
+      "Z01_SNOW_03_TransBench": {
+        "status": "PASS",
+        "max_hover_gap_m": 0.0,
+        "floating_area_ratio": 0.0
+      }
+    },
+    "frozen_landmark_present": true,
+    "b01_r1_objects_count": 33,
+    "z01_east_objects_count": 44,
+    "overall_baseline_pass": true
+  },
+  "shared_rock_meshes_8": {
+    "ROCK_A01_TiltedFaultWall": {
+      "sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a",
+      "topo": {
+        "verts": 2841,
+        "faces": 5680,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_A02_SteppedTerrace": {
+      "sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be",
+      "topo": {
+        "verts": 3101,
+        "faces": 6200,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_A03_JaggedRidgePeak": {
+      "sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821",
+      "topo": {
+        "verts": 3001,
+        "faces": 5998,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_A04_FracturedBoulder": {
+      "sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8",
+      "topo": {
+        "verts": 2696,
+        "faces": 5396,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_A05_ErodedPillar": {
+      "sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835",
+      "topo": {
+        "verts": 2348,
+        "faces": 4700,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_A06_TalusScreeCluster": {
+      "sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7",
+      "topo": {
+        "verts": 2705,
+        "faces": 5400,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_D01_StratifiedRidgeMass": {
+      "sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f",
+      "topo": {
+        "verts": 3954,
+        "faces": 7885,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    },
+    "ROCK_D02_FracturedCliffEscarpment": {
+      "sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21",
+      "topo": {
+        "verts": 3805,
+        "faces": 7609,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "degenerate_faces": 0,
+        "inconsistent_normals": 0,
+        "pass": true
+      }
+    }
+  },
+  "strict_frozen_mesh_objects_count": 213,
+  "strict_frozen_mesh_objects": {
+    "BASE_CONN_R06_ExitJoin2_A04": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "BASE_CONN_R07_MG_BG_Link_A01": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "BASE_FW_R09_ExitButtress_D02": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "BASE_FW_R10_ExitPortal_A03": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "BASE_FW_R15_UpperCliff5_D02": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "BASE_GEO_Core_04_Right_MG_FaultSpur": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "BASE_GEO_Core_04_Right_MG_FaultSpur_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "de54d838a84549a95416eae597aa6f86519adbc4cebd56af48de5ef41fb65a12"
+    },
+    "BASE_GEO_Core_06_Back_East_PeakRange": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "BASE_GEO_Core_06_Back_East_PeakRange_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "311ffbfdb1d59873d0fe7b24d8158c7cb284bd537f362a17676c0ad7fc1d45bf"
+    },
+    "BASE_SEC_R07_ExitBench_A02": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "BASE_SEC_R08_ExitPortalRib_A05": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "BASE_SEC_R10_ExitGateLedge_A02": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "BASE_TAL_R11_ExitScree_A06": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "BASE_TAL_R12_ExitApron_A06": {
+      "collections": [
+        "R1_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "BLOCKOUT_Landmark_Vista_Placeholder": {
+      "collections": [
+        "SCALE_REFERENCES"
+      ],
+      "mesh_name": "BLOCKOUT_Landmark_Vista_Placeholder",
+      "transform": [
+        0.9576,
+        -0.27964,
+        -0.06924,
+        -2.0,
+        0.27459,
+        0.95869,
+        -0.0743,
+        325.0,
+        0.08716,
+        0.05214,
+        0.99483,
+        82.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "89f870cb412ddbab0ec8398bcef55dd409af457fe97a79eb5d06d3852e3b9b20"
+    },
+    "CONN_L01_FG_TurnWedge_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.3546,
+        -0.83963,
+        0.24274,
+        -20.0,
+        0.91369,
+        1.2646,
+        0.05767,
+        40.0,
+        -0.22964,
+        0.07878,
+        1.66137,
+        4.96205,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_L02_FG_MG_Bridge_A01": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.55252,
+        -1.55893,
+        0.3596,
+        -16.5,
+        1.70048,
+        0.55354,
+        0.537,
+        88.0,
+        -0.58095,
+        0.1376,
+        1.91382,
+        8.53148,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "CONN_L03_BastionFoot_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.49444,
+        -0.44582,
+        0.17842,
+        -8.0,
+        0.48557,
+        1.38934,
+        -0.00147,
+        124.0,
+        -0.16515,
+        0.05067,
+        1.61014,
+        10.65022,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_L04_GapWedge1_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.78104,
+        -1.3642,
+        -0.16531,
+        -12.5,
+        1.46892,
+        -0.73388,
+        0.18305,
+        144.0,
+        -0.23381,
+        -0.05357,
+        1.70222,
+        11.8595,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_L05_GapWedge2_A02": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.65644,
+        0.75118,
+        0.10062,
+        -18.5,
+        -0.8079,
+        1.52246,
+        -0.15505,
+        174.0,
+        -0.16124,
+        0.08863,
+        1.81059,
+        13.47024,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "CONN_L08_CoreLink1_A02": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        -0.84947,
+        -1.7375,
+        -0.021,
+        -34.0,
+        1.90794,
+        -0.766,
+        0.21706,
+        72.0,
+        -0.21951,
+        0.06595,
+        1.96795,
+        42.38815,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "CONN_L09_CoreLink2_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.53505,
+        1.34378,
+        0.254,
+        -40.0,
+        -1.48238,
+        1.40943,
+        -0.09613,
+        162.0,
+        -0.26202,
+        -0.10129,
+        2.03193,
+        62.95908,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_R01_FG_TurnWedge_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.72369,
+        -1.27314,
+        0.02825,
+        21.5,
+        1.36107,
+        -0.67099,
+        -0.16836,
+        30.0,
+        0.16202,
+        -0.04998,
+        1.54057,
+        5.64615,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_R02_FG_MG_Bridge_A01": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.24884,
+        1.64482,
+        0.05104,
+        33.5,
+        -1.77059,
+        0.19503,
+        0.6142,
+        80.0,
+        0.58095,
+        -0.11013,
+        1.85004,
+        6.75072,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "CONN_R03_SpurSeat_A04": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.16774,
+        0.97238,
+        -0.16158,
+        31.5,
+        -1.05143,
+        1.08789,
+        0.07034,
+        124.0,
+        0.16515,
+        0.05067,
+        1.59027,
+        8.14484,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_R04_MidJoint_A04": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "CONN_R05_ExitJoint_A02": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "CONN_R08_CoreLink1_A02": {
+      "collections": [
+        "GEOLOGY_CONNECTIONS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        -0.76374,
+        1.72097,
+        0.13726,
+        44.0,
+        -1.89031,
+        -0.70264,
+        0.16087,
+        88.0,
+        0.21428,
+        -0.06456,
+        1.90832,
+        24.6272,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "CONN_R09_CoreLink2_A04": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "FW_L01_EntryEscarp_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.18227,
+        -0.56225,
+        0.36383,
+        -29.0,
+        0.62863,
+        1.10201,
+        0.07653,
+        6.0,
+        -0.33385,
+        0.08393,
+        1.43254,
+        1.13947,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L02_MainFault_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.18795,
+        -1.26752,
+        0.07041,
+        -22.5,
+        1.33736,
+        -0.14333,
+        0.5135,
+        28.0,
+        -0.4388,
+        0.1061,
+        1.53485,
+        2.24253,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L03_MidButtress_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        -1.51913,
+        -1.00752,
+        -0.50297,
+        -16.5,
+        1.02467,
+        -1.38375,
+        0.62295,
+        52.0,
+        -0.66694,
+        0.16895,
+        2.10273,
+        4.35676,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_L04_BendCliff_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.1167,
+        -0.91813,
+        0.53111,
+        -14.5,
+        1.00548,
+        1.07684,
+        0.26125,
+        76.0,
+        -0.48825,
+        0.1177,
+        1.75276,
+        6.31793,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L05_GorgeWall_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.98369,
+        -1.20239,
+        -0.24411,
+        -9.5,
+        1.25906,
+        -0.88814,
+        0.59841,
+        100.0,
+        -0.51915,
+        0.12434,
+        1.91382,
+        7.65494,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L06_BastionFace_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.41951,
+        0.85318,
+        0.48932,
+        -10.5,
+        -0.88701,
+        1.30191,
+        -0.48508,
+        124.0,
+        -0.54387,
+        0.10349,
+        2.06825,
+        8.9708,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L07_GapSealNorth_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        0.74972,
+        -1.42934,
+        0.51232,
+        -14.5,
+        1.53715,
+        0.75086,
+        0.60307,
+        148.0,
+        -0.62248,
+        0.13268,
+        2.10626,
+        10.28474,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L08_GapSealUpper_A03": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        -1.9357,
+        -1.14851,
+        -0.59481,
+        -20.5,
+        1.20956,
+        -1.75257,
+        0.58966,
+        170.0,
+        -0.74164,
+        0.13932,
+        2.51416,
+        11.7013,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "FW_L12_UpperCliff1_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.46443,
+        1.22722,
+        0.32321,
+        -36.0,
+        -1.31858,
+        1.31124,
+        -0.48345,
+        42.0,
+        -0.56506,
+        0.1207,
+        1.96579,
+        24.80301,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_L13_UpperCliff2_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.53588,
+        -0.43497,
+        0.49536,
+        -28.0,
+        0.49904,
+        1.43202,
+        0.0326,
+        92.0,
+        -0.46307,
+        0.10058,
+        1.67811,
+        40.35648,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L14_UpperCliff3_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.71158,
+        -1.46841,
+        -0.30676,
+        -26.0,
+        1.59824,
+        -0.67936,
+        0.44194,
+        140.0,
+        -0.50166,
+        -0.0815,
+        1.84309,
+        40.50546,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_L17_EntryOuter_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.21299,
+        -1.8349,
+        0.15847,
+        -44.0,
+        2.02646,
+        0.21641,
+        0.48133,
+        -6.0,
+        -0.50804,
+        0.09395,
+        1.98638,
+        1.27802,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_L18_ExitGateInner_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.62859,
+        -1.14122,
+        0.66159,
+        -34.0,
+        1.2724,
+        1.53562,
+        0.24592,
+        264.0,
+        -0.59262,
+        0.16086,
+        2.34613,
+        12.00152,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R01_EntryFlank_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        -0.93228,
+        1.16179,
+        0.35325,
+        21.5,
+        -1.28317,
+        -0.87879,
+        0.29395,
+        16.0,
+        0.4548,
+        -0.0979,
+        1.55345,
+        3.69722,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_R02_SteppedCrag_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        0.96438,
+        0.83178,
+        -0.22073,
+        26.5,
+        -0.86833,
+        0.88873,
+        0.33016,
+        40.0,
+        0.37211,
+        -0.08181,
+        1.34249,
+        4.85177,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R03_BrokenFace_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.6591,
+        1.53134,
+        -0.06833,
+        31.5,
+        -1.63134,
+        0.57106,
+        0.62979,
+        64.0,
+        0.57168,
+        -0.13594,
+        1.87593,
+        5.54166,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_R04_GorgeEntry_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.88325,
+        -1.164,
+        0.22706,
+        35.5,
+        1.21569,
+        -0.80786,
+        -0.52851,
+        88.0,
+        0.48825,
+        -0.09421,
+        1.72671,
+        5.99964,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R05_SpurNose_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.35615,
+        0.89227,
+        -0.42947,
+        34.5,
+        -0.91474,
+        1.24867,
+        0.50835,
+        114.0,
+        0.53151,
+        -0.12765,
+        1.97067,
+        5.89157,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R06_BendFace_A03": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "FW_R07_MidBridge_D02": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R08_ExitEscarp_D02": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R11_UpperCliff1_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.98722,
+        -1.45111,
+        -0.15473,
+        44.0,
+        1.57989,
+        0.88137,
+        -0.43034,
+        52.0,
+        0.46449,
+        0.08633,
+        1.79259,
+        28.06064,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_R12_UpperCliff2_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.44896,
+        0.6265,
+        -0.38325,
+        48.0,
+        -0.64512,
+        1.33718,
+        0.30197,
+        104.0,
+        0.4548,
+        -0.09924,
+        1.64934,
+        32.11899,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R13_UpperCliff3_D02": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "FW_R14_UpperCliff4_A03": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "FW_R16_EntryOuter_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        0.37623,
+        1.61546,
+        0.01404,
+        38.0,
+        -1.77003,
+        0.32502,
+        0.37445,
+        2.0,
+        0.38464,
+        -0.08447,
+        1.70941,
+        5.57598,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_R17_BG_BridgeWall_A01": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.35604,
+        1.73853,
+        -0.21359,
+        60.0,
+        -1.86643,
+        1.20016,
+        0.64243,
+        264.0,
+        0.66153,
+        -0.17761,
+        2.25037,
+        78.71506,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "FW_R18_ExitGateInner_D02": {
+      "collections": [
+        "PRIMARY_FAULT_WALLS"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.67354,
+        1.08472,
+        -0.4258,
+        38.0,
+        -1.12881,
+        1.5274,
+        0.53741,
+        268.0,
+        0.57884,
+        -0.15751,
+        2.2791,
+        21.70037,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "GEO_Core_01_Left_FG_Massif": {
+      "collections": [
+        "CANYON_GEOLOGY_CORE"
+      ],
+      "mesh_name": "GEO_Core_01_Left_FG_Massif",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "8e7bd9d9a6f7c97c4909b963e9d1d5306d65caf9c7c8c6c56e4de7d27ace9078"
+    },
+    "GEO_Core_02_Right_FG_Flank": {
+      "collections": [
+        "CANYON_GEOLOGY_CORE"
+      ],
+      "mesh_name": "GEO_Core_02_Right_FG_Flank",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b88def4502f17ab6e7a6d8a32bc6ca8a19756416818ee055864733d5cc876afb"
+    },
+    "GEO_Core_04_Right_MG_FaultSpur": {
+      "collections": [
+        "CANYON_GEOLOGY_CORE"
+      ],
+      "mesh_name": "GEO_Core_04_Right_MG_FaultSpur",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "a7a330a790ba725b5a2d98f697d098b14dcd2d3d0201ba226e0483efaa1dde50"
+    },
+    "GEO_Core_06_Back_East_PeakRange": {
+      "collections": [
+        "CANYON_GEOLOGY_CORE"
+      ],
+      "mesh_name": "GEO_Core_06_Back_East_PeakRange",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b6ac722fae4f7cfa972147920c0c699af5d116e81637b4421c8aaa6e6c14ef3f"
+    },
+    "GEO_Ext_07_Far_Saddle_Horizon": {
+      "collections": [
+        "BACKGROUND_EXTENSION"
+      ],
+      "mesh_name": "GEO_Ext_07_Far_Saddle_Horizon",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "876b7f909d778f1d886916f9beea1e3bcc89b647c02123273cdf612d092dd7bb"
+    },
+    "GEO_Ext_08_Outer_West_Slopes": {
+      "collections": [
+        "BACKGROUND_EXTENSION"
+      ],
+      "mesh_name": "GEO_Ext_08_Outer_West_Slopes",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5107ef9ade5feb6bd0f12abec31593da9d55643c468e99a60233b67a8ab774c9"
+    },
+    "GEO_Ext_09_Outer_East_Slopes": {
+      "collections": [
+        "BACKGROUND_EXTENSION"
+      ],
+      "mesh_name": "GEO_Ext_09_Outer_East_Slopes",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "498620433809578b9b0225035b575b83a279ef42c5adba94b0ce7154a5fcbdfa"
+    },
+    "PM_L01_FG_Crest1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.14226,
+        -0.69612,
+        0.32993,
+        -44.0,
+        0.77047,
+        1.07066,
+        0.10643,
+        24.0,
+        -0.34353,
+        0.08664,
+        1.33575,
+        25.59137,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L02_FG_Crest2_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -0.8124,
+        -1.19305,
+        -0.26206,
+        -44.0,
+        1.30011,
+        -0.7667,
+        0.26926,
+        64.0,
+        -0.38224,
+        -0.07211,
+        1.47283,
+        30.22379,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L03_FG_SpurLink1_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.44915,
+        1.40028,
+        0.21731,
+        -66.0,
+        -1.50064,
+        1.30719,
+        -0.41081,
+        68.0,
+        -0.52013,
+        0.12995,
+        1.79067,
+        32.63132,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_L04_FG_SpurLink2_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        0.45758,
+        -1.93856,
+        -0.01525,
+        -88.0,
+        2.15274,
+        0.39003,
+        0.40654,
+        72.0,
+        -0.4678,
+        -0.10136,
+        1.85593,
+        34.29376,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_L05_MG_Bastion1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.30013,
+        -1.05095,
+        0.45916,
+        -58.0,
+        1.17064,
+        1.22535,
+        0.20819,
+        116.0,
+        -0.50166,
+        0.13572,
+        1.67581,
+        49.7894,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L06_MG_Bastion2_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -1.33407,
+        -1.16956,
+        -0.43324,
+        -72.0,
+        1.2883,
+        -1.25582,
+        0.23897,
+        158.0,
+        -0.49693,
+        -0.11589,
+        1.78261,
+        70.23657,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L08_MG_WestSpur1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        0.5547,
+        1.55682,
+        0.24238,
+        -104.0,
+        -1.70719,
+        0.53512,
+        -0.3577,
+        148.0,
+        -0.44756,
+        -0.11168,
+        1.66484,
+        63.0809,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L09_MG_WestSpur2_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.24401,
+        -1.77719,
+        0.36349,
+        -134.0,
+        1.99084,
+        1.14677,
+        0.29869,
+        132.0,
+        -0.49899,
+        0.14465,
+        2.09789,
+        64.5675,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_L10_MG_NWSpur_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        -0.89052,
+        -1.98052,
+        -0.29196,
+        -114.0,
+        2.20412,
+        -0.82954,
+        0.42923,
+        214.0,
+        -0.59271,
+        -0.10918,
+        2.03483,
+        71.2243,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_L11_BG_Arete1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.76344,
+        -0.84467,
+        0.61596,
+        -66.0,
+        0.93764,
+        1.67492,
+        0.16792,
+        256.0,
+        -0.64894,
+        0.12472,
+        1.91645,
+        78.72595,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L12_BG_InnerSpire_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        -1.44994,
+        -1.66465,
+        -0.53373,
+        -54.0,
+        1.85584,
+        -1.35302,
+        0.41348,
+        302.0,
+        -0.67531,
+        -0.14417,
+        2.28223,
+        72.75244,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_L13_BG_WestSummit1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.27745,
+        -1.59989,
+        0.42738,
+        -84.0,
+        1.75826,
+        1.19588,
+        0.39235,
+        302.0,
+        -0.58234,
+        0.10111,
+        2.12212,
+        107.12503,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L14_BG_WestSummit2_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -1.79682,
+        -1.25807,
+        -0.50752,
+        -104.0,
+        1.40383,
+        -1.65303,
+        0.24509,
+        334.0,
+        -0.56852,
+        -0.10563,
+        2.20924,
+        123.64838,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_L15_BG_NorthArete_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        2.09147,
+        1.30375,
+        0.38978,
+        -138.0,
+        -1.41071,
+        1.86409,
+        -0.46653,
+        378.0,
+        -0.629,
+        0.15432,
+        2.3424,
+        138.61087,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_L16_BG_WestArm_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.38359,
+        1.88477,
+        0.14065,
+        -144.0,
+        -2.05125,
+        1.21407,
+        -0.55921,
+        312.0,
+        -0.6169,
+        0.19028,
+        2.17486,
+        121.06238,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_L17_BG_SaddleSpur_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        0.58983,
+        -1.88136,
+        0.35413,
+        -40.0,
+        2.05698,
+        0.59495,
+        0.57097,
+        346.0,
+        -0.69529,
+        0.16412,
+        1.98962,
+        58.44891,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_R01_FG_Crest1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        0.88359,
+        0.91428,
+        -0.12805,
+        52.0,
+        -0.98132,
+        0.80536,
+        0.24232,
+        40.0,
+        0.28068,
+        -0.06245,
+        1.25031,
+        21.38019,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R02_FG_Crest2_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -0.90801,
+        1.09672,
+        0.15695,
+        58.0,
+        -1.1622,
+        -0.83468,
+        0.32499,
+        76.0,
+        0.36772,
+        0.07008,
+        1.41469,
+        29.8161,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R03_FG_SpurLink1_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.22462,
+        -1.41178,
+        -0.35621,
+        80.0,
+        1.56744,
+        1.14198,
+        -0.25765,
+        78.0,
+        0.49594,
+        -0.12319,
+        1.69388,
+        32.70432,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_R04_FG_SpurLink2_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        0.57967,
+        1.8182,
+        -0.19572,
+        102.0,
+        -2.02155,
+        0.54287,
+        0.33699,
+        84.0,
+        0.44701,
+        0.09727,
+        1.77779,
+        33.93091,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_R05_MG_Bastion1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.37535,
+        0.94952,
+        -0.28539,
+        68.0,
+        -0.99925,
+        1.25837,
+        0.35393,
+        124.0,
+        0.45552,
+        -0.10646,
+        1.63807,
+        43.55719,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R06_MG_Bastion2_D01": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R07_MG_Bastion3_D01": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R08_MG_EastSpur1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        0.65855,
+        -1.50934,
+        -0.05383,
+        112.0,
+        1.62998,
+        0.57827,
+        -0.44607,
+        156.0,
+        0.47105,
+        0.10915,
+        1.6188,
+        62.19351,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R09_MG_EastSpur2_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.07915,
+        1.84622,
+        -0.07514,
+        140.0,
+        -2.02958,
+        0.94749,
+        0.45334,
+        140.0,
+        0.48859,
+        -0.14192,
+        2.04911,
+        56.59433,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_R10_MG_NESpur_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        -0.94717,
+        1.94498,
+        0.10494,
+        122.0,
+        -2.12738,
+        -0.83658,
+        0.50334,
+        220.0,
+        0.58061,
+        0.10766,
+        2.01545,
+        73.07764,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_R11_BG_Arete1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.65341,
+        1.00631,
+        -0.43994,
+        72.0,
+        -1.03317,
+        1.53559,
+        0.43612,
+        264.0,
+        0.63348,
+        -0.12207,
+        1.85953,
+        84.05692,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R12_BG_InnerSpire_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        -1.58924,
+        1.53498,
+        0.32391,
+        58.0,
+        -1.64571,
+        -1.42618,
+        0.56638,
+        310.0,
+        0.65602,
+        0.14081,
+        2.20552,
+        84.63589,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_R13_BG_EastSummit1_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.1261,
+        1.66542,
+        -0.19905,
+        90.0,
+        -1.80213,
+        1.00953,
+        0.53089,
+        312.0,
+        0.5694,
+        -0.09858,
+        2.07389,
+        112.42386,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R14_BG_EastSummit2_D01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -1.80547,
+        1.21833,
+        0.36561,
+        110.0,
+        -1.31175,
+        -1.63295,
+        0.40924,
+        346.0,
+        0.55642,
+        0.10359,
+        2.1511,
+        134.24442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "PM_R15_BG_NorthArete_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.94974,
+        -1.34593,
+        -0.55016,
+        146.0,
+        1.5233,
+        1.78412,
+        -0.22092,
+        390.0,
+        0.6169,
+        -0.15161,
+        2.28432,
+        132.71564,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "PM_R16_BG_EastArm_A01": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.42581,
+        -1.7458,
+        -0.46677,
+        150.0,
+        1.96246,
+        1.32573,
+        -0.31624,
+        322.0,
+        0.6048,
+        -0.18605,
+        2.12653,
+        119.82394,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "PM_R17_BG_SaddleSpur_A03": {
+      "collections": [
+        "PRIMARY_MOUNTAIN_MASSES"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        0.50618,
+        1.88785,
+        0.02059,
+        42.0,
+        -2.03017,
+        0.41685,
+        0.65235,
+        352.0,
+        0.67984,
+        -0.16081,
+        1.93277,
+        72.12515,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "R1_CONN_01_Collar_SouthWall": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_01_Collar_SouthWall",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "06305b410328a288b2f6f7a4211c22c83146f40ece0253d2d8fdc9532f2cea74"
+    },
+    "R1_CONN_02_Collar_CentralProw": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_02_Collar_CentralProw",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "614a6e9f7a69d677a4cb1c17765a6568b0a5a849fb71f4e479aca3e6baee07dc"
+    },
+    "R1_CONN_03_Collar_NorthWall": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_03_Collar_NorthWall",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "bfa52e6a09bb25bf0d180050f8a0d6ce1e05beed4246ba15e299ad5f83208d95"
+    },
+    "R1_CONN_04_Collar_UpperRidge": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_04_Collar_UpperRidge",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5b107c4c1d6dacf90fe1f60733dc4d2fd3e67ab45f0527742b1cc76958dc55d9"
+    },
+    "R1_CONN_05_TalusCone_MainCouloir": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_05_TalusCone_MainCouloir",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "ec5e9c61bc447e2a87adad0f2c039ca6712ae1e2dd598471f909d0bb3acc09b5"
+    },
+    "R1_CONN_06_TalusCone_NorthCouloir": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_06_TalusCone_NorthCouloir",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "f373929958476b86110acae285cfa38e28cd727a24fb28975457272b1d34a2fd"
+    },
+    "R1_CONN_07_Wedge_CentralNotch": {
+      "collections": [
+        "R1_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "R1_CONN_07_Wedge_CentralNotch",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "2304b2eb38237aeeb908e64cec1a3c837361bbf5d52f5484fc9399bb0479ba9a"
+    },
+    "R1_GEO_Core_ExitEast_Sculpted": {
+      "collections": [
+        "R1_GEOLOGY_CORE"
+      ],
+      "mesh_name": "R1_GEO_Core_ExitEast_Sculpted",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "0a0bfc10cf44f927bd45202cb1c0d0ff6e1c3fb03e4b0feb1aa3b9907ffb3ca3"
+    },
+    "R1_PRIM_01_SouthFaultWall_D02": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.6391,
+        1.37252,
+        0.50964,
+        32.8,
+        -1.43545,
+        -0.68276,
+        0.64096,
+        213.8,
+        0.69959,
+        -0.14706,
+        1.78074,
+        14.48761,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "R1_PRIM_02_CentralProw_D02": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.40108,
+        0.86806,
+        -0.64439,
+        40.0,
+        -0.80891,
+        1.33257,
+        0.65911,
+        234.39999,
+        0.78907,
+        -0.17526,
+        1.81987,
+        28.13894,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "R1_PRIM_03_NorthExitWall_A01": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.45965,
+        1.25432,
+        -0.59226,
+        41.5,
+        -1.2248,
+        1.36225,
+        0.79989,
+        250.2,
+        0.92935,
+        -0.17475,
+        1.98439,
+        48.64942,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "R1_PRIM_04_MidStrataTurn_A01": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.33513,
+        1.50031,
+        -0.43725,
+        47.2,
+        -1.48281,
+        1.21142,
+        0.88266,
+        221.2,
+        0.97318,
+        -0.2125,
+        1.94477,
+        41.32612,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "R1_PRIM_05_UpperBastion_D01": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.39239,
+        0.77909,
+        -0.57966,
+        52.4,
+        -0.74035,
+        1.32035,
+        0.5213,
+        239.2,
+        0.73536,
+        -0.14589,
+        1.62242,
+        51.9146,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "R1_PRIM_06_RidgeCrestHorn_A03": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.22611,
+        1.53299,
+        -0.41579,
+        61.0,
+        -1.56935,
+        1.11223,
+        0.85779,
+        245.2,
+        0.88669,
+        -0.15128,
+        2.09316,
+        88.5233,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "R1_PRIM_07_SouthRidgeSpur_A03": {
+      "collections": [
+        "R1_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        -1.41941,
+        -1.25022,
+        0.43867,
+        58.2,
+        1.27804,
+        -1.28317,
+        -0.69317,
+        217.40001,
+        0.77169,
+        -0.17445,
+        1.95486,
+        68.27185,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "R1_REF_Human_175cm_Foot": {
+      "collections": [
+        "R1_SCALE_REFERENCE"
+      ],
+      "mesh_name": "REF_Human_175cm_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        11.5,
+        0.0,
+        1.0,
+        0.0,
+        224.0,
+        0.0,
+        0.0,
+        1.0,
+        16.75393,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3ac8f36233a9e562e48bedec1a5d79c8cee2344ba73c7f6b0e93f9fb7f75ba09"
+    },
+    "R1_SEC_01_SnowTerrace_A02": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.07478,
+        1.29401,
+        -0.02698,
+        25.4,
+        -1.37566,
+        1.00592,
+        0.13374,
+        224.0,
+        0.12207,
+        -0.0571,
+        1.74467,
+        17.6578,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "R1_SEC_02_SouthBench_A02": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.47771,
+        -0.72774,
+        -0.15673,
+        27.5,
+        0.78571,
+        1.37879,
+        -0.01693,
+        209.5,
+        0.14642,
+        -0.05424,
+        1.67259,
+        15.41803,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "R1_SEC_03_MidShelf_A02": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        0.67143,
+        1.5615,
+        -0.00039,
+        41.8,
+        -1.66184,
+        0.60894,
+        0.33614,
+        229.5,
+        0.31604,
+        -0.11541,
+        1.76834,
+        37.6874,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "R1_SEC_04_NorthGateLedge_A02": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        0.92646,
+        1.50861,
+        -0.02479,
+        30.8,
+        -1.60468,
+        0.86489,
+        0.17276,
+        253.5,
+        0.16211,
+        -0.06049,
+        1.85179,
+        21.45017,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "R1_SEC_05_DihedralRib1_A05": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.3008,
+        0.78613,
+        -0.54075,
+        36.3,
+        -0.75102,
+        1.24572,
+        0.5536,
+        225.2,
+        0.60686,
+        -0.14344,
+        1.84421,
+        26.0805,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "R1_SEC_06_DihedralRib2_A05": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        -1.06917,
+        1.05476,
+        0.66317,
+        44.2,
+        -1.10715,
+        -1.08756,
+        0.42828,
+        245.5,
+        0.62185,
+        -0.12283,
+        1.90273,
+        63.24947,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "R1_SEC_07_FractureBlock1_A04": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.88155,
+        -1.25665,
+        0.15924,
+        36.0,
+        1.30695,
+        -0.81284,
+        -0.44316,
+        241.5,
+        0.45205,
+        -0.10058,
+        1.59181,
+        43.67242,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "R1_SEC_08_FractureBlock2_A04": {
+      "collections": [
+        "R1_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.25848,
+        1.17743,
+        -0.2493,
+        55.2,
+        -1.2153,
+        1.16186,
+        0.46126,
+        231.5,
+        0.50166,
+        -0.13907,
+        1.74284,
+        61.39364,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "R1_SNOW_ExitTerrace": {
+      "collections": [
+        "R1_SNOW_TEST"
+      ],
+      "mesh_name": "R1_SNOW_ExitTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "46a1f746ec696e01be4e5aa9aab58208c8b2dec7dc66cfb1b1c52b46bff0dfb2"
+    },
+    "R1_TAL_01_CouloirBlock_A04": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.11936,
+        0.76353,
+        -0.19627,
+        26.8,
+        -0.81326,
+        1.02526,
+        0.2267,
+        219.2,
+        0.31943,
+        -0.06527,
+        1.26495,
+        17.64966,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "R1_TAL_02_ProwFootBlock_A04": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.90322,
+        -0.92591,
+        0.22406,
+        27.0,
+        1.00313,
+        -0.85214,
+        -0.15029,
+        233.2,
+        0.28692,
+        0.0645,
+        1.23078,
+        17.78332,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "R1_TAL_03_NorthBlock_A04": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.96113,
+        -0.90902,
+        -0.24406,
+        28.8,
+        0.99528,
+        0.89878,
+        -0.1578,
+        244.8,
+        0.31943,
+        -0.06527,
+        1.22602,
+        21.45107,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "R1_TAL_04_FanScree1_A06": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.56075,
+        -1.2756,
+        -0.12268,
+        20.6,
+        1.38791,
+        0.5244,
+        -0.18627,
+        213.5,
+        0.26395,
+        -0.04743,
+        1.2401,
+        15.0908,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "R1_TAL_05_FanScree2_A06": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.08315,
+        0.90212,
+        -0.13096,
+        18.6,
+        -0.97527,
+        0.98977,
+        0.17615,
+        220.60001,
+        0.257,
+        -0.04605,
+        1.22042,
+        16.16955,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "R1_TAL_06_RoadShoulder_A06": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        -0.68626,
+        -1.20237,
+        0.07195,
+        22.8,
+        1.29067,
+        -0.63511,
+        -0.18141,
+        230.5,
+        0.23152,
+        -0.02344,
+        1.22455,
+        17.60195,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "R1_TAL_07_NorthFan1_A06": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.79324,
+        1.19104,
+        -0.07858,
+        22.4,
+        -1.26945,
+        0.73424,
+        0.20874,
+        242.2,
+        0.26395,
+        -0.04812,
+        1.2401,
+        19.72964,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "R1_TAL_08_NorthFan2_A06": {
+      "collections": [
+        "R1_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.25732,
+        -0.77536,
+        -0.20914,
+        25.4,
+        0.84807,
+        1.16469,
+        -0.08718,
+        250.2,
+        0.26742,
+        -0.04812,
+        1.25979,
+        20.31582,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "REF_Human_175cm_Entrance": {
+      "collections": [
+        "SCALE_REFERENCES"
+      ],
+      "mesh_name": "REF_Human_175cm_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -10.99187,
+        0.0,
+        1.0,
+        0.0,
+        18.0,
+        0.0,
+        0.0,
+        1.0,
+        1.68716,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3ac8f36233a9e562e48bedec1a5d79c8cee2344ba73c7f6b0e93f9fb7f75ba09"
+    },
+    "REF_Human_175cm_Exit": {
+      "collections": [
+        "SCALE_REFERENCES"
+      ],
+      "mesh_name": "REF_Human_175cm_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        5.40816,
+        0.0,
+        1.0,
+        0.0,
+        192.0,
+        0.0,
+        0.0,
+        1.0,
+        11.741,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3ac8f36233a9e562e48bedec1a5d79c8cee2344ba73c7f6b0e93f9fb7f75ba09"
+    },
+    "REF_Human_175cm_HeroCliff": {
+      "collections": [
+        "SCALE_REFERENCES"
+      ],
+      "mesh_name": "REF_Human_175cm_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -3.80715,
+        0.0,
+        1.0,
+        0.0,
+        46.0,
+        0.0,
+        0.0,
+        1.0,
+        3.36138,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3ac8f36233a9e562e48bedec1a5d79c8cee2344ba73c7f6b0e93f9fb7f75ba09"
+    },
+    "REF_Human_175cm_Midpoint": {
+      "collections": [
+        "SCALE_REFERENCES"
+      ],
+      "mesh_name": "REF_Human_175cm_Mesh",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        16.60708,
+        0.0,
+        1.0,
+        0.0,
+        108.0,
+        0.0,
+        0.0,
+        1.0,
+        6.60545,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3ac8f36233a9e562e48bedec1a5d79c8cee2344ba73c7f6b0e93f9fb7f75ba09"
+    },
+    "SEC_L03_ErosionRib_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        0.8732,
+        -1.03697,
+        0.36296,
+        -20.5,
+        1.11765,
+        0.84098,
+        0.20268,
+        18.0,
+        -0.30147,
+        0.11424,
+        1.80269,
+        1.15647,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_L04_FissureRib_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        -0.77127,
+        1.15511,
+        -0.35912,
+        -10.2,
+        -1.23429,
+        -0.74926,
+        -0.32198,
+        66.0,
+        -0.36288,
+        0.0934,
+        1.85843,
+        5.98115,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_L05_GorgeRib_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        0.63934,
+        -1.35224,
+        0.38194,
+        -4.8,
+        1.43598,
+        0.63668,
+        0.39714,
+        112.0,
+        -0.39191,
+        0.12685,
+        2.0782,
+        8.87809,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_L06_UpperShelf_A02": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.21485,
+        1.26535,
+        0.03832,
+        -13.5,
+        -1.34923,
+        1.13375,
+        -0.13905,
+        158.0,
+        -0.12696,
+        0.05918,
+        1.84437,
+        12.48779,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_L08_CliffRib_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.47441,
+        -0.59659,
+        0.45748,
+        -21.0,
+        0.65645,
+        1.39417,
+        0.04333,
+        182.0,
+        -0.34305,
+        0.10371,
+        2.04911,
+        14.01074,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_L_FG_HeroTerrace_A02": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.135,
+        -1.02697,
+        0.07714,
+        -14.0,
+        1.09606,
+        1.0654,
+        0.03688,
+        42.0,
+        -0.08269,
+        0.02579,
+        1.54764,
+        3.41535,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_L_MG_HeroTerrace_A02": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        0.94933,
+        -1.32544,
+        0.07653,
+        -5.8,
+        1.40743,
+        0.89578,
+        0.05884,
+        134.0,
+        -0.08897,
+        0.02789,
+        1.74734,
+        10.61195,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_R01_EntryBench_A02": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        0.97038,
+        1.16497,
+        -0.08787,
+        11.2,
+        -1.24202,
+        0.91246,
+        0.06853,
+        12.0,
+        0.11022,
+        0.02577,
+        1.54599,
+        3.4442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_R02_MidBench_A02": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        -1.39736,
+        -0.82328,
+        0.04138,
+        21.5,
+        0.87317,
+        -1.31217,
+        -0.0917,
+        50.0,
+        0.08635,
+        -0.05402,
+        1.59683,
+        6.03671,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_R03_RibPillar_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        -1.21783,
+        0.69947,
+        0.43976,
+        25.5,
+        -0.76098,
+        -1.1627,
+        0.12509,
+        64.0,
+        0.35804,
+        -0.09205,
+        1.76164,
+        6.26274,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_R04_SpurPillar_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.09075,
+        1.16657,
+        -0.23902,
+        30.0,
+        -1.2114,
+        1.01519,
+        0.49273,
+        110.0,
+        0.40643,
+        -0.10491,
+        2.11009,
+        7.07522,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_R05_MidTerrace_A02": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "SEC_R06_ExitRib_A05": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SEC_R09_EntryRib_A05": {
+      "collections": [
+        "SECONDARY_ROCK_LAYERS"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        0.14618,
+        1.31222,
+        0.05767,
+        17.5,
+        -1.39077,
+        0.12586,
+        0.30248,
+        28.0,
+        0.24658,
+        -0.06803,
+        1.67188,
+        4.75016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "SNOW_3A2AR_FG_Terrace": {
+      "collections": [
+        "SNOW_TEST"
+      ],
+      "mesh_name": "SNOW_3A2AR_FG_Terrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "52a348fc8a82ed2891ec10e18f8cd3b75443ad1eaa666a2d1b0ac2dc5b785715"
+    },
+    "SNOW_3A2AR_Mid_Ledge": {
+      "collections": [
+        "SNOW_TEST"
+      ],
+      "mesh_name": "SNOW_3A2AR_Mid_Ledge",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "a2fbf2aacbecb862f0a0eafe56c02e84684adc64ebb6b21eeb4ec6bf48ac9913"
+    },
+    "TAL_L01_EntryScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.11625,
+        -0.81128,
+        0.08147,
+        -22.5,
+        0.87211,
+        1.04101,
+        0.03619,
+        10.0,
+        -0.09905,
+        0.02298,
+        1.23679,
+        1.93151,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L02_FootBoulder_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.03068,
+        -0.6008,
+        0.10344,
+        -19.5,
+        0.64404,
+        0.96802,
+        0.01855,
+        24.0,
+        -0.10633,
+        0.03963,
+        1.11506,
+        2.4261,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_L03_RoadShoulder_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        -0.81003,
+        -1.03607,
+        -0.01997,
+        -12.0,
+        1.11491,
+        -0.7513,
+        0.06311,
+        36.0,
+        -0.07222,
+        0.02231,
+        1.19817,
+        2.26585,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L04_TerraceToe_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.81658,
+        0.78847,
+        0.09246,
+        -9.8,
+        -0.84559,
+        0.76607,
+        -0.04149,
+        50.0,
+        -0.10284,
+        -0.03824,
+        1.07523,
+        2.95373,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_L05_CliffApron_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.82089,
+        1.05249,
+        0.03279,
+        -8.2,
+        -1.12986,
+        0.76272,
+        -0.08135,
+        66.0,
+        -0.09766,
+        0.02263,
+        1.21684,
+        6.61582,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L06_BendScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.39087,
+        -1.26834,
+        0.03869,
+        -5.8,
+        1.36312,
+        0.36494,
+        0.05641,
+        86.0,
+        -0.07432,
+        0.02301,
+        1.23811,
+        8.39147,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L07_GorgeFoot_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.46274,
+        -1.0643,
+        -0.07409,
+        -3.5,
+        1.14533,
+        -0.43378,
+        0.07716,
+        104.0,
+        -0.10807,
+        -0.03998,
+        1.13497,
+        9.36569,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_L08_GorgeScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.66503,
+        -1.16456,
+        0.05875,
+        -3.0,
+        1.25073,
+        0.62103,
+        0.06513,
+        120.0,
+        -0.09905,
+        0.02298,
+        1.21684,
+        10.57185,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L09_MidScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.19443,
+        0.80061,
+        0.05817,
+        -9.2,
+        -0.8678,
+        1.09912,
+        -0.06944,
+        148.0,
+        -0.10324,
+        0.02368,
+        1.25674,
+        12.52394,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_L10_UpperFoot_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.97592,
+        0.87738,
+        0.01706,
+        -15.5,
+        -0.94243,
+        0.90193,
+        -0.10669,
+        170.0,
+        -0.09487,
+        0.06578,
+        1.23528,
+        13.86922,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_R01_EntryScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.4254,
+        1.21765,
+        -0.00585,
+        8.8,
+        -1.30926,
+        0.394,
+        0.08464,
+        16.0,
+        0.09626,
+        -0.02228,
+        1.17695,
+        3.62623,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R02_FootBoulder_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.57058,
+        -1.00432,
+        0.07888,
+        15.2,
+        1.0731,
+        -0.53793,
+        -0.06658,
+        28.0,
+        0.10633,
+        0.03963,
+        1.09515,
+        4.9067,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_R03_RoadShoulder_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.14723,
+        -0.77478,
+        -0.06311,
+        17.8,
+        0.83351,
+        1.06845,
+        -0.01997,
+        44.0,
+        0.07432,
+        -0.02301,
+        1.19817,
+        6.05009,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R04_CliffApron_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.23312,
+        0.61162,
+        -0.06407,
+        22.0,
+        -0.65566,
+        1.14691,
+        0.05778,
+        64.0,
+        0.09766,
+        -0.02263,
+        1.19689,
+        6.97529,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R05_BendFoot_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.90292,
+        -0.81662,
+        -0.1008,
+        24.5,
+        0.87194,
+        0.8508,
+        -0.04107,
+        82.0,
+        0.10982,
+        -0.04102,
+        1.15488,
+        7.23469,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_R06_GorgeScree_A06": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        -0.88439,
+        -1.05678,
+        0.03619,
+        26.0,
+        1.13197,
+        -0.82358,
+        -0.08147,
+        100.0,
+        0.10045,
+        -0.02333,
+        1.23679,
+        8.30766,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R07_SpurFoot_A04": {
+      "collections": [
+        "TALUS_TRANSITIONS"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.94761,
+        0.79976,
+        -0.10394,
+        28.5,
+        -0.85323,
+        0.89367,
+        0.03817,
+        122.0,
+        0.11156,
+        0.04172,
+        1.17479,
+        7.47239,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TAL_R08_MidScree_A06": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R09_UpperScree_A06": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "TAL_R10_ExitFoot_A04": {
+      "collections": [
+        "Z01_BASELINE_REFERENCE"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "TERRAIN_Canyon_Road_And_Basin": {
+      "collections": [
+        "TERRAIN_PATH"
+      ],
+      "mesh_name": "TERRAIN_Canyon_Road_And_Basin",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7bb2a2e5adf4d193e81f7a1ddec84f791da4c471658da8929d7e6d350859a4fd"
+    },
+    "Z01_CONN_01_Collar_SouthEscarp": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_01_Collar_SouthEscarp",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "9e8d06e4ba06de935c6b25e135d3bc50630ea8d460068ba780ea966e4354e0c3"
+    },
+    "Z01_CONN_02_Collar_CentralProw": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_02_Collar_CentralProw",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "9ec28ce1e30d80ed0e3fe58fe201966d099c4aabd402c0a8ae8a95d3aa0f46a9"
+    },
+    "Z01_CONN_03_Collar_NorthWall": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_03_Collar_NorthWall",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b485d3b85705b6969f4365cfc0c7b529d221d68b78e95ce45377d4083e0a4422"
+    },
+    "Z01_CONN_04_Collar_UpperBastion": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_04_Collar_UpperBastion",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "8c12696718c6d2a807c8e38a38ace6994b9c37d299e5f5737e9cb56116b8fc3d"
+    },
+    "Z01_CONN_05_TransRidgeCollar": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_05_TransRidgeCollar",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "4e2c2f424426189fbb3f3a6c92b4cfca36499a4f74d9e4862cef713666791881"
+    },
+    "Z01_CONN_06_TransWallWedge": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_06_TransWallWedge",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "48e48c5b13c326cf59d9ffb86b284c60bc292ef18358fa40727c575dc85485be"
+    },
+    "Z01_CONN_07_TalusFan_SouthCouloir": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_07_TalusFan_SouthCouloir",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "be6b2c6b382f2c0f2fd8dbb7143739bf11cb23a0d850b12786473ca9f7e418d1"
+    },
+    "Z01_CONN_08_TalusFan_NorthCouloir": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_08_TalusFan_NorthCouloir",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "58137bfb2b77f57bdeda62dc020f9e5127213560d046b1d19c26149b9193e2d3"
+    },
+    "Z01_CONN_09_BackSlope_ContinuityBridge": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_09_BackSlope_ContinuityBridge",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5752e0d0815063de20f3740e8b13ee828f01590131089aaed15c1779d75746d5"
+    },
+    "Z01_CONN_10_MidWall_FusionWedge": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_10_MidWall_FusionWedge",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "505812eecdf1bf02170e9b0e67a515c8afbd2c2206b10f7245ca8e096cecfe57"
+    },
+    "Z01_CONN_11_TalusFan_MidApron": {
+      "collections": [
+        "Z01_CONNECTION_GEOMETRY"
+      ],
+      "mesh_name": "Z01_CONN_11_TalusFan_MidApron",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "40843ec7002008bd6c3a42a0945d5184d97e3d2c8c7886011401c180ca86359d"
+    },
+    "Z01_GEO_Core_EastMid_Sculpted": {
+      "collections": [
+        "Z01_GEOLOGY_CORE"
+      ],
+      "mesh_name": "Z01_GEO_Core_EastMid_Sculpted",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "69943072b4db5cf49474c91dd14ab808bc4899432eace5b56dd5369e5970b88b"
+    },
+    "Z01_PRIM_01_MainBastionSummit_D01": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        1.267,
+        1.00743,
+        -0.4681,
+        69.5,
+        -0.98989,
+        1.18173,
+        0.60979,
+        178.5,
+        0.71586,
+        -0.14897,
+        1.67172,
+        60.02431,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "Z01_PRIM_02_SouthRidgeCrest_D01": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D01_StratifiedRidgeMass",
+      "transform": [
+        -0.83115,
+        1.1752,
+        0.57052,
+        62.5,
+        -1.23224,
+        -0.88463,
+        0.47533,
+        150.5,
+        0.69309,
+        -0.16347,
+        1.52924,
+        36.42958,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "c167ce81d2a72355662e44968ad80e2953fe1882ed4e0b52bee1aa9b6bb9bf5f"
+    },
+    "Z01_PRIM_03_TransColHorn_A03": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A03_JaggedRidgePeak",
+      "transform": [
+        1.19011,
+        1.483,
+        -0.37612,
+        61.5,
+        -1.52327,
+        1.07913,
+        0.79285,
+        200.5,
+        0.82054,
+        -0.14762,
+        2.0174,
+        50.73984,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "e45bbd8f3367277ea2714ba861a8598a7b4571ecab533bedd581b16343a95821"
+    },
+    "Z01_PRIM_04_SouthEscarp_A01": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.34236,
+        1.41205,
+        -0.4635,
+        45.5,
+        -1.39006,
+        1.22397,
+        0.85891,
+        138.5,
+        0.9425,
+        -0.20593,
+        1.92692,
+        7.93152,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "Z01_PRIM_05_CentralProw_D02": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.49438,
+        1.46538,
+        0.49571,
+        48.6,
+        -1.52155,
+        -0.56489,
+        0.74477,
+        157.7,
+        0.7803,
+        -0.17307,
+        1.76635,
+        10.98205,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "Z01_PRIM_06_UpperMidWall_A01": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.59971,
+        1.19059,
+        -0.61121,
+        56.0,
+        -1.16226,
+        1.46601,
+        0.77247,
+        169.5,
+        0.96442,
+        -0.20812,
+        1.94477,
+        32.03033,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "Z01_PRIM_07_NorthBastionWall_D02": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        1.35245,
+        0.95636,
+        -0.5648,
+        47.5,
+        -0.91224,
+        1.27049,
+        0.67791,
+        184.5,
+        0.76071,
+        -0.17672,
+        1.8171,
+        18.01651,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "Z01_PRIM_08_TransCliffBridge_A01": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_A01_TiltedFaultWall",
+      "transform": [
+        1.48281,
+        1.35706,
+        -0.5589,
+        42.5,
+        -1.33513,
+        1.37432,
+        0.81268,
+        202.2,
+        0.97318,
+        -0.18226,
+        1.96651,
+        24.71423,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "1175f4a839a3ec7bdd91f22df58a6dc54e292a4fb7515124fa61d6f8318d553a"
+    },
+    "Z01_PRIM_09_TransUpperStrata_D02": {
+      "collections": [
+        "Z01_PRIMARY_STRATA"
+      ],
+      "mesh_name": "ROCK_D02_FracturedCliffEscarpment",
+      "transform": [
+        -0.59546,
+        1.41364,
+        0.47205,
+        54.0,
+        -1.47382,
+        -0.64268,
+        0.6382,
+        194.5,
+        0.70772,
+        -0.14897,
+        1.72623,
+        38.32803,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "7e60d3897c63628199aef0c4e3e67f27362b18b1ab6a5786a91e119fdbc3ed21"
+    },
+    "Z01_SEC_01_SnowTerraceMid_A02": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.06526,
+        1.33038,
+        -0.15379,
+        38.8,
+        -1.36347,
+        0.97871,
+        0.49906,
+        150.89999,
+        0.49615,
+        -0.1668,
+        1.70167,
+        6.7497,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "Z01_SEC_02_SnowShelfUpper_A02": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        0.88865,
+        1.46833,
+        -0.09619,
+        45.4,
+        -1.53919,
+        0.80398,
+        0.48036,
+        173.7,
+        0.47623,
+        -0.14143,
+        1.73205,
+        23.69477,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "Z01_SEC_03_SnowBenchTrans_A02": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.5857,
+        -0.65491,
+        -0.13551,
+        31.8,
+        0.706,
+        1.48065,
+        0.00614,
+        195.5,
+        0.12138,
+        -0.0564,
+        1.7347,
+        13.6396,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "Z01_SEC_04_SouthLedge_A02": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A02_SteppedTerrace",
+      "transform": [
+        1.20012,
+        1.05779,
+        -0.22474,
+        41.2,
+        -1.08059,
+        1.10848,
+        0.43866,
+        136.3,
+        0.46307,
+        -0.15474,
+        1.60607,
+        5.94286,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "3d5130e379324d8783da3eb055f9ce8317a18fe1632d50b702550825aea0b8be"
+    },
+    "Z01_SEC_05_SouthRib_A05": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.1973,
+        0.92923,
+        -0.4881,
+        41.6,
+        -0.86989,
+        1.13645,
+        0.69868,
+        162.89999,
+        0.65891,
+        -0.18817,
+        1.80931,
+        12.5022,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "Z01_SEC_06_NorthCouloirRib_A05": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        -0.87365,
+        1.15907,
+        0.69721,
+        39.5,
+        -1.20248,
+        -0.93761,
+        0.5408,
+        184.7,
+        0.69309,
+        -0.16568,
+        1.8171,
+        16.11128,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "Z01_SEC_07_TransRib_A05": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A05_ErodedPillar",
+      "transform": [
+        1.24901,
+        0.83125,
+        -0.54282,
+        36.0,
+        -0.78047,
+        1.2162,
+        0.58324,
+        204.5,
+        0.62517,
+        -0.1424,
+        1.81262,
+        19.19429,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "5ec2f952cc1fc499b9d38189e5a108dcb349a2940087b6594924c85370957835"
+    },
+    "Z01_SEC_08_MidShearBlock_A04": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.80665,
+        -1.39419,
+        0.13984,
+        54.8,
+        1.39716,
+        -0.72164,
+        -0.66631,
+        158.39999,
+        0.65182,
+        -0.17853,
+        1.60127,
+        32.42625,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_SEC_09_TransShearBlock_A04": {
+      "collections": [
+        "Z01_SECONDARY_FRACTURES"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.20195,
+        1.18793,
+        -0.22793,
+        51.5,
+        -1.24465,
+        1.09307,
+        0.45936,
+        204.0,
+        0.49615,
+        -0.13572,
+        1.70453,
+        44.1799,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_SNOW_01_MidTerrace": {
+      "collections": [
+        "Z01_SNOW_TEST"
+      ],
+      "mesh_name": "Z01_SNOW_01_MidTerrace",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "99b33bbbaadcc193bc44d69a83e62ad3ebbf8a564aac7828c17736388c39477d"
+    },
+    "Z01_SNOW_02_UpperShelf": {
+      "collections": [
+        "Z01_SNOW_TEST"
+      ],
+      "mesh_name": "Z01_SNOW_02_UpperShelf",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "483e70c37686754bef6a326bb7d42e45f37116a5d98e897ecd017ad19b274622"
+    },
+    "Z01_SNOW_03_TransBench": {
+      "collections": [
+        "Z01_SNOW_TEST"
+      ],
+      "mesh_name": "Z01_SNOW_03_TransBench",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "4bf81be8f30752aef1317466208b9abc85fa74efa2f8226a1ce82f52fd867eaf"
+    },
+    "Z01_TAL_01_SouthFootBlock_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.09452,
+        0.79794,
+        -0.16555,
+        31.5,
+        -0.85514,
+        0.9987,
+        0.21303,
+        139.5,
+        0.29523,
+        -0.06553,
+        1.23078,
+        8.67629,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_02_MidFootBlock_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.84309,
+        -0.98309,
+        0.20965,
+        31.4,
+        1.07911,
+        -0.78547,
+        -0.16292,
+        160.5,
+        0.29108,
+        0.0645,
+        1.21124,
+        7.38159,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_03_CouloirFootBlock_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.96725,
+        -0.8634,
+        -0.24546,
+        27.5,
+        0.93406,
+        0.91543,
+        -0.14682,
+        180.5,
+        0.31043,
+        -0.06425,
+        1.20656,
+        12.82067,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_04_TransFootBlock_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        0.83105,
+        0.97883,
+        -0.18962,
+        24.8,
+        -1.06369,
+        0.77626,
+        0.17355,
+        198.5,
+        0.28692,
+        0.04267,
+        1.19261,
+        12.45999,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_05_SouthScree1_A06": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.64757,
+        -1.218,
+        -0.13108,
+        27.9,
+        1.32771,
+        0.60323,
+        -0.17163,
+        142.5,
+        0.26047,
+        -0.04674,
+        1.20073,
+        6.5062,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "Z01_TAL_06_MidScree2_A06": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.01248,
+        0.96897,
+        -0.11645,
+        28.3,
+        -1.04845,
+        0.92443,
+        0.18188,
+        155.5,
+        0.257,
+        -0.04605,
+        1.20073,
+        6.75979,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "Z01_TAL_07_NorthScree3_A06": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        -0.59456,
+        -1.2346,
+        0.05816,
+        25.1,
+        1.3354,
+        -0.54564,
+        -0.18298,
+        175.5,
+        0.23152,
+        -0.02327,
+        1.2048,
+        9.4159,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "Z01_TAL_08_TransRoadApron_A06": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        0.67502,
+        1.18624,
+        -0.0618,
+        22.4,
+        -1.26952,
+        0.62154,
+        0.20693,
+        191.5,
+        0.25353,
+        -0.04605,
+        1.20073,
+        11.10112,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    },
+    "Z01_TAL_09_MidApronUpperBlock_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        1.08381,
+        0.71546,
+        -0.21469,
+        34.8,
+        -0.73104,
+        1.00744,
+        0.27096,
+        165.0,
+        0.37487,
+        -0.10389,
+        1.14912,
+        11.49015,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_10_MidApronSlab_A04": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A04_FracturedBoulder",
+      "transform": [
+        -0.43391,
+        -0.99595,
+        0.1223,
+        29.8,
+        1.07398,
+        -0.41402,
+        -0.16021,
+        154.0,
+        0.22515,
+        0.05548,
+        0.99989,
+        7.61292,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "285eb8af1051a7dbe71626615456853ceacc220a6d6a1d346f4cfdaf585722d8"
+    },
+    "Z01_TAL_11_MidApronScree_A06": {
+      "collections": [
+        "Z01_TALUS_TRANSITION"
+      ],
+      "mesh_name": "ROCK_A06_TalusScreeCluster",
+      "transform": [
+        1.23835,
+        0.61621,
+        -0.1399,
+        25.8,
+        -0.65844,
+        1.1438,
+        0.11984,
+        162.5,
+        0.22214,
+        -0.04481,
+        1.13515,
+        7.5827,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "geom_sha256": "b5b8f7344bf170058495c627fbc8664e9b25017c2c33ce90a392c45b41d52ef7"
+    }
+  },
+  "partial_recess_cores_outside_z02a_hashes": {
+    "GEO_Core_03_Left_MG_Bastion": {
+      "outside_z02a_vert_count": 6784,
+      "total_vert_count": 7424,
+      "outside_z02a_sha256": "f60368f5e47a1aa9aad277d3a264731eb1ff57f3afeb06d3dade17f574b8fa83",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "GEO_Core_05_Back_West_PeakRange": {
+      "outside_z02a_vert_count": 7420,
+      "total_vert_count": 7680,
+      "outside_z02a_sha256": "d33fde340c03ea2bbda12c9b7c984df8a0fb07ac070db7d881b3d7fbacad839d",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "formal_cameras_49_snapshot": {
+    "CAM_01_Overview": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.89443,
+        -0.1474,
+        0.42222,
+        155.0,
+        0.44721,
+        0.29481,
+        -0.84445,
+        -145.0,
+        -0.0,
+        0.94412,
+        0.32961,
+        155.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_02_TopView": {
+      "type": "ORTHO",
+      "lens": 50.0,
+      "ortho_scale": 540.0,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        185.0,
+        0.0,
+        0.0,
+        1.0,
+        480.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_03_SideOrtho": {
+      "type": "ORTHO",
+      "lens": 50.0,
+      "ortho_scale": 440.0,
+      "transform": [
+        -0.0,
+        -0.05844,
+        0.99829,
+        410.0,
+        1.0,
+        -0.0,
+        0.0,
+        195.0,
+        0.0,
+        0.99829,
+        0.05844,
+        118.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_04_EntranceEye": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.9797,
+        -0.04142,
+        -0.19616,
+        -11.75165,
+        -0.20049,
+        -0.20241,
+        -0.95856,
+        6.0,
+        0.0,
+        0.97842,
+        -0.20661,
+        2.50621,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_05_MidpointEye": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.99659,
+        0.01819,
+        0.08044,
+        12.64724,
+        0.08247,
+        -0.21976,
+        -0.97206,
+        98.0,
+        0.0,
+        0.97538,
+        -0.22051,
+        7.84804,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_06_ExitEye": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.99756,
+        0.02338,
+        0.06577,
+        7.58561,
+        0.0698,
+        -0.33412,
+        -0.93994,
+        188.0,
+        0.0,
+        0.94224,
+        -0.33494,
+        13.18106,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_07_ReverseView": {
+      "type": "PERSP",
+      "lens": 26.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.99998,
+        -5e-05,
+        0.0056,
+        2.34125,
+        0.0056,
+        -0.0094,
+        0.99994,
+        206.0,
+        0.0,
+        0.99996,
+        0.0094,
+        21.37261,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_08_LeftMountain": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.93631,
+        0.04658,
+        0.34807,
+        2.50485,
+        0.35118,
+        -0.12418,
+        -0.92804,
+        36.0,
+        0.0,
+        0.99117,
+        -0.13263,
+        21.13852,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_09_RightMountain": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.87792,
+        -0.06141,
+        -0.47485,
+        -9.99313,
+        -0.4788,
+        -0.1126,
+        -0.87067,
+        38.0,
+        -0.0,
+        0.99174,
+        -0.12825,
+        21.03736,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_10_FarSilhouette": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.99846,
+        0.00789,
+        0.05484,
+        7.711,
+        0.05541,
+        -0.1421,
+        -0.9883,
+        155.0,
+        -0.0,
+        0.98982,
+        -0.14232,
+        44.8,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_11_GeologyCloseup": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.74594,
+        0.00887,
+        0.66596,
+        8.5,
+        0.66602,
+        -0.00994,
+        -0.74587,
+        30.0,
+        0.0,
+        0.99991,
+        -0.01332,
+        14.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_12_TerrainTransition": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.93127,
+        -0.00308,
+        0.36432,
+        -3.89302,
+        0.36434,
+        0.00788,
+        -0.93123,
+        26.0,
+        0.0,
+        0.99996,
+        0.00847,
+        5.28328,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "CAM_13_SnowRockTest": {
+      "type": "PERSP",
+      "lens": 36.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.70711,
+        -0.20286,
+        0.67738,
+        0.60964,
+        0.70711,
+        0.20286,
+        -0.67738,
+        30.86554,
+        0.0,
+        0.95796,
+        0.28689,
+        9.00249,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_01_Overview": {
+      "type": "PERSP",
+      "lens": 20.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.70711,
+        0.16639,
+        -0.68725,
+        -44.0,
+        -0.70711,
+        0.16639,
+        -0.68725,
+        144.0,
+        -0.0,
+        0.97192,
+        0.23531,
+        96.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_02_Front": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.02499,
+        -0.0,
+        -0.99969,
+        -32.0,
+        -0.99969,
+        0.0,
+        -0.02499,
+        232.0,
+        0.0,
+        1.0,
+        -0.0,
+        52.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_03_Back": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.55914,
+        -0.45453,
+        0.69337,
+        136.0,
+        0.82907,
+        -0.30655,
+        0.46762,
+        292.0,
+        -0.0,
+        0.83632,
+        0.54824,
+        124.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_04_Oblique": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.68601,
+        0.20332,
+        -0.6986,
+        -22.0,
+        -0.72759,
+        -0.1917,
+        0.65868,
+        298.0,
+        -0.0,
+        0.96016,
+        0.27944,
+        78.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_05_Top": {
+      "type": "ORTHO",
+      "lens": 50.0,
+      "ortho_scale": 114.0,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        44.0,
+        0.0,
+        1.0,
+        0.0,
+        233.0,
+        0.0,
+        0.0,
+        1.0,
+        220.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_06_HumanEye": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.67956,
+        -0.2998,
+        -0.66957,
+        -3.5,
+        -0.73362,
+        -0.27771,
+        -0.62023,
+        190.0,
+        -0.0,
+        0.91269,
+        -0.40865,
+        15.00945,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_07_ConnCloseup01": {
+      "type": "PERSP",
+      "lens": 38.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.44721,
+        0.04439,
+        -0.89332,
+        2.0,
+        -0.89443,
+        0.02219,
+        -0.44666,
+        212.0,
+        -0.0,
+        0.99877,
+        0.04963,
+        36.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_08_ConnCloseup02": {
+      "type": "PERSP",
+      "lens": 38.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.03997,
+        0.07962,
+        -0.99602,
+        -2.0,
+        -0.9992,
+        -0.00318,
+        0.03984,
+        246.0,
+        -0.0,
+        0.99682,
+        0.07968,
+        62.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_09_FaultStrata": {
+      "type": "PERSP",
+      "lens": 40.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.5843,
+        0.05258,
+        -0.80983,
+        -6.0,
+        -0.81153,
+        0.03785,
+        -0.58308,
+        198.0,
+        -0.0,
+        0.9979,
+        0.06479,
+        52.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_10_RidgeSilhouette": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.1448,
+        -0.41241,
+        -0.89942,
+        -20.0,
+        -0.98946,
+        -0.06035,
+        -0.13162,
+        224.0,
+        0.0,
+        0.909,
+        -0.4168,
+        46.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_11_FootTransition": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.73715,
+        -0.06695,
+        -0.6724,
+        0.5,
+        -0.67572,
+        -0.07304,
+        -0.73353,
+        202.0,
+        0.0,
+        0.99508,
+        -0.09908,
+        15.9477,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R1_CAM_12_SnowTest": {
+      "type": "PERSP",
+      "lens": 38.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.58124,
+        0.28371,
+        -0.76267,
+        8.41434,
+        -0.81373,
+        0.20265,
+        -0.54477,
+        214.94133,
+        -0.0,
+        0.93725,
+        0.34865,
+        25.24662,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Back_Unobstructed": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.0,
+        -0.29827,
+        0.95448,
+        174.0,
+        1.0,
+        -0.0,
+        0.0,
+        233.0,
+        0.0,
+        0.95448,
+        0.29827,
+        104.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Core_Back": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.0,
+        -0.29568,
+        0.95529,
+        174.0,
+        1.0,
+        0.0,
+        -0.0,
+        233.0,
+        0.0,
+        0.95529,
+        0.29568,
+        102.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Core_Front": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.0,
+        0.07896,
+        -0.99688,
+        -56.0,
+        -1.0,
+        0.0,
+        0.0,
+        233.0,
+        0.0,
+        0.99688,
+        0.07896,
+        70.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Core_Left": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        46.0,
+        0.0,
+        0.10511,
+        -0.99446,
+        110.0,
+        0.0,
+        0.99446,
+        0.10511,
+        74.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Core_Oblique": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.69529,
+        0.20454,
+        -0.68901,
+        -46.0,
+        -0.71873,
+        0.19787,
+        -0.66654,
+        144.0,
+        -0.0,
+        0.95865,
+        0.28459,
+        98.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Core_Right": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        -1.0,
+        -0.0,
+        -0.0,
+        46.0,
+        -0.0,
+        -0.10511,
+        0.99446,
+        356.0,
+        -0.0,
+        0.99446,
+        0.10511,
+        74.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Left_Unobstructed": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        45.0,
+        0.0,
+        0.10511,
+        -0.99446,
+        110.0,
+        0.0,
+        0.99446,
+        0.10511,
+        74.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R2_CAM_Right_Unobstructed": {
+      "type": "PERSP",
+      "lens": 20.5,
+      "ortho_scale": 6.0,
+      "transform": [
+        -1.0,
+        -0.0,
+        -0.0,
+        45.0,
+        -0.0,
+        -0.10511,
+        0.99446,
+        356.0,
+        -0.0,
+        0.99446,
+        0.10511,
+        74.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_01_Overview": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.64965,
+        0.29942,
+        -0.69878,
+        -58.0,
+        -0.76023,
+        0.25587,
+        -0.59714,
+        86.0,
+        -0.0,
+        0.91917,
+        0.39386,
+        108.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_02_Front": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.0,
+        0.14655,
+        -0.9892,
+        -54.0,
+        -1.0,
+        0.0,
+        -0.0,
+        168.0,
+        0.0,
+        0.9892,
+        0.14655,
+        64.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_03_Back": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.0,
+        -0.42443,
+        0.90546,
+        186.0,
+        1.0,
+        -0.0,
+        -0.0,
+        168.0,
+        0.0,
+        0.90546,
+        0.42443,
+        108.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_04_Left_South": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.99989,
+        0.00357,
+        -0.01472,
+        52.0,
+        -0.01515,
+        0.23555,
+        -0.97174,
+        36.0,
+        0.0,
+        0.97186,
+        0.23557,
+        80.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_05_Right_North": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.99911,
+        0.02429,
+        -0.03453,
+        48.0,
+        -0.04222,
+        -0.57492,
+        0.81712,
+        316.0,
+        -0.0,
+        0.81785,
+        0.57544,
+        148.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_06_Top": {
+      "type": "ORTHO",
+      "lens": 50.0,
+      "ortho_scale": 165.0,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        52.0,
+        0.0,
+        1.0,
+        0.0,
+        178.0,
+        0.0,
+        0.0,
+        1.0,
+        265.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_07_HumanEye_01": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.7341,
+        -0.34227,
+        -0.58647,
+        11.0,
+        -0.67904,
+        -0.37002,
+        -0.63402,
+        134.0,
+        -0.0,
+        0.86368,
+        -0.50405,
+        10.2,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_08_HumanEye_02": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.61063,
+        -0.42563,
+        -0.66781,
+        6.5,
+        -0.79191,
+        -0.32819,
+        -0.51494,
+        172.0,
+        -0.0,
+        0.84329,
+        -0.53747,
+        12.6,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_09_RidgeSilh": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.43747,
+        -0.28966,
+        -0.85131,
+        -12.0,
+        -0.89924,
+        -0.14091,
+        -0.41415,
+        152.0,
+        0.0,
+        0.9467,
+        -0.32212,
+        48.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_10_FaultCloseup": {
+      "type": "PERSP",
+      "lens": 36.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.33035,
+        -0.17508,
+        -0.92748,
+        8.0,
+        -0.94386,
+        -0.06128,
+        -0.32462,
+        148.0,
+        0.0,
+        0.98265,
+        -0.1855,
+        34.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_11_RockConn": {
+      "type": "PERSP",
+      "lens": 36.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.24254,
+        -0.18479,
+        -0.95238,
+        6.0,
+        -0.97014,
+        -0.0462,
+        -0.2381,
+        174.0,
+        -0.0,
+        0.98169,
+        -0.19048,
+        36.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_12_MountainFoot": {
+      "type": "PERSP",
+      "lens": 28.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.6247,
+        -0.12636,
+        -0.77058,
+        13.0,
+        -0.78087,
+        -0.10109,
+        -0.61646,
+        146.0,
+        0.0,
+        0.98682,
+        -0.16182,
+        11.8,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_13_Transition_01": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.75682,
+        -0.17343,
+        -0.63019,
+        10.0,
+        -0.65362,
+        -0.20082,
+        -0.72969,
+        162.0,
+        0.0,
+        0.96415,
+        -0.26534,
+        34.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_14_Transition_02": {
+      "type": "PERSP",
+      "lens": 24.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        -0.5615,
+        0.14447,
+        -0.81477,
+        -6.0,
+        -0.82748,
+        -0.09803,
+        0.55288,
+        236.0,
+        -0.0,
+        0.98464,
+        0.17459,
+        68.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_15_SnowTest": {
+      "type": "PERSP",
+      "lens": 36.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.3534,
+        0.33737,
+        -0.87252,
+        24.0,
+        -0.93547,
+        0.12745,
+        -0.32962,
+        166.0,
+        -0.0,
+        0.9327,
+        0.36064,
+        64.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Z01_CAM_16_CoreOnly": {
+      "type": "PERSP",
+      "lens": 22.0,
+      "ortho_scale": 6.0,
+      "transform": [
+        0.51687,
+        0.28083,
+        -0.80869,
+        -52.0,
+        -0.85606,
+        0.16956,
+        -0.48827,
+        110.0,
+        -0.0,
+        0.94466,
+        0.32805,
+        96.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "baseline_render": {
+    "file": "Z02A_Baseline_Clay.png",
+    "resolution": "1920x1080",
+    "samples": 20,
+    "render_sec": 74.5
+  }
+}

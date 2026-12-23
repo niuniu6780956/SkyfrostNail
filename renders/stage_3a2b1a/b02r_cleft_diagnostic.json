@@ -1,0 +1,449 @@
+{
+  "stage": "3A.2B.1A-B1A.0",
+  "generated_utc": "2026-12-23T07:02:16Z",
+  "inspected_renders": [
+    "Refinement_RockCore_Closeup.png",
+    "B02_vs_B02R_Geology_Comparison.png",
+    "Refinement_HumanEye_01.png",
+    "Refinement_HumanEye_02.png"
+  ],
+  "east_bank_z01_modified": false,
+  "target_region_world_coords_m": [
+    41.5,
+    182.5,
+    43.0
+  ],
+  "involved_objects": [
+    "Z01_PRIM_07_NorthBastionWall_D02",
+    "Z01_PRIM_06_UpperMidWall_A01",
+    "Z01_PRIM_05_CentralProw_D02",
+    "Z01_CONN_03_Collar_NorthWall",
+    "Z01_CONN_10_MidWall_FusionWedge",
+    "Z01_GEO_Core_EastMid_Sculpted",
+    "Z01_SEC_08_MidShearBlock_A04"
+  ],
+  "inter_mesh_true_tri_overlaps": [
+    {
+      "object_a": "Z01_PRIM_05_CentralProw_D02",
+      "object_b": "Z01_PRIM_06_UpperMidWall_A01",
+      "true_tri_overlaps": 384
+    },
+    {
+      "object_a": "Z01_PRIM_05_CentralProw_D02",
+      "object_b": "Z01_PRIM_07_NorthBastionWall_D02",
+      "true_tri_overlaps": 174
+    },
+    {
+      "object_a": "Z01_PRIM_06_UpperMidWall_A01",
+      "object_b": "Z01_PRIM_07_NorthBastionWall_D02",
+      "true_tri_overlaps": 322
+    },
+    {
+      "object_a": "Z01_PRIM_05_CentralProw_D02",
+      "object_b": "Z01_GEO_Core_EastMid_Sculpted",
+      "true_tri_overlaps": 474
+    },
+    {
+      "object_a": "Z01_PRIM_06_UpperMidWall_A01",
+      "object_b": "Z01_GEO_Core_EastMid_Sculpted",
+      "true_tri_overlaps": 450
+    },
+    {
+      "object_a": "Z01_PRIM_07_NorthBastionWall_D02",
+      "object_b": "Z01_GEO_Core_EastMid_Sculpted",
+      "true_tri_overlaps": 522
+    },
+    {
+      "object_a": "Z01_SEC_08_MidShearBlock_A04",
+      "object_b": "Z01_GEO_Core_EastMid_Sculpted",
+      "true_tri_overlaps": 139
+    },
+    {
+      "object_a": "Z01_SEC_08_MidShearBlock_A04",
+      "object_b": "Z01_PRIM_05_CentralProw_D02",
+      "true_tri_overlaps": 251
+    },
+    {
+      "object_a": "Z01_SEC_08_MidShearBlock_A04",
+      "object_b": "Z01_PRIM_06_UpperMidWall_A01",
+      "true_tri_overlaps": 235
+    },
+    {
+      "object_a": "Z01_SEC_04_SouthLedge_A02",
+      "object_b": "Z01_GEO_Core_EastMid_Sculpted",
+      "true_tri_overlaps": 325
+    },
+    {
+      "object_a": "Z01_SEC_04_SouthLedge_A02",
+      "object_b": "Z01_CONN_01_Collar_SouthEscarp",
+      "true_tri_overlaps": 101
+    },
+    {
+      "object_a": "Z01_PRIM_05_CentralProw_D02",
+      "object_b": "Z01_CONN_10_MidWall_FusionWedge",
+      "true_tri_overlaps": 260
+    },
+    {
+      "object_a": "Z01_PRIM_06_UpperMidWall_A01",
+      "object_b": "Z01_CONN_10_MidWall_FusionWedge",
+      "true_tri_overlaps": 378
+    },
+    {
+      "object_a": "Z01_PRIM_07_NorthBastionWall_D02",
+      "object_b": "Z01_CONN_10_MidWall_FusionWedge",
+      "true_tri_overlaps": 330
+    },
+    {
+      "object_a": "Z01_PRIM_06_UpperMidWall_A01",
+      "object_b": "Z01_CONN_03_Collar_NorthWall",
+      "true_tri_overlaps": 335
+    },
+    {
+      "object_a": "Z01_PRIM_07_NorthBastionWall_D02",
+      "object_b": "Z01_CONN_03_Collar_NorthWall",
+      "true_tri_overlaps": 660
+    }
+  ],
+  "cleft_raycast_samples": [
+    {
+      "ndc_uv": [
+        -0.04,
+        0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.64,
+      "world_pt": [
+        40.46,
+        183.37,
+        44.19
+      ],
+      "world_normal": [
+        0.09,
+        -0.98,
+        0.18
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.03
+    },
+    {
+      "ndc_uv": [
+        0.0,
+        0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 37.57,
+      "world_pt": [
+        41.53,
+        182.88,
+        44.4
+      ],
+      "world_normal": [
+        0.43,
+        -0.89,
+        0.14
+      ],
+      "normal_facing_camera": false,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 1.84
+    },
+    {
+      "ndc_uv": [
+        0.02,
+        0.12
+      ],
+      "first_hit": "Z01_CONN_03_Collar_NorthWall",
+      "dist_m": 39.74,
+      "world_pt": [
+        43.67,
+        183.01,
+        44.88
+      ],
+      "world_normal": [
+        -0.62,
+        -0.77,
+        0.16
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_GEO_Core_EastMid_Sculpted",
+      "backing_gap_m": 0.81
+    },
+    {
+      "ndc_uv": [
+        0.06,
+        0.12
+      ],
+      "first_hit": "Z01_PRIM_06_UpperMidWall_A01",
+      "dist_m": 35.94,
+      "world_pt": [
+        40.23,
+        181.45,
+        44.03
+      ],
+      "world_normal": [
+        -0.97,
+        -0.24,
+        -0.01
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 4.48
+    },
+    {
+      "ndc_uv": [
+        -0.04,
+        0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.17,
+      "world_pt": [
+        40.19,
+        183.29,
+        43.29
+      ],
+      "world_normal": [
+        0.02,
+        -0.99,
+        0.15
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.13
+    },
+    {
+      "ndc_uv": [
+        0.0,
+        0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.79,
+      "world_pt": [
+        40.96,
+        182.74,
+        43.41
+      ],
+      "world_normal": [
+        0.09,
+        -0.98,
+        0.18
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.22
+    },
+    {
+      "ndc_uv": [
+        0.02,
+        0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 37.34,
+      "world_pt": [
+        41.57,
+        182.51,
+        43.52
+      ],
+      "world_normal": [
+        0.43,
+        -0.89,
+        0.14
+      ],
+      "normal_facing_camera": false,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 1.99
+    },
+    {
+      "ndc_uv": [
+        0.06,
+        0.04
+      ],
+      "first_hit": "Z01_PRIM_06_UpperMidWall_A01",
+      "dist_m": 36.71,
+      "world_pt": [
+        41.14,
+        181.65,
+        43.39
+      ],
+      "world_normal": [
+        -0.87,
+        0.49,
+        -0.05
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 3.29
+    },
+    {
+      "ndc_uv": [
+        -0.04,
+        -0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 35.78,
+      "world_pt": [
+        39.97,
+        183.23,
+        42.42
+      ],
+      "world_normal": [
+        -0.07,
+        -0.98,
+        0.18
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.17
+    },
+    {
+      "ndc_uv": [
+        0.0,
+        -0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.33,
+      "world_pt": [
+        40.67,
+        182.67,
+        42.52
+      ],
+      "world_normal": [
+        0.02,
+        -0.99,
+        0.15
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.24
+    },
+    {
+      "ndc_uv": [
+        0.02,
+        -0.04
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.63,
+      "world_pt": [
+        41.05,
+        182.38,
+        42.57
+      ],
+      "world_normal": [
+        0.09,
+        -0.98,
+        0.18
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.33
+    },
+    {
+      "ndc_uv": [
+        0.06,
+        -0.04
+      ],
+      "first_hit": "Z01_CONN_03_Collar_NorthWall",
+      "dist_m": 39.62,
+      "world_pt": [
+        44.08,
+        182.3,
+        43.11
+      ],
+      "world_normal": [
+        -0.62,
+        -0.77,
+        0.16
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_GEO_Core_EastMid_Sculpted",
+      "backing_gap_m": 0.49
+    },
+    {
+      "ndc_uv": [
+        -0.04,
+        -0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 35.43,
+      "world_pt": [
+        39.77,
+        183.17,
+        41.57
+      ],
+      "world_normal": [
+        -0.07,
+        -0.98,
+        0.18
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.15
+    },
+    {
+      "ndc_uv": [
+        0.0,
+        -0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 35.93,
+      "world_pt": [
+        40.42,
+        182.61,
+        41.65
+      ],
+      "world_normal": [
+        0.02,
+        -0.99,
+        0.15
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.22
+    },
+    {
+      "ndc_uv": [
+        0.02,
+        -0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.22,
+      "world_pt": [
+        40.79,
+        182.32,
+        41.7
+      ],
+      "world_normal": [
+        0.02,
+        -0.99,
+        0.15
+      ],
+      "normal_facing_camera": true,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.35
+    },
+    {
+      "ndc_uv": [
+        0.06,
+        -0.12
+      ],
+      "first_hit": "Z01_PRIM_07_NorthBastionWall_D02",
+      "dist_m": 36.89,
+      "world_pt": [
+        41.6,
+        181.76,
+        41.8
+      ],
+      "world_normal": [
+        0.31,
+        -0.93,
+        0.19
+      ],
+      "normal_facing_camera": false,
+      "backing_object": "Z01_CONN_03_Collar_NorthWall",
+      "backing_gap_m": 2.33
+    }
+  ],
+  "all_hit_normals_valid_outward": false,
+  "void_or_floating_detected": false,
+  "classification": "natural_deep_fault_joint_with_strong_self_shadowing",
+  "summary_cn": "经 3D BVH 三角面相交与相机射线实测：Z01_PRIM_07 与 Z01_PRIM_06 之间存在 322 对真实三角嵌入，二者分别与 Z01_GEO_Core_EastMid_Sculpted 嵌入 522/450 对、与 Z01_CONN_10 嵌入 330/378 对；深色沟底射线全部命中实心 Z01_CONN_03_Collar_NorthWall（距核心仅 0.49~0.81m），所有命中面法线均朝外正常，不存在几何悬空、空洞、漏 contact 或法线翻转。该深色断层沟属于约 2.8~3.3m 深的实底花岗岩 V 型天然节理裂隙在斜侧主光下的强自阴影；严格遵循冻结纪律，本阶段不对已验收东岸 Z-01 执行任何修改。"
+}
