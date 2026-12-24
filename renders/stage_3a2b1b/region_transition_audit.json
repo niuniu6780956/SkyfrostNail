@@ -1,0 +1,131 @@
+{
+  "stage": "3A.2B.1B",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1b.blend",
+  "blend_sha256": "373928db3a735ae4d4ca881a6bd09552f57de2240f1d9d456361f3c082897348",
+  "status": "PASS",
+  "z02a_zone_remained_100pct_frozen": true,
+  "z02b_core_to_frozen_z02a_core_true_tris": 9698,
+  "north_bridge_to_frozen_z02a_true_tris": 836,
+  "total_cross_zone_z02b_to_z02a_true_tris": 18595,
+  "z02b_core_to_legacy_c3_true_tris": 1663,
+  "z02b_core_to_legacy_c1_true_tris": 624,
+  "south_bridge_to_legacy_true_tris": 269,
+  "min_seam_ridge_z_y176_to_196_m": 89.16,
+  "ridge_continuity_profile_y112_to_200": [
+    {
+      "y_m": 112,
+      "crest_x_m": -65.0,
+      "crest_z_m": 74.63
+    },
+    {
+      "y_m": 116,
+      "crest_x_m": -53.0,
+      "crest_z_m": 79.28
+    },
+    {
+      "y_m": 120,
+      "crest_x_m": -53.0,
+      "crest_z_m": 81.98
+    },
+    {
+      "y_m": 124,
+      "crest_x_m": -50.0,
+      "crest_z_m": 85.17
+    },
+    {
+      "y_m": 128,
+      "crest_x_m": -59.0,
+      "crest_z_m": 95.46
+    },
+    {
+      "y_m": 132,
+      "crest_x_m": -59.0,
+      "crest_z_m": 86.64
+    },
+    {
+      "y_m": 136,
+      "crest_x_m": -74.0,
+      "crest_z_m": 78.04
+    },
+    {
+      "y_m": 140,
+      "crest_x_m": -77.0,
+      "crest_z_m": 77.51
+    },
+    {
+      "y_m": 144,
+      "crest_x_m": -83.0,
+      "crest_z_m": 81.9
+    },
+    {
+      "y_m": 148,
+      "crest_x_m": -77.0,
+      "crest_z_m": 86.57
+    },
+    {
+      "y_m": 152,
+      "crest_x_m": -65.0,
+      "crest_z_m": 92.43
+    },
+    {
+      "y_m": 156,
+      "crest_x_m": -65.0,
+      "crest_z_m": 94.34
+    },
+    {
+      "y_m": 160,
+      "crest_x_m": -62.0,
+      "crest_z_m": 93.92
+    },
+    {
+      "y_m": 164,
+      "crest_x_m": -65.0,
+      "crest_z_m": 93.71
+    },
+    {
+      "y_m": 168,
+      "crest_x_m": -65.0,
+      "crest_z_m": 99.54
+    },
+    {
+      "y_m": 172,
+      "crest_x_m": -59.0,
+      "crest_z_m": 109.95
+    },
+    {
+      "y_m": 176,
+      "crest_x_m": -56.0,
+      "crest_z_m": 112.03
+    },
+    {
+      "y_m": 180,
+      "crest_x_m": -71.0,
+      "crest_z_m": 96.16
+    },
+    {
+      "y_m": 184,
+      "crest_x_m": -80.0,
+      "crest_z_m": 95.44
+    },
+    {
+      "y_m": 188,
+      "crest_x_m": -53.0,
+      "crest_z_m": 89.16
+    },
+    {
+      "y_m": 192,
+      "crest_x_m": -50.0,
+      "crest_z_m": 92.24
+    },
+    {
+      "y_m": 196,
+      "crest_x_m": -59.0,
+      "crest_z_m": 102.89
+    },
+    {
+      "y_m": 200,
+      "crest_x_m": -59.0,
+      "crest_z_m": 96.68
+    }
+  ]
+}
