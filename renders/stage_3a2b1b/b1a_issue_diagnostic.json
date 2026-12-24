@@ -1,0 +1,165 @@
+{
+  "stage": "3A.2B.1B-B1B.1",
+  "generated_utc": "2026-12-24T08:46:44Z",
+  "frozen_z02a_modified": false,
+  "inter_mesh_contacts": [
+    {
+      "object_a": "Z02A_PRIM_01_NorthBastionCrown_D01",
+      "object_b": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "true_tri_overlaps": 896
+    },
+    {
+      "object_a": "Z02A_PRIM_05_CentralCirqueWall_D02",
+      "object_b": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "true_tri_overlaps": 693
+    },
+    {
+      "object_a": "Z02A_PRIM_05_CentralCirqueWall_D02",
+      "object_b": "Z02A_CONN_02_Collar_CentralCirque",
+      "true_tri_overlaps": 615
+    },
+    {
+      "object_a": "Z02A_SEC_03_NorthGateBench_A02",
+      "object_b": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "true_tri_overlaps": 253
+    },
+    {
+      "object_a": "Z02A_SEC_03_NorthGateBench_A02",
+      "object_b": "Z02A_PRIM_07_ExitGateButtress_D02",
+      "true_tri_overlaps": 1026
+    },
+    {
+      "object_a": "Z02A_CONN_06_BackSlope_WestBridge",
+      "object_b": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "true_tri_overlaps": 6875
+    },
+    {
+      "object_a": "Z02A_CONN_06_BackSlope_WestBridge",
+      "object_b": "GEO_Core_03_Left_MG_Bastion",
+      "true_tri_overlaps": 386
+    },
+    {
+      "object_a": "Z02A_CONN_06_BackSlope_WestBridge",
+      "object_b": "GEO_Core_05_Back_West_PeakRange",
+      "true_tri_overlaps": 227
+    },
+    {
+      "object_a": "Z02A_CONN_04_TransBridge_South",
+      "object_b": "GEO_Core_03_Left_MG_Bastion",
+      "true_tri_overlaps": 204
+    }
+  ],
+  "findings": [
+    {
+      "id": "B1A-DIAG-01",
+      "topic": "Z02A_CONN_06_BackSlope_WestBridge rectangular top-view shading",
+      "objects": [
+        "Z02A_CONN_06_BackSlope_WestBridge",
+        "GEO_Core_03_Left_MG_Bastion"
+      ],
+      "world_coords_m": [
+        -88.5,
+        221.0,
+        76.0
+      ],
+      "classification": "minor_orthographic_grid_seam_not_floating",
+      "evidence": "CONN_06 overlaps Z02A core by 6,875 tris and legacy C3/C5 by 613 tris (0 floating, 0 overhang void). Rectangular 20x28 UV perimeter creates faint rectilinear shade line in top-down ortho along X=-101.0..-76.0.",
+      "action_in_b1b": "Do NOT edit frozen Z02A_CONN_06; use organic elliptical-contour west back-slope envelope in new Z-02B so top view has ZERO rectilinear border."
+    },
+    {
+      "id": "B1A-DIAG-02",
+      "topic": "Z02A_PRIM_01 / Z02A_PRIM_05 / Z02A_SEC_03 underside shadows",
+      "objects": [
+        "Z02A_PRIM_01_NorthBastionCrown_D01",
+        "Z02A_PRIM_05_CentralCirqueWall_D02",
+        "Z02A_SEC_03_NorthGateBench_A02"
+      ],
+      "world_coords_m": [
+        -52.0,
+        232.0,
+        68.0
+      ],
+      "classification": "natural_overhang_shadow_with_solid_backing",
+      "evidence": "All three rocks have deep true-triangle core/collar embedding (hundreds of overlap pairs, 0 floating). Z02A_SEC_03 corner casts a localized 1.5m lip shadow at upper-right of Overview/Front.",
+      "action_in_b1b": "Keep frozen Z-02A untouched; in Z-02B embed all A02 terraced ledges >= 5.5m into core/collars and cradle undersides with granite buttresses."
+    },
+    {
+      "id": "B1A-DIAG-03",
+      "topic": "Z-02A south boundary step against legacy smooth GEO_Core_03 (Y=185m)",
+      "objects": [
+        "Z02A_GEO_Core_WestNorth_Sculpted",
+        "Z02A_CONN_04_TransBridge_South",
+        "GEO_Core_03_Left_MG_Bastion"
+      ],
+      "world_coords_m": [
+        -45.0,
+        185.0,
+        48.0
+      ],
+      "classification": "pending_zone_quality_contrast_resolved_by_z02b",
+      "evidence": "Z02A_CONN_04 embeds 204 tris into GEO_Core_03, but south of Y=185m is un-sculpted legacy smooth core.",
+      "action_in_b1b": "Solved directly by Stage 3A.2B.1B Z-02B construction with solid north interlock into frozen Z-02A (Y=182..193m, 0 Z-02A vertices modified!)."
+    },
+    {
+      "id": "B1A-DIAG-04",
+      "topic": "Z-02A snowpack jagged 24x24 stair-stepped rim",
+      "objects": [
+        "Z02A_SNOW_01_SouthTerrace",
+        "Z02A_SNOW_02_CirqueBench",
+        "Z02A_SNOW_03_MidWallShelf",
+        "Z02A_SNOW_04_NorthUpperBench",
+        "Z02A_SNOW_05_FootApronDrift"
+      ],
+      "world_coords_m": [
+        -48.0,
+        215.0,
+        56.0
+      ],
+      "classification": "grid_stairstep_contour_artifact_no_hover",
+      "evidence": "All 5 B1A snowpacks pass unmodified verify_snow_physics (0.0m hover), but orthogonal 24x24 cell inclusion leaves 14-30 sharp sawtooth corners per patch.",
+      "action_in_b1b": "Keep frozen Z-02A snow untouched; implement polar-radial + Laplacian-smoothed perimeter + tapered edge thickness for ALL new Z-02B snowpacks."
+    }
+  ],
+  "b1a_snow_edge_metrics": [
+    {
+      "snow_object": "Z02A_SNOW_01_SouthTerrace",
+      "tris": 1124,
+      "rim_edge_count": 163,
+      "sharp_sawtooth_corners_count": 84,
+      "z_span_m": 2.79,
+      "status_note": "Frozen in B1A (read-only diagnostic); Z-02B adopts smooth organic chamfered-rim snow algorithm."
+    },
+    {
+      "snow_object": "Z02A_SNOW_02_CirqueBench",
+      "tris": 1204,
+      "rim_edge_count": 164,
+      "sharp_sawtooth_corners_count": 100,
+      "z_span_m": 3.51,
+      "status_note": "Frozen in B1A (read-only diagnostic); Z-02B adopts smooth organic chamfered-rim snow algorithm."
+    },
+    {
+      "snow_object": "Z02A_SNOW_03_MidWallShelf",
+      "tris": 1044,
+      "rim_edge_count": 152,
+      "sharp_sawtooth_corners_count": 100,
+      "z_span_m": 2.82,
+      "status_note": "Frozen in B1A (read-only diagnostic); Z-02B adopts smooth organic chamfered-rim snow algorithm."
+    },
+    {
+      "snow_object": "Z02A_SNOW_04_NorthUpperBench",
+      "tris": 980,
+      "rim_edge_count": 144,
+      "sharp_sawtooth_corners_count": 76,
+      "z_span_m": 2.85,
+      "status_note": "Frozen in B1A (read-only diagnostic); Z-02B adopts smooth organic chamfered-rim snow algorithm."
+    },
+    {
+      "snow_object": "Z02A_SNOW_05_FootApronDrift",
+      "tris": 1384,
+      "rim_edge_count": 190,
+      "sharp_sawtooth_corners_count": 110,
+      "z_span_m": 8.64,
+      "status_note": "Frozen in B1A (read-only diagnostic); Z-02B adopts smooth organic chamfered-rim snow algorithm."
+    }
+  ]
+}
