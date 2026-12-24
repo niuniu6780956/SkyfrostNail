@@ -1,0 +1,148 @@
+{
+  "stage": "3A.2B.1B",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1b.blend",
+  "blend_sha256": "373928db3a735ae4d4ca881a6bd09552f57de2240f1d9d456361f3c082897348",
+  "before_b1a_blend_file": "dragonspine_canyon_expansion_v3a2b1a.blend",
+  "before_b1a_blend_sha256": "12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a",
+  "generated_utc": "2026-12-24T09:14:39Z",
+  "render_engine": "CYCLES (CPU, OpenImageDenoise, AgX - Medium High Contrast, exposure=-0.05)",
+  "total_render_wall_sec": 1410.9,
+  "all_before_panels_from_actual_b1a_blend": true,
+  "required_20_renders": [
+    "B1A_vs_B1B_Overview.png",
+    "Performance_Optimization_BeforeAfter.png",
+    "Z02B_Region_Map.png",
+    "Z02B_Spatial_Blockout.png",
+    "Z02B_Final_Overview.png",
+    "Z02B_Final_Front.png",
+    "Z02B_Final_Back.png",
+    "Z02B_Final_Left.png",
+    "Z02B_Final_Right.png",
+    "Z02B_Final_Top.png",
+    "Z02B_HumanEye_01.png",
+    "Z02B_HumanEye_02.png",
+    "Z02B_RockCore_Connection.png",
+    "Z02B_FaultStrata_Closeup.png",
+    "Z02B_MountainFoot.png",
+    "Z02B_Region_Transition.png",
+    "Z02B_Ridge_Silhouette.png",
+    "Z02B_SnowRock_Closeup.png",
+    "B1A_Connection_Diagnostic.png",
+    "Canyon_EastWest_Balance.png"
+  ],
+  "all_20_present": true,
+  "per_view_parameters": {
+    "Z02B_Final_Overview.png": {
+      "camera": "Z02B_CAM_01_Overview",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 70.9
+    },
+    "Z02B_Final_Front.png": {
+      "camera": "Z02B_CAM_02_Front",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 100.9
+    },
+    "Z02B_Final_Back.png": {
+      "camera": "Z02B_CAM_03_Back",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 51.2
+    },
+    "Z02B_Final_Left.png": {
+      "camera": "Z02B_CAM_04_Left_North",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 82.6
+    },
+    "Z02B_Final_Right.png": {
+      "camera": "Z02B_CAM_05_Right_South",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 60.8
+    },
+    "Z02B_Final_Top.png": {
+      "camera": "Z02B_CAM_06_Top",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 68.6
+    },
+    "Z02B_HumanEye_01.png": {
+      "camera": "Z02B_CAM_07_HumanEye_01",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 115.2
+    },
+    "Z02B_HumanEye_02.png": {
+      "camera": "Z02B_CAM_08_HumanEye_02",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 108.6
+    },
+    "Z02B_RockCore_Connection.png": {
+      "camera": "Z02B_CAM_11_RockConn",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 120.8
+    },
+    "Z02B_FaultStrata_Closeup.png": {
+      "camera": "Z02B_CAM_10_FaultCloseup",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 110.7
+    },
+    "Z02B_MountainFoot.png": {
+      "camera": "Z02B_CAM_12_MountainFoot",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 22,
+      "render_sec": 121.9
+    },
+    "Z02B_Region_Transition.png": {
+      "camera": "Z02B_CAM_13_Transition",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 89.1
+    },
+    "Z02B_Ridge_Silhouette.png": {
+      "camera": "Z02B_CAM_09_RidgeSilh",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 18,
+      "render_sec": 68.3
+    },
+    "Canyon_EastWest_Balance.png": {
+      "camera": "Z02B_CAM_14_EastWestBal",
+      "mode": "full_clay",
+      "resolution": "1920x1080",
+      "samples": 20,
+      "render_sec": 81.7
+    },
+    "Z02B_SnowRock_Closeup.png": {
+      "camera": "Z02B_CAM_15_SnowClose_L + Z02B_CAM_16_SnowClose_R",
+      "mode": "full_snow",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 22,
+      "render_sec": 95.2
+    },
+    "B1A_vs_B1B_Overview.png": {
+      "camera": "Z02B_CAM_01_Overview (Left: untouched B1A | Right: B1B)",
+      "mode": "full_clay",
+      "resolution": "1920x1080 (958x1080 x2)",
+      "samples": 20,
+      "render_sec": 61.3
+    }
+  }
+}
