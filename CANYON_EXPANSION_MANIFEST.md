@@ -1,10 +1,10 @@
-# Stage 3A.2B.0.2 / 0.2R / 1A — 峡谷分区扩建资产与地质结构清单（CANYON_EXPANSION_MANIFEST）
+# Stage 3A.2B.0.2 / 0.2R / 1A / 1B — 峡谷分区扩建资产与地质结构清单（CANYON_EXPANSION_MANIFEST）
 
-> **最新阶段**：Stage 3A.2B.1A（西岸北段 `Z-02A` 地质扩建，基线 B0.2R `e18429b048b5d9de036403c9175797c1f4c91e05`）  
-> **最新分支**：`stage-3a2b1a-west-north-expansion`  
-> **最新交付工程（B1A）**：`dragonspine_canyon_expansion_v3a2b1a.blend`（Git LFS 托管，SHA-256：`12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a`，体积 `10.118 MB`，全场景 `1,452,298` 三角面，较 B0.2R 净增 `+111,518 ≤ 120,000`）  
-> **冻结基线工程（B0.2R）**：`dragonspine_canyon_expansion_v3a2b02r.blend`（Git LFS 托管，SHA-256：`2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07`，体积 `8.593 MB`，100% 冻结未改动）  
-> **历史保留工程（B0.2 / B0.1）**：`dragonspine_canyon_expansion_v3a2b02.blend` 与 `dragonspine_geology_finalized_v3a2b01.blend` 100% 完整保留零覆盖。
+> **最新阶段**：Stage 3A.2B.1B（性能预算优化 B1B.0 + 西岸南段 `Z-02B` 地质扩建，基线 B1A `99f489f98556b50459f4f25882746e5c85a4fb41`）  
+> **最新分支**：`stage-3a2b1b-west-south-expansion`  
+> **最新交付工程（B1B）**：`dragonspine_canyon_expansion_v3a2b1b.blend`（Git LFS 托管，SHA-256：`373928db3a735ae4d4ca881a6bd09552f57de2240f1d9d456361f3c082897348`，体积 `11.212 MB`，全场景 **`1,430,968` 三角面**，B1B.0 释放 `109,240` 面，最终较 B1A **净减 `-21,330` 面**且距 `1.5M` 硬上限富余 `69,032` 面）  
+> **冻结基线工程（B1A）**：`dragonspine_canyon_expansion_v3a2b1a.blend`（Git LFS 托管，SHA-256：`12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a`，体积 `10.118 MB`，100% 冻结未改动）  
+> **历史保留工程（B0.2R / B0.2 / B0.1）**：`v3a2b02r.blend`、`v3a2b02.blend` 与 `v3a2b01.blend` 100% 完整保留零覆盖。
 
 ---
 
@@ -165,3 +165,29 @@
 
 ### 8.5 专用验收相机（`Z02A_REVIEW_CAMERAS`，16 台全净空 PASS）
 - 新增 `Z02A_CAM_01..16`（16/16 净空 PASS），既有 `49` 台正式相机 100% 零改动。
+
+---
+
+## 九、Stage 3A.2B.1B 性能优化（B1B.0）与西岸南段（`Z-02B`）新增资产清单
+
+> **施工范围（经工程核验）**：`X=[-95.0, +4.0]m, Y=[115.0, 185.0]m`（含三向实心咬合 `X∈[-102,-5], Y∈[108,193]`）；归档 12 个旧 Z-02B 岩体至 `Z02B_BASELINE_REFERENCE`（`-75,766` 面）；仅局部内凹 `GEO_Core_03 / GEO_Core_01` 内区 `500` 顶点（区外 `0.000m` 漂移）。东岸 `B0.1 (R1_*)`、`Z-01 (Z01_*)`、西岸北段 `Z-02A (Z02A_*)`、`225` 严格冻结对象、`8` 原始共享岩源与 `65` 既有相机 100% 零改动。
+
+### 9.1 B1B.0 独立远景 `LOD1_Far` 网格（4 个新建全闭合，仅替换 23 个非冻结远景背景岩体，释放 `109,240` 面）
+- `ROCK_D01_LOD1_Far`（`2,180` 面，27.6%）、`ROCK_D02_LOD1_Far`（`2,170` 面，28.4%）、`ROCK_A01_LOD1_Far`（`1,704` 面，30.0%）、`ROCK_A03_LOD1_Far`（`1,738` 面，29.0%），全部单连通全闭合 `open=0, nm=0, deg=0, incN=0, intra=0`。
+
+### 9.2 独立西岸南段花岗岩核心（`Z02B_GEOLOGY_CORE`，1 个）
+- `Z02B_GEO_Core_WestSouth_Sculpted`：`17,662` 顶点 / `35,320` 三角面，`maxZ=95.38m`，`+16°→+22°` 渐变共轭走向，360° 有机外轮廓与未改外翼核心无缝高程融合，主动包覆冻结 `Z02A_CONN_04_TransBridge_South` 南裙，单连通全闭合零自交。
+
+### 9.3 三级西岸南段岩体实例（18 个，100% 只读复用 8 款冻结共享源网格，`floating=0`）
+- **一级主岩体（`Z02B_PRIMARY_STRATA`，6 个）**：`Z02B_PRIM_01_NorthLinkBastion_D01`、`Z02B_PRIM_02_SouthSpurCrown_D01`、`Z02B_PRIM_03_CentralBendWall_A01`、`Z02B_PRIM_04_MidEscarpProw_D02`、`Z02B_PRIM_05_NorthTransCliff_D02`、`Z02B_PRIM_06_SouthFaultWall_A01`；
+- **二级次级岩层（`Z02B_SECONDARY_FRACTURES`，6 个）**：`Z02B_SEC_01_SouthTerrace_A02`、`Z02B_SEC_02_MidBendBench_A02`、`Z02B_SEC_03_NorthTransLedge_A02`、`Z02B_SEC_04_MidCouloirRib_A05`、`Z02B_SEC_05_NorthTransRib_A05`、`Z02B_SEC_06_UpperShearBlock_A04`；
+- **三级坡脚碎岩（`Z02B_TALUS_TRANSITION`，6 个，道路零侵入 `minClear=8.89m`）**：`Z02B_TAL_01_SouthFootBlock_A04`、`Z02B_TAL_02_MidBendBlock_A04`、`Z02B_TAL_03_NorthTransBlock_A04`、`Z02B_TAL_04_SouthRoadScree_A06`、`Z02B_TAL_05_MidBendScree_A06`、`Z02B_TAL_06_NorthExitScree_A06`。
+
+### 9.4 全闭合地质连接与倒石堆扇（`Z02B_CONNECTION_GEOMETRY`，7 个，均 `open=0, nm=0, deg=0, intra=0`）
+- `Z02B_CONN_01_Collar_MidBend`（`1,916` 面）、`Z02B_CONN_02_Collar_NorthWall`（`1,916` 面）、`Z02B_CONN_03_Collar_SouthWall`（`1,916` 面）、`Z02B_CONN_04_TransBridge_NorthZ02A`（`1,916` 面，直接咬合冻结 Z02A `836` 对）、`Z02B_CONN_05_TransBridge_SouthFG`（`1,916` 面）、`Z02B_CONN_06_TalusFan_MidCouloir`（`2,108` 面）、`Z02B_CONN_07_TalusFan_NorthCouloir`（`2,108` 面）。
+
+### 9.5 极坐标平滑边缘风积雪（`Z02B_SNOW_TEST`，4 个新增 + 11 个保留 = 15/15 PASS）
+- `Z02B_SNOW_01_SouthBendShelf`（`1,584` 面，锯齿拐点 `0`）、`Z02B_SNOW_02_CentralBendDrift`（`1,584` 面，锯齿拐点 `0`）、`Z02B_SNOW_03_NorthLinkBench`（`1,584` 面，锯齿拐点 `2`）、`Z02B_SNOW_04_UpperSpurDrift`（`1,584` 面，锯齿拐点 `0`），全部通过原版未改 `verify_snow_physics.py`（`15/15 PASS`）。
+
+### 9.6 专用验收相机（`Z02B_REVIEW_CAMERAS`，16 台全净空 PASS）
+- 新增 `Z02B_CAM_01..16`（`16/16` 净空 PASS），既有 `65` 台正式相机 100% 零改动。
