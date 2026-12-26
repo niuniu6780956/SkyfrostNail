@@ -1,0 +1,300 @@
+{
+  "stage": "3A.2B.1C",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1c.blend",
+  "blend_sha256": "27d38257484c94c21f74ef0171e066f3363bead42db6ef20c4986b350225e529",
+  "status": "PASS",
+  "sample_count": 41,
+  "violation_count": 0,
+  "violations": [],
+  "min_west_edge_clearance_m": 8.89,
+  "per_station_clearance": [
+    {
+      "y_m": 110,
+      "road_cx_m": 15.55,
+      "west_edge_x_m": 10.22,
+      "nearest_z02b_dist_m": 15.22,
+      "intruded": false
+    },
+    {
+      "y_m": 112,
+      "road_cx_m": 15.97,
+      "west_edge_x_m": 10.67,
+      "nearest_z02b_dist_m": 15.67,
+      "intruded": false
+    },
+    {
+      "y_m": 114,
+      "road_cx_m": 16.36,
+      "west_edge_x_m": 11.1,
+      "nearest_z02b_dist_m": 16.1,
+      "intruded": false
+    },
+    {
+      "y_m": 116,
+      "road_cx_m": 16.74,
+      "west_edge_x_m": 11.52,
+      "nearest_z02b_dist_m": 16.52,
+      "intruded": false
+    },
+    {
+      "y_m": 118,
+      "road_cx_m": 17.09,
+      "west_edge_x_m": 11.9,
+      "nearest_z02b_dist_m": 16.9,
+      "intruded": false
+    },
+    {
+      "y_m": 120,
+      "road_cx_m": 17.42,
+      "west_edge_x_m": 12.25,
+      "nearest_z02b_dist_m": 17.25,
+      "intruded": false
+    },
+    {
+      "y_m": 122,
+      "road_cx_m": 17.72,
+      "west_edge_x_m": 12.56,
+      "nearest_z02b_dist_m": 17.56,
+      "intruded": false
+    },
+    {
+      "y_m": 124,
+      "road_cx_m": 17.99,
+      "west_edge_x_m": 12.83,
+      "nearest_z02b_dist_m": 17.83,
+      "intruded": false
+    },
+    {
+      "y_m": 126,
+      "road_cx_m": 18.24,
+      "west_edge_x_m": 13.05,
+      "nearest_z02b_dist_m": 18.05,
+      "intruded": false
+    },
+    {
+      "y_m": 128,
+      "road_cx_m": 18.46,
+      "west_edge_x_m": 13.22,
+      "nearest_z02b_dist_m": 18.22,
+      "intruded": false
+    },
+    {
+      "y_m": 130,
+      "road_cx_m": 18.64,
+      "west_edge_x_m": 13.34,
+      "nearest_z02b_dist_m": 18.34,
+      "intruded": false
+    },
+    {
+      "y_m": 132,
+      "road_cx_m": 18.8,
+      "west_edge_x_m": 13.42,
+      "nearest_z02b_dist_m": 18.42,
+      "intruded": false
+    },
+    {
+      "y_m": 134,
+      "road_cx_m": 18.92,
+      "west_edge_x_m": 13.46,
+      "nearest_z02b_dist_m": 18.46,
+      "intruded": false
+    },
+    {
+      "y_m": 136,
+      "road_cx_m": 19.02,
+      "west_edge_x_m": 13.47,
+      "nearest_z02b_dist_m": 17.59,
+      "intruded": false
+    },
+    {
+      "y_m": 138,
+      "road_cx_m": 19.07,
+      "west_edge_x_m": 13.45,
+      "nearest_z02b_dist_m": 16.75,
+      "intruded": false
+    },
+    {
+      "y_m": 140,
+      "road_cx_m": 19.1,
+      "west_edge_x_m": 13.41,
+      "nearest_z02b_dist_m": 16.1,
+      "intruded": false
+    },
+    {
+      "y_m": 142,
+      "road_cx_m": 19.09,
+      "west_edge_x_m": 13.35,
+      "nearest_z02b_dist_m": 15.66,
+      "intruded": false
+    },
+    {
+      "y_m": 144,
+      "road_cx_m": 19.05,
+      "west_edge_x_m": 13.28,
+      "nearest_z02b_dist_m": 15.46,
+      "intruded": false
+    },
+    {
+      "y_m": 146,
+      "road_cx_m": 18.97,
+      "west_edge_x_m": 13.21,
+      "nearest_z02b_dist_m": 15.52,
+      "intruded": false
+    },
+    {
+      "y_m": 148,
+      "road_cx_m": 18.85,
+      "west_edge_x_m": 13.13,
+      "nearest_z02b_dist_m": 15.8,
+      "intruded": false
+    },
+    {
+      "y_m": 150,
+      "road_cx_m": 18.7,
+      "west_edge_x_m": 13.05,
+      "nearest_z02b_dist_m": 15.09,
+      "intruded": false
+    },
+    {
+      "y_m": 152,
+      "road_cx_m": 18.51,
+      "west_edge_x_m": 12.96,
+      "nearest_z02b_dist_m": 14.17,
+      "intruded": false
+    },
+    {
+      "y_m": 154,
+      "road_cx_m": 18.29,
+      "west_edge_x_m": 12.87,
+      "nearest_z02b_dist_m": 13.46,
+      "intruded": false
+    },
+    {
+      "y_m": 156,
+      "road_cx_m": 18.03,
+      "west_edge_x_m": 12.76,
+      "nearest_z02b_dist_m": 13.01,
+      "intruded": false
+    },
+    {
+      "y_m": 158,
+      "road_cx_m": 17.73,
+      "west_edge_x_m": 12.63,
+      "nearest_z02b_dist_m": 12.83,
+      "intruded": false
+    },
+    {
+      "y_m": 160,
+      "road_cx_m": 17.4,
+      "west_edge_x_m": 12.48,
+      "nearest_z02b_dist_m": 12.94,
+      "intruded": false
+    },
+    {
+      "y_m": 162,
+      "road_cx_m": 17.03,
+      "west_edge_x_m": 12.3,
+      "nearest_z02b_dist_m": 13.32,
+      "intruded": false
+    },
+    {
+      "y_m": 164,
+      "road_cx_m": 16.62,
+      "west_edge_x_m": 12.07,
+      "nearest_z02b_dist_m": 13.9,
+      "intruded": false
+    },
+    {
+      "y_m": 166,
+      "road_cx_m": 16.18,
+      "west_edge_x_m": 11.79,
+      "nearest_z02b_dist_m": 14.57,
+      "intruded": false
+    },
+    {
+      "y_m": 168,
+      "road_cx_m": 15.7,
+      "west_edge_x_m": 11.46,
+      "nearest_z02b_dist_m": 15.24,
+      "intruded": false
+    },
+    {
+      "y_m": 170,
+      "road_cx_m": 15.19,
+      "west_edge_x_m": 11.07,
+      "nearest_z02b_dist_m": 14.73,
+      "intruded": false
+    },
+    {
+      "y_m": 172,
+      "road_cx_m": 14.64,
+      "west_edge_x_m": 10.6,
+      "nearest_z02b_dist_m": 13.75,
+      "intruded": false
+    },
+    {
+      "y_m": 174,
+      "road_cx_m": 14.05,
+      "west_edge_x_m": 10.07,
+      "nearest_z02b_dist_m": 12.96,
+      "intruded": false
+    },
+    {
+      "y_m": 176,
+      "road_cx_m": 13.44,
+      "west_edge_x_m": 9.48,
+      "nearest_z02b_dist_m": 12.39,
+      "intruded": false
+    },
+    {
+      "y_m": 178,
+      "road_cx_m": 12.79,
+      "west_edge_x_m": 8.82,
+      "nearest_z02b_dist_m": 12.11,
+      "intruded": false
+    },
+    {
+      "y_m": 180,
+      "road_cx_m": 12.11,
+      "west_edge_x_m": 8.09,
+      "nearest_z02b_dist_m": 12.08,
+      "intruded": false
+    },
+    {
+      "y_m": 182,
+      "road_cx_m": 11.4,
+      "west_edge_x_m": 7.32,
+      "nearest_z02b_dist_m": 12.2,
+      "intruded": false
+    },
+    {
+      "y_m": 184,
+      "road_cx_m": 10.66,
+      "west_edge_x_m": 6.49,
+      "nearest_z02b_dist_m": 11.49,
+      "intruded": false
+    },
+    {
+      "y_m": 186,
+      "road_cx_m": 9.88,
+      "west_edge_x_m": 5.63,
+      "nearest_z02b_dist_m": 10.64,
+      "intruded": false
+    },
+    {
+      "y_m": 188,
+      "road_cx_m": 9.09,
+      "west_edge_x_m": 4.73,
+      "nearest_z02b_dist_m": 9.77,
+      "intruded": false
+    },
+    {
+      "y_m": 190,
+      "road_cx_m": 8.26,
+      "west_edge_x_m": 3.81,
+      "nearest_z02b_dist_m": 8.89,
+      "intruded": false
+    }
+  ],
+  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)"
+}

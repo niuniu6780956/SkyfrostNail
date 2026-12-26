@@ -1,0 +1,5507 @@
+{
+  "BLOCKOUT_Landmark_Vista_Placeholder": {
+    "mesh": "BLOCKOUT_Landmark_Vista_Placeholder",
+    "triangles": 48,
+    "center": [
+      -3.2116811275482178,
+      323.69976806640625,
+      99.40951538085938
+    ],
+    "size": [
+      8.800000190734863,
+      8.800000190734863,
+      35.0
+    ],
+    "collection": "SCALE_REFERENCES"
+  },
+  "CONN_L01_FG_TurnWedge_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -19.429332733154297,
+      40.13270568847656,
+      8.81705379486084
+    ],
+    "size": [
+      24.01522445678711,
+      10.252696990966797,
+      8.292709350585938
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_L02_FG_MG_Bridge_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -14.272387504577637,
+      91.38557434082031,
+      20.522686004638672
+    ],
+    "size": [
+      26.334314346313477,
+      22.000436782836914,
+      25.678281784057617
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_L03_BastionFoot_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -7.5794525146484375,
+      123.99359130859375,
+      14.386636734008789
+    ],
+    "size": [
+      22.996397018432617,
+      9.84798526763916,
+      7.996542453765869
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_L08_CoreLink1_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -34.03620910644531,
+      72.39395141601562,
+      45.918853759765625
+    ],
+    "size": [
+      23.32517433166504,
+      23.522886276245117,
+      7.638505458831787
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_R01_FG_TurnWedge_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      21.56739044189453,
+      29.615966796875,
+      9.22250747680664
+    ],
+    "size": [
+      22.559755325317383,
+      9.713081359863281,
+      7.651012420654297
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_R02_FG_MG_Bridge_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      33.85197830200195,
+      83.84143829345703,
+      18.344751358032227
+    ],
+    "size": [
+      26.334314346313477,
+      22.000436782836914,
+      24.788440704345703
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_R03_SpurSeat_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      31.125640869140625,
+      124.15618133544922,
+      11.836220741271973
+    ],
+    "size": [
+      22.99639892578125,
+      9.847984313964844,
+      7.8978190422058105
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "CONN_R08_CoreLink1_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      44.24215316772461,
+      88.28665924072266,
+      28.051834106445312
+    ],
+    "size": [
+      22.769813537597656,
+      23.027667999267578,
+      7.4070353507995605
+    ],
+    "collection": "GEOLOGY_CONNECTIONS"
+  },
+  "FW_L01_EntryEscarp_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -25.485919952392578,
+      6.739137649536133,
+      14.975677490234375
+    ],
+    "size": [
+      26.125547409057617,
+      18.59259796142578,
+      28.589200973510742
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L02_MainFault_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -21.819921493530273,
+      32.95964050292969,
+      17.066890716552734
+    ],
+    "size": [
+      26.8828125,
+      19.192359924316406,
+      31.2935848236084
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L03_MidButtress_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -19.679689407348633,
+      55.883934020996094,
+      17.53171157836914
+    ],
+    "size": [
+      27.314847946166992,
+      22.795635223388672,
+      28.602046966552734
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L04_BendCliff_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -9.370220184326172,
+      78.5232925415039,
+      23.246978759765625
+    ],
+    "size": [
+      29.9118595123291,
+      21.291522979736328,
+      35.73650360107422
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L05_GorgeWall_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -11.857734680175781,
+      105.77970886230469,
+      26.139636993408203
+    ],
+    "size": [
+      31.80501365661621,
+      22.49104881286621,
+      39.0203971862793
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L06_BastionFace_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -5.773918628692627,
+      119.31488800048828,
+      28.947044372558594
+    ],
+    "size": [
+      33.31953811645508,
+      23.390687942504883,
+      42.111122131347656
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L12_UpperCliff1_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -33.942955017089844,
+      38.98705291748047,
+      37.119606018066406
+    ],
+    "size": [
+      28.715608596801758,
+      23.85589599609375,
+      26.059642791748047
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L13_UpperCliff2_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -23.215538024902344,
+      92.31483459472656,
+      56.56452941894531
+    ],
+    "size": [
+      31.805017471313477,
+      22.491046905517578,
+      33.8047981262207
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L17_EntryOuter_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -43.039878845214844,
+      -2.9675347805023193,
+      13.723504066467285
+    ],
+    "size": [
+      29.41598892211914,
+      24.5185604095459,
+      26.059642791748047
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_L18_ExitGateInner_D02": {
+    "mesh": "ROCK_D02_LOD1_Far",
+    "triangles": 2170,
+    "center": [
+      -27.676799774169922,
+      266.029296875,
+      34.40342712402344
+    ],
+    "size": [
+      39.96793746948242,
+      27.86294174194336,
+      45.48588180541992
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R01_EntryFlank_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      23.729434967041016,
+      17.817724227905273,
+      13.432238578796387
+    ],
+    "size": [
+      23.11256217956543,
+      19.349782943725586,
+      20.593473434448242
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R02_SteppedCrag_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      24.36808967590332,
+      43.188838958740234,
+      17.818212509155273
+    ],
+    "size": [
+      25.557601928710938,
+      18.2927188873291,
+      27.043838500976562
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R03_BrokenFace_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      31.104372024536133,
+      67.94698333740234,
+      17.29733657836914
+    ],
+    "size": [
+      25.914087295532227,
+      21.735370635986328,
+      25.169801712036133
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R04_GorgeEntry_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      37.693077087402344,
+      82.89533233642578,
+      22.677059173583984
+    ],
+    "size": [
+      29.9118595123291,
+      21.29152488708496,
+      35.15699005126953
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R05_SpurNose_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      30.351978302001953,
+      118.90988159179688,
+      24.925310134887695
+    ],
+    "size": [
+      32.562278747558594,
+      23.09080696105957,
+      40.17941665649414
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R11_UpperCliff1_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      43.009429931640625,
+      49.329524993896484,
+      39.29759216308594
+    ],
+    "size": [
+      26.894617080688477,
+      22.530569076538086,
+      23.51723861694336
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R12_UpperCliff2_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      44.29834747314453,
+      106.91658782958984,
+      48.04918670654297
+    ],
+    "size": [
+      31.23706817626953,
+      22.191165924072266,
+      33.22528839111328
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R16_EntryOuter_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      38.120365142822266,
+      4.341584205627441,
+      16.288084030151367
+    ],
+    "size": [
+      25.914087295532227,
+      21.867902755737305,
+      22.246034622192383
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R17_BG_BridgeWall_A01": {
+    "mesh": "ROCK_A01_LOD1_Far",
+    "triangles": 1704,
+    "center": [
+      58.70174789428711,
+      268.065185546875,
+      92.82539367675781
+    ],
+    "size": [
+      33.58260726928711,
+      28.100826263427734,
+      29.841018676757812
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "FW_R18_ExitGateInner_D02": {
+    "mesh": "ROCK_D02_LOD1_Far",
+    "triangles": 2170,
+    "center": [
+      33.65016555786133,
+      273.0157470703125,
+      43.405616760253906
+    ],
+    "size": [
+      39.03844451904297,
+      27.2824649810791,
+      44.18628692626953
+    ],
+    "collection": "PRIMARY_FAULT_WALLS"
+  },
+  "GEO_Core_01_Left_FG_Massif": {
+    "mesh": "GEO_Core_01_Left_FG_Massif",
+    "triangles": 12060,
+    "center": [
+      -101.99998474121094,
+      34.0,
+      21.16567039489746
+    ],
+    "size": [
+      268.64410400390625,
+      245.33615112304688,
+      74.32073974609375
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Core_02_Right_FG_Flank": {
+    "mesh": "GEO_Core_02_Right_FG_Flank",
+    "triangles": 12060,
+    "center": [
+      102.00000762939453,
+      38.000003814697266,
+      18.067493438720703
+    ],
+    "size": [
+      273.1925964355469,
+      251.25262451171875,
+      66.74066162109375
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Core_03_Left_MG_Bastion": {
+    "mesh": "GEO_Core_03_Left_MG_Bastion",
+    "triangles": 14844,
+    "center": [
+      -124.0000228881836,
+      168.0,
+      43.01852035522461
+    ],
+    "size": [
+      323.7801513671875,
+      292.970703125,
+      105.09017181396484
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Core_04_Right_MG_FaultSpur": {
+    "mesh": "GEO_Core_04_Right_MG_FaultSpur",
+    "triangles": 14844,
+    "center": [
+      128.00001525878906,
+      170.0,
+      43.52382278442383
+    ],
+    "size": [
+      329.74407958984375,
+      300.609130859375,
+      105.876708984375
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Core_05_Back_West_PeakRange": {
+    "mesh": "GEO_Core_05_Back_West_PeakRange",
+    "triangles": 15356,
+    "center": [
+      -154.00003051757812,
+      340.0,
+      82.44717407226562
+    ],
+    "size": [
+      416.0643310546875,
+      390.3826904296875,
+      164.1768035888672
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Core_06_Back_East_PeakRange": {
+    "mesh": "GEO_Core_06_Back_East_PeakRange",
+    "triangles": 15356,
+    "center": [
+      156.0,
+      344.0,
+      79.28462219238281
+    ],
+    "size": [
+      416.0643310546875,
+      390.3826904296875,
+      172.02110290527344
+    ],
+    "collection": "CANYON_GEOLOGY_CORE"
+  },
+  "GEO_Ext_07_Far_Saddle_Horizon": {
+    "mesh": "GEO_Ext_07_Far_Saddle_Horizon",
+    "triangles": 11084,
+    "center": [
+      7.62939453125e-06,
+      444.0,
+      84.65564727783203
+    ],
+    "size": [
+      616.3925170898438,
+      310.9554443359375,
+      155.63572692871094
+    ],
+    "collection": "BACKGROUND_EXTENSION"
+  },
+  "GEO_Ext_08_Outer_West_Slopes": {
+    "mesh": "GEO_Ext_08_Outer_West_Slopes",
+    "triangles": 12668,
+    "center": [
+      -230.00001525878906,
+      140.0,
+      49.276519775390625
+    ],
+    "size": [
+      392.83526611328125,
+      582.6316528320312,
+      134.2086181640625
+    ],
+    "collection": "BACKGROUND_EXTENSION"
+  },
+  "GEO_Ext_09_Outer_East_Slopes": {
+    "mesh": "GEO_Ext_09_Outer_East_Slopes",
+    "triangles": 12668,
+    "center": [
+      222.00001525878906,
+      145.0,
+      52.87054443359375
+    ],
+    "size": [
+      350.28631591796875,
+      557.9431762695312,
+      123.41455841064453
+    ],
+    "collection": "BACKGROUND_EXTENSION"
+  },
+  "PM_L01_FG_Crest1_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -40.601654052734375,
+      25.096208572387695,
+      39.34974670410156
+    ],
+    "size": [
+      28.828596115112305,
+      23.08504295349121,
+      28.428390502929688
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L02_FG_Crest2_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -46.69923782348633,
+      66.77344512939453,
+      45.394126892089844
+    ],
+    "size": [
+      32.07688903808594,
+      25.60997200012207,
+      31.312429428100586
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L03_FG_SpurLink1_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -64.60340118408203,
+      65.4410400390625,
+      43.85109329223633
+    ],
+    "size": [
+      30.116371154785156,
+      25.4462890625,
+      23.51723861694336
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L04_FG_SpurLink2_A03": {
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "triangles": 5998,
+    "center": [
+      -88.06222534179688,
+      74.68690490722656,
+      46.55615997314453
+    ],
+    "size": [
+      24.581993103027344,
+      19.08099365234375,
+      25.51176643371582
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L08_MG_WestSpur1_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      -101.63774871826172,
+      144.68905639648438,
+      80.1889419555664
+    ],
+    "size": [
+      36.34675216674805,
+      28.749624252319336,
+      34.60525894165039
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L09_MG_WestSpur2_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      -131.53439331054688,
+      133.99623107910156,
+      78.39417266845703
+    ],
+    "size": [
+      26.180307388305664,
+      20.4486141204834,
+      28.791872024536133
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L10_MG_NWSpur_A01": {
+    "mesh": "ROCK_A01_LOD1_Far",
+    "triangles": 1704,
+    "center": [
+      -115.88031005859375,
+      216.66603088378906,
+      83.98725128173828
+    ],
+    "size": [
+      34.28224182128906,
+      28.49847984313965,
+      26.666440963745117
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L11_BG_Arete1_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -59.65554428100586,
+      257.7296142578125,
+      98.46570587158203
+    ],
+    "size": [
+      42.63383865356445,
+      33.906158447265625,
+      41.612571716308594
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L12_BG_InnerSpire_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      -57.52301788330078,
+      304.8017883300781,
+      87.79695892333984
+    ],
+    "size": [
+      26.72572898864746,
+      20.73798370361328,
+      31.871932983398438
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L13_BG_WestSummit1_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      -79.8878402709961,
+      305.6517028808594,
+      128.93409729003906
+    ],
+    "size": [
+      44.205509185791016,
+      34.848026275634766,
+      44.262542724609375
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L14_BG_WestSummit2_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      -108.8210220336914,
+      336.2234191894531,
+      146.34547424316406
+    ],
+    "size": [
+      46.170196533203125,
+      36.24195098876953,
+      45.87208938598633
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L15_BG_NorthArete_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      -135.4034881591797,
+      374.8486022949219,
+      154.04736328125
+    ],
+    "size": [
+      28.361995697021484,
+      21.991905212402344,
+      32.407596588134766
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L16_BG_WestArm_A01": {
+    "mesh": "ROCK_A01_LOD1_Far",
+    "triangles": 1704,
+    "center": [
+      -143.0724334716797,
+      308.52813720703125,
+      134.71148681640625
+    ],
+    "size": [
+      35.681514739990234,
+      29.82398796081543,
+      28.57118797302246
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_L17_BG_SaddleSpur_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      -37.61016082763672,
+      349.8057861328125,
+      71.5559310913086
+    ],
+    "size": [
+      24.544036865234375,
+      19.098236083984375,
+      28.122291564941406
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R01_FG_Crest1_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      50.68110275268555,
+      42.49597930908203,
+      34.25858688354492
+    ],
+    "size": [
+      27.407468795776367,
+      22.0029354095459,
+      26.36836051940918
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R02_FG_Crest2_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      59.616554260253906,
+      79.34745788574219,
+      44.387611389160156
+    ],
+    "size": [
+      30.85877799987793,
+      24.888565063476562,
+      30.076416015625
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R03_FG_SpurLink1_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      77.7491455078125,
+      76.41638946533203,
+      43.319061279296875
+    ],
+    "size": [
+      28.715608596801758,
+      24.120962142944336,
+      22.246034622192383
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R04_FG_SpurLink2_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      100.68548583984375,
+      86.16240692138672,
+      45.669822692871094
+    ],
+    "size": [
+      23.45319175720215,
+      18.326587677001953,
+      24.37265396118164
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R05_MG_Bastion1_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      65.06043243408203,
+      127.64552307128906,
+      60.42958068847656
+    ],
+    "size": [
+      35.73121643066406,
+      28.49560546875,
+      35.02048110961914
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R08_MG_EastSpur1_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      111.3188705444336,
+      151.10894775390625,
+      78.64427947998047
+    ],
+    "size": [
+      35.757347106933594,
+      28.226903915405273,
+      33.80048370361328
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R09_MG_EastSpur2_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      139.49282836914062,
+      142.92156982421875,
+      70.12935638427734
+    ],
+    "size": [
+      25.6348819732666,
+      20.06279182434082,
+      28.122291564941406
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R10_MG_NESpur_A01": {
+    "mesh": "ROCK_A01_LOD1_Far",
+    "triangles": 1704,
+    "center": [
+      122.71054077148438,
+      223.14085388183594,
+      85.72186279296875
+    ],
+    "size": [
+      33.58260726928711,
+      28.10082244873047,
+      26.4124755859375
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R11_BG_Arete1_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      67.1661605834961,
+      268.6646423339844,
+      102.93572998046875
+    ],
+    "size": [
+      40.2761344909668,
+      32.06018829345703,
+      39.433902740478516
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R12_BG_InnerSpire_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      60.066322326660156,
+      313.7257385253906,
+      99.20122528076172
+    ],
+    "size": [
+      25.96213722229004,
+      20.25570297241211,
+      30.80060577392578
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R13_BG_EastSummit1_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      87.73413848876953,
+      317.79010009765625,
+      133.50674438476562
+    ],
+    "size": [
+      43.22316360473633,
+      33.976829528808594,
+      43.25657653808594
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R14_BG_EastSummit2_D01": {
+    "mesh": "ROCK_D01_LOD1_Far",
+    "triangles": 2180,
+    "center": [
+      114.10102844238281,
+      350.451904296875,
+      156.1187744140625
+    ],
+    "size": [
+      45.18785095214844,
+      35.54499053955078,
+      44.6649284362793
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R15_BG_NorthArete_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      142.4458465576172,
+      388.5431823730469,
+      147.80596923828125
+    ],
+    "size": [
+      27.816574096679688,
+      21.6060848236084,
+      31.60409927368164
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R16_BG_EastArm_A01": {
+    "mesh": "ROCK_A01_LOD1_Far",
+    "triangles": 1704,
+    "center": [
+      147.02374267578125,
+      320.0457763671875,
+      133.1573486328125
+    ],
+    "size": [
+      34.98188018798828,
+      29.16123390197754,
+      27.93627166748047
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "PM_R17_BG_SaddleSpur_A03": {
+    "mesh": "ROCK_A03_LOD1_Far",
+    "triangles": 1738,
+    "center": [
+      42.10945510864258,
+      356.2455749511719,
+      84.89771270751953
+    ],
+    "size": [
+      23.998613357543945,
+      18.712413787841797,
+      27.318798065185547
+    ],
+    "collection": "PRIMARY_MOUNTAIN_MASSES"
+  },
+  "R1_CONN_01_Collar_SouthWall": {
+    "mesh": "R1_CONN_01_Collar_SouthWall",
+    "triangles": 1916,
+    "center": [
+      31.19999885559082,
+      218.3546905517578,
+      40.29110336303711
+    ],
+    "size": [
+      32.48147201538086,
+      24.709396362304688,
+      59.58220672607422
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_02_Collar_CentralProw": {
+    "mesh": "R1_CONN_02_Collar_CentralProw",
+    "triangles": 1916,
+    "center": [
+      33.79999923706055,
+      235.20001220703125,
+      52.698856353759766
+    ],
+    "size": [
+      40.578529357910156,
+      37.89701843261719,
+      80.0455093383789
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_03_Collar_NorthWall": {
+    "mesh": "R1_CONN_03_Collar_NorthWall",
+    "triangles": 1916,
+    "center": [
+      36.19999694824219,
+      245.72503662109375,
+      54.58131408691406
+    ],
+    "size": [
+      38.781375885009766,
+      28.549942016601562,
+      71.09233093261719
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_04_Collar_UpperRidge": {
+    "mesh": "R1_CONN_04_Collar_UpperRidge",
+    "triangles": 1916,
+    "center": [
+      54.80000305175781,
+      240.5,
+      73.44839477539062
+    ],
+    "size": [
+      38.18233108520508,
+      35.50080871582031,
+      70.56845092773438
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_05_TalusCone_MainCouloir": {
+    "mesh": "R1_CONN_05_TalusCone_MainCouloir",
+    "triangles": 2284,
+    "center": [
+      21.363239288330078,
+      216.92965698242188,
+      18.15895652770996
+    ],
+    "size": [
+      21.126476287841797,
+      20.269073486328125,
+      12.700820922851562
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_06_TalusCone_NorthCouloir": {
+    "mesh": "R1_CONN_06_TalusCone_NorthCouloir",
+    "triangles": 2284,
+    "center": [
+      22.898441314697266,
+      240.17079162597656,
+      21.03316879272461
+    ],
+    "size": [
+      20.6387996673584,
+      19.12060546875,
+      12.101917266845703
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_CONN_07_Wedge_CentralNotch": {
+    "mesh": "R1_CONN_07_Wedge_CentralNotch",
+    "triangles": 892,
+    "center": [
+      30.399999618530273,
+      230.20001220703125,
+      33.74553680419922
+    ],
+    "size": [
+      26.0135440826416,
+      24.82012939453125,
+      36.98089599609375
+    ],
+    "collection": "R1_CONNECTION_GEOMETRY"
+  },
+  "R1_GEO_Core_ExitEast_Sculpted": {
+    "mesh": "R1_GEO_Core_ExitEast_Sculpted",
+    "triangles": 73462,
+    "center": [
+      45.0,
+      233.0,
+      63.30641555786133
+    ],
+    "size": [
+      70.0,
+      58.0,
+      112.93234252929688
+    ],
+    "collection": "R1_GEOLOGY_CORE"
+  },
+  "R1_PRIM_01_SouthFaultWall_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      37.722354888916016,
+      219.99073791503906,
+      31.686912536621094
+    ],
+    "size": [
+      32.562278747558594,
+      23.09080696105957,
+      37.86137771606445
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_02_CentralProw_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      33.77617645263672,
+      240.76602172851562,
+      45.716209411621094
+    ],
+    "size": [
+      34.07680130004883,
+      23.990449905395508,
+      39.40673828125
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_03_NorthExitWall_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      37.82112121582031,
+      255.2300567626953,
+      61.086219787597656
+    ],
+    "size": [
+      29.69614028930664,
+      24.651092529296875,
+      28.220685958862305
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_04_MidStrataTurn_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      44.4962158203125,
+      226.74435424804688,
+      53.51418685913086
+    ],
+    "size": [
+      31.09690284729004,
+      25.711355209350586,
+      27.71220588684082
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_05_UpperBastion_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      46.42943572998047,
+      244.5695037841797,
+      68.625732421875
+    ],
+    "size": [
+      35.32518005371094,
+      27.774192810058594,
+      37.080509185791016
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_06_RidgeCrestHorn_A03": {
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "triangles": 5998,
+    "center": [
+      58.22845458984375,
+      250.84036254882812,
+      102.35919189453125
+    ],
+    "size": [
+      23.81722068786621,
+      18.31004524230957,
+      30.882665634155273
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_PRIM_07_SouthRidgeSpur_A03": {
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "triangles": 5998,
+    "center": [
+      61.116580963134766,
+      212.8494110107422,
+      81.19400024414062
+    ],
+    "size": [
+      22.506179809570312,
+      17.346357345581055,
+      28.46575927734375
+    ],
+    "collection": "R1_PRIMARY_STRATA"
+  },
+  "R1_REF_Human_175cm_Foot": {
+    "mesh": "REF_Human_175cm_Mesh",
+    "triangles": 72,
+    "center": [
+      11.5,
+      224.0,
+      17.628929138183594
+    ],
+    "size": [
+      0.6700000166893005,
+      0.2199999988079071,
+      1.75
+    ],
+    "collection": "R1_SCALE_REFERENCE"
+  },
+  "R1_SEC_01_SnowTerrace_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      25.351221084594727,
+      224.23599243164062,
+      20.788637161254883
+    ],
+    "size": [
+      19.437646865844727,
+      20.30396270751953,
+      6.751204013824463
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_02_SouthBench_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      27.222454071044922,
+      209.4686279296875,
+      18.419559478759766
+    ],
+    "size": [
+      18.660139083862305,
+      19.313526153564453,
+      6.481155872344971
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_03_MidShelf_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      41.79782485961914,
+      230.09934997558594,
+      40.861114501953125
+    ],
+    "size": [
+      20.21515464782715,
+      20.799184799194336,
+      6.944095611572266
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_04_NorthGateLedge_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      30.754552841186523,
+      253.80587768554688,
+      24.773292541503906
+    ],
+    "size": [
+      20.659440994262695,
+      21.542009353637695,
+      7.175565719604492
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_05_DihedralRib1_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      33.48628616333008,
+      228.0638885498047,
+      35.6286735534668
+    ],
+    "size": [
+      15.984986305236816,
+      13.637734413146973,
+      21.051925659179688
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_06_DihedralRib2_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      47.634559631347656,
+      247.7318878173828,
+      73.10050201416016
+    ],
+    "size": [
+      16.379676818847656,
+      14.00632095336914,
+      21.683483123779297
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_07_FractureBlock1_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      36.37083053588867,
+      240.47845458984375,
+      47.368831634521484
+    ],
+    "size": [
+      23.869678497314453,
+      10.117792129516602,
+      8.193987846374512
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SEC_08_FractureBlock2_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      54.62165069580078,
+      232.56271362304688,
+      65.44087982177734
+    ],
+    "size": [
+      26.489521026611328,
+      11.19702434539795,
+      8.983770370483398
+    ],
+    "collection": "R1_SECONDARY_FRACTURES"
+  },
+  "R1_SNOW_ExitTerrace": {
+    "mesh": "R1_SNOW_ExitTerrace",
+    "triangles": 3072,
+    "center": [
+      19.0057315826416,
+      220.1920623779297,
+      19.737565994262695
+    ],
+    "size": [
+      3.5432872772216797,
+      4.604156494140625,
+      0.9003372192382812
+    ],
+    "collection": "R1_SNOW_TEST"
+  },
+  "R1_TAL_01_CouloirBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      26.345643997192383,
+      219.72006225585938,
+      20.586870193481445
+    ],
+    "size": [
+      20.667648315429688,
+      8.63385009765625,
+      6.41697883605957
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_02_ProwFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      27.52010154724121,
+      232.85733032226562,
+      20.640687942504883
+    ],
+    "size": [
+      20.085460662841797,
+      8.498946189880371,
+      6.2195329666137695
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_03_NorthBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      28.239736557006836,
+      244.43408203125,
+      24.297941207885742
+    ],
+    "size": [
+      20.667648315429688,
+      8.63385009765625,
+      6.2195329666137695
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_04_FanScree1_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      20.66075325012207,
+      212.00267028808594,
+      15.984660148620605
+    ],
+    "size": [
+      12.865870475769043,
+      7.984773635864258,
+      2.633894681930542
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_05_FanScree2_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      17.209732055664062,
+      221.0459747314453,
+      17.051082611083984
+    ],
+    "size": [
+      12.52729606628418,
+      7.753332138061523,
+      2.5920867919921875
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_06_RoadShoulder_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      23.971057891845703,
+      229.63404846191406,
+      18.496265411376953
+    ],
+    "size": [
+      12.52729606628418,
+      7.869052410125732,
+      2.5920867919921875
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_07_NorthFan1_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      21.144834518432617,
+      243.02597045898438,
+      20.623825073242188
+    ],
+    "size": [
+      12.865870475769043,
+      8.100495338439941,
+      2.633894681930542
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "R1_TAL_08_NorthFan2_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      24.602710723876953,
+      248.90696716308594,
+      21.224395751953125
+    ],
+    "size": [
+      13.03515911102295,
+      8.100495338439941,
+      2.6757025718688965
+    ],
+    "collection": "R1_TALUS_TRANSITION"
+  },
+  "REF_Human_175cm_Entrance": {
+    "mesh": "REF_Human_175cm_Mesh",
+    "triangles": 72,
+    "center": [
+      -10.99187183380127,
+      18.0,
+      2.562160015106201
+    ],
+    "size": [
+      0.6700000166893005,
+      0.2199999988079071,
+      1.75
+    ],
+    "collection": "SCALE_REFERENCES"
+  },
+  "REF_Human_175cm_Exit": {
+    "mesh": "REF_Human_175cm_Mesh",
+    "triangles": 72,
+    "center": [
+      5.408163547515869,
+      192.0,
+      12.61600399017334
+    ],
+    "size": [
+      0.6700000166893005,
+      0.2199999988079071,
+      1.75
+    ],
+    "collection": "SCALE_REFERENCES"
+  },
+  "REF_Human_175cm_HeroCliff": {
+    "mesh": "REF_Human_175cm_Mesh",
+    "triangles": 72,
+    "center": [
+      -3.8071513175964355,
+      46.0,
+      4.23638391494751
+    ],
+    "size": [
+      0.6700000166893005,
+      0.2199999988079071,
+      1.75
+    ],
+    "collection": "SCALE_REFERENCES"
+  },
+  "REF_Human_175cm_Midpoint": {
+    "mesh": "REF_Human_175cm_Mesh",
+    "triangles": 72,
+    "center": [
+      16.60707664489746,
+      108.0,
+      7.480452060699463
+    ],
+    "size": [
+      0.6700000166893005,
+      0.2199999988079071,
+      1.75
+    ],
+    "collection": "SCALE_REFERENCES"
+  },
+  "SEC_L03_ErosionRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -18.619138717651367,
+      19.03728675842285,
+      10.49367618560791
+    ],
+    "size": [
+      14.307549476623535,
+      12.347676277160645,
+      19.47303009033203
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_L04_FissureRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -12.062373161315918,
+      64.34500885009766,
+      15.607563972473145
+    ],
+    "size": [
+      14.800912857055664,
+      12.716264724731445,
+      20.20984649658203
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_L05_GorgeRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -2.817401170730591,
+      114.043701171875,
+      19.64263916015625
+    ],
+    "size": [
+      15.984986305236816,
+      13.822027206420898,
+      22.630821228027344
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_L_FG_HeroTerrace_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -13.85798454284668,
+      42.06623840332031,
+      6.192160129547119
+    ],
+    "size": [
+      17.549419403076172,
+      18.323091506958008,
+      5.97963809967041
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_L_MG_HeroTerrace_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -5.658888816833496,
+      134.10643005371094,
+      13.747063636779785
+    ],
+    "size": [
+      18.882286071777344,
+      19.808746337890625,
+      6.751204490661621
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_R01_EntryBench_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      11.042004585266113,
+      12.119379043579102,
+      6.218367576599121
+    ],
+    "size": [
+      17.549419403076172,
+      18.323091506958008,
+      5.97963809967041
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_R02_MidBench_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      21.573287963867188,
+      49.8390998840332,
+      8.902204513549805
+    ],
+    "size": [
+      18.326921463012695,
+      19.189722061157227,
+      6.172529697418213
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_R03_RibPillar_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      27.780715942382812,
+      64.65999603271484,
+      15.384509086608887
+    ],
+    "size": [
+      14.603567123413086,
+      12.53197193145752,
+      19.157251358032227
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_R04_SpurPillar_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      28.747844696044922,
+      112.552978515625,
+      18.00140380859375
+    ],
+    "size": [
+      16.5770206451416,
+      14.282761573791504,
+      22.94659996032715
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SEC_R09_EntryRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      17.78941535949707,
+      29.574485778808594,
+      13.407631874084473
+    ],
+    "size": [
+      14.011530876159668,
+      12.163384437561035,
+      17.894136428833008
+    ],
+    "collection": "SECONDARY_ROCK_LAYERS"
+  },
+  "SNOW_3A2AR_FG_Terrace": {
+    "mesh": "SNOW_3A2AR_FG_Terrace",
+    "triangles": 2688,
+    "center": [
+      -8.485452651977539,
+      39.25179672241211,
+      5.125092029571533
+    ],
+    "size": [
+      3.397261142730713,
+      3.56085205078125,
+      1.2037277221679688
+    ],
+    "collection": "SNOW_TEST"
+  },
+  "SNOW_3A2AR_Mid_Ledge": {
+    "mesh": "SNOW_3A2AR_Mid_Ledge",
+    "triangles": 2688,
+    "center": [
+      0.19477048516273499,
+      132.26150512695312,
+      12.646794319152832
+    ],
+    "size": [
+      4.073884963989258,
+      3.887481689453125,
+      1.3184099197387695
+    ],
+    "collection": "SNOW_TEST"
+  },
+  "TAL_L01_EntryScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -22.917211532592773,
+      8.85417652130127,
+      3.0731184482574463
+    ],
+    "size": [
+      12.019431114196777,
+      7.637609481811523,
+      2.5920867919921875
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L02_FootBoulder_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -19.254499435424805,
+      24.04198455810547,
+      5.0136566162109375
+    ],
+    "size": [
+      17.7567138671875,
+      7.689522743225098,
+      5.528473854064941
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L03_RoadShoulder_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -10.891000747680664,
+      35.53936767578125,
+      3.353217363357544
+    ],
+    "size": [
+      11.680856704711914,
+      7.406167030334473,
+      2.5084714889526367
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L04_TerraceToe_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -9.58530044555664,
+      49.89836883544922,
+      5.449127197265625
+    ],
+    "size": [
+      17.174524307250977,
+      7.41971492767334,
+      5.331028461456299
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L05_CliffApron_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -9.31415843963623,
+      66.4510498046875,
+      7.739166736602783
+    ],
+    "size": [
+      11.85014533996582,
+      7.521888256072998,
+      2.550279378890991
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L06_BendScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -5.469481468200684,
+      84.80877685546875,
+      9.514859199523926
+    ],
+    "size": [
+      12.019432067871094,
+      7.637609958648682,
+      2.5920867919921875
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L07_GorgeFoot_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -3.669965982437134,
+      104.184326171875,
+      11.999725341796875
+    ],
+    "size": [
+      18.04780387878418,
+      7.756973743438721,
+      5.627196311950684
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_L08_GorgeScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -2.9159300327301025,
+      118.7826156616211,
+      11.696125030517578
+    ],
+    "size": [
+      12.019431114196777,
+      7.637609958648682,
+      2.550279378890991
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R01_EntryScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      7.883285999298096,
+      16.910966873168945,
+      4.584471702575684
+    ],
+    "size": [
+      11.680856704711914,
+      7.406166076660156,
+      2.466663122177124
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R02_FootBoulder_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      15.384504318237305,
+      27.850820541381836,
+      7.448755264282227
+    ],
+    "size": [
+      17.756711959838867,
+      7.689522743225098,
+      5.429750919342041
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R03_RoadShoulder_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      17.21552276611328,
+      42.82252883911133,
+      7.044300079345703
+    ],
+    "size": [
+      12.019432067871094,
+      7.637609958648682,
+      2.5084714889526367
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R04_CliffApron_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      20.688573837280273,
+      64.01827239990234,
+      7.949944972991943
+    ],
+    "size": [
+      11.850144386291504,
+      7.521888256072998,
+      2.5084712505340576
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R05_BendFoot_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      24.271732330322266,
+      81.9047622680664,
+      9.91565990447998
+    ],
+    "size": [
+      18.338899612426758,
+      7.959330081939697,
+      5.725918769836426
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R06_GorgeScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      27.225849151611328,
+      99.4346923828125,
+      9.315141677856445
+    ],
+    "size": [
+      12.188720703125,
+      7.753331184387207,
+      2.5920867919921875
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TAL_R07_SpurFoot_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      28.259260177612305,
+      122.08280181884766,
+      10.199308395385742
+    ],
+    "size": [
+      18.62999153137207,
+      8.094234466552734,
+      5.824641704559326
+    ],
+    "collection": "TALUS_TRANSITIONS"
+  },
+  "TERRAIN_Canyon_Road_And_Basin": {
+    "mesh": "TERRAIN_Canyon_Road_And_Basin",
+    "triangles": 51034,
+    "center": [
+      0.0,
+      220.0,
+      17.841163635253906
+    ],
+    "size": [
+      880.0,
+      680.0,
+      105.68232727050781
+    ],
+    "collection": "TERRAIN_PATH"
+  },
+  "Z01_CONN_01_Collar_SouthEscarp": {
+    "mesh": "Z01_CONN_01_Collar_SouthEscarp",
+    "triangles": 1916,
+    "center": [
+      42.5,
+      142.0,
+      31.60186767578125
+    ],
+    "size": [
+      34.133384704589844,
+      32.48680877685547,
+      55.346248626708984
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_02_Collar_CentralProw": {
+    "mesh": "Z01_CONN_02_Collar_CentralProw",
+    "triangles": 1916,
+    "center": [
+      43.499996185302734,
+      158.5,
+      34.17356872558594
+    ],
+    "size": [
+      39.57130432128906,
+      37.272186279296875,
+      59.12838363647461
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_03_Collar_NorthWall": {
+    "mesh": "Z01_CONN_03_Collar_NorthWall",
+    "triangles": 1916,
+    "center": [
+      43.0,
+      183.5,
+      43.4150505065918
+    ],
+    "size": [
+      38.981956481933594,
+      36.537078857421875,
+      69.16768646240234
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_04_Collar_UpperBastion": {
+    "mesh": "Z01_CONN_04_Collar_UpperBastion",
+    "triangles": 1916,
+    "center": [
+      59.5,
+      174.0,
+      62.969120025634766
+    ],
+    "size": [
+      39.090576171875,
+      36.79486083984375,
+      73.43706512451172
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_05_TransRidgeCollar": {
+    "mesh": "Z01_CONN_05_TransRidgeCollar",
+    "triangles": 1916,
+    "center": [
+      55.5,
+      203.00001525878906,
+      62.27442932128906
+    ],
+    "size": [
+      35.207855224609375,
+      31.977447509765625,
+      55.581565856933594
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_06_TransWallWedge": {
+    "mesh": "Z01_CONN_06_TransWallWedge",
+    "triangles": 1916,
+    "center": [
+      38.5,
+      203.19998168945312,
+      37.37930679321289
+    ],
+    "size": [
+      35.512939453125,
+      32.57618713378906,
+      50.48603820800781
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_07_TalusFan_SouthCouloir": {
+    "mesh": "Z01_CONN_07_TalusFan_SouthCouloir",
+    "triangles": 2284,
+    "center": [
+      27.230440139770508,
+      138.01937866210938,
+      9.852537155151367
+    ],
+    "size": [
+      21.547908782958984,
+      20.986915588378906,
+      13.046806335449219
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_08_TalusFan_NorthCouloir": {
+    "mesh": "Z01_CONN_08_TalusFan_NorthCouloir",
+    "triangles": 2284,
+    "center": [
+      24.210296630859375,
+      178.01199340820312,
+      12.807522773742676
+    ],
+    "size": [
+      21.420597076416016,
+      21.128768920898438,
+      13.626351356506348
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_09_BackSlope_ContinuityBridge": {
+    "mesh": "Z01_CONN_09_BackSlope_ContinuityBridge",
+    "triangles": 3804,
+    "center": [
+      67.89999389648438,
+      206.0,
+      54.580047607421875
+    ],
+    "size": [
+      23.800003051757812,
+      36.0,
+      80.26048278808594
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_10_MidWall_FusionWedge": {
+    "mesh": "Z01_CONN_10_MidWall_FusionWedge",
+    "triangles": 1916,
+    "center": [
+      39.5,
+      172.49998474121094,
+      35.90587615966797
+    ],
+    "size": [
+      37.36663818359375,
+      35.152923583984375,
+      59.81175231933594
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_CONN_11_TalusFan_MidApron": {
+    "mesh": "Z01_CONN_11_TalusFan_MidApron",
+    "triangles": 2284,
+    "center": [
+      27.723285675048828,
+      157.46295166015625,
+      11.264280319213867
+    ],
+    "size": [
+      24.059717178344727,
+      24.595626831054688,
+      14.056238174438477
+    ],
+    "collection": "Z01_CONNECTION_GEOMETRY"
+  },
+  "Z01_GEO_Core_EastMid_Sculpted": {
+    "mesh": "Z01_GEO_Core_EastMid_Sculpted",
+    "triangles": 69748,
+    "center": [
+      52.0,
+      169.0,
+      52.497249603271484
+    ],
+    "size": [
+      80.0,
+      90.0,
+      103.69298553466797
+    ],
+    "collection": "Z01_GEOLOGY_CORE"
+  },
+  "Z01_PRIM_01_MainBastionSummit_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      64.6784896850586,
+      184.7809600830078,
+      77.24320983886719
+    ],
+    "size": [
+      35.73121643066406,
+      28.134899139404297,
+      37.90452194213867
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_02_SouthRidgeCrest_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      68.37639617919922,
+      155.39598083496094,
+      52.18095779418945
+    ],
+    "size": [
+      33.29499816894531,
+      26.69208526611328,
+      35.02048110961914
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_03_TransColHorn_A03": {
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "triangles": 5998,
+    "center": [
+      58.99139404296875,
+      205.71212768554688,
+      64.07489776611328
+    ],
+    "size": [
+      22.943191528320312,
+      17.73183250427246,
+      29.539941787719727
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_04_SouthEscarp_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      42.63015365600586,
+      143.89633178710938,
+      20.007719039916992
+    ],
+    "size": [
+      30.116371154785156,
+      24.916160583496094,
+      27.457965850830078
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_05_CentralProw_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      53.3878288269043,
+      164.89340209960938,
+      28.042339324951172
+    ],
+    "size": [
+      33.69816970825195,
+      23.690568923950195,
+      38.24771499633789
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_06_UpperMidWall_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      52.20200729370117,
+      174.36053466796875,
+      44.21842575073242
+    ],
+    "size": [
+      30.81675148010254,
+      25.181222915649414,
+      27.71220588684082
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_07_NorthBastionWall_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      42.044822692871094,
+      191.04757690429688,
+      35.56695556640625
+    ],
+    "size": [
+      34.07680130004883,
+      23.990449905395508,
+      39.0203971862793
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_08_TransCliffBridge_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      39.032196044921875,
+      207.3097686767578,
+      37.03913497924805
+    ],
+    "size": [
+      31.09690284729004,
+      25.71135711669922,
+      27.966445922851562
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_PRIM_09_TransUpperStrata_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      58.559326171875,
+      200.66409301757812,
+      55.000823974609375
+    ],
+    "size": [
+      32.9409065246582,
+      23.390687942504883,
+      36.70235061645508
+    ],
+    "collection": "Z01_PRIMARY_STRATA"
+  },
+  "Z01_SEC_01_SnowTerraceMid_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      38.52360534667969,
+      151.79156494140625,
+      9.804186820983887
+    ],
+    "size": [
+      19.993005752563477,
+      20.55157470703125,
+      6.866938591003418
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_02_SnowShelfUpper_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      45.226444244384766,
+      174.5580291748047,
+      26.80368423461914
+    ],
+    "size": [
+      20.437297821044922,
+      20.79918098449707,
+      6.944095611572266
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_03_SnowBenchTrans_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      31.56058120727539,
+      195.5097198486328,
+      16.752544403076172
+    ],
+    "size": [
+      19.32657241821289,
+      20.05635643005371,
+      6.712625503540039
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_04_SouthLedge_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      40.7969856262207,
+      137.0834503173828,
+      8.82573127746582
+    ],
+    "size": [
+      18.660140991210938,
+      19.065919876098633,
+      6.481155872344971
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_05_SouthRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      39.058719635009766,
+      166.5166778564453,
+      21.86959457397461
+    ],
+    "size": [
+      15.984986305236816,
+      13.637733459472656,
+      21.051925659179688
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_06_NorthCouloirRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      43.10893249511719,
+      187.51429748535156,
+      25.518632888793945
+    ],
+    "size": [
+      16.182331085205078,
+      13.822025299072266,
+      21.2624454498291
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_07_TransRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      33.17562484741211,
+      207.5177764892578,
+      28.578723907470703
+    ],
+    "size": [
+      15.787640571594238,
+      13.637733459472656,
+      20.841405868530273
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_08_MidShearBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      55.126495361328125,
+      156.8605194091797,
+      36.14555358886719
+    ],
+    "size": [
+      25.325143814086914,
+      10.65740966796875,
+      8.588878631591797
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SEC_09_TransShearBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      50.971031188964844,
+      205.0584259033203,
+      48.138214111328125
+    ],
+    "size": [
+      26.198427200317383,
+      10.927216529846191,
+      8.786324501037598
+    ],
+    "collection": "Z01_SECONDARY_FRACTURES"
+  },
+  "Z01_SNOW_01_MidTerrace": {
+    "mesh": "Z01_SNOW_01_MidTerrace",
+    "triangles": 932,
+    "center": [
+      46.20000457763672,
+      175.0956573486328,
+      54.850887298583984
+    ],
+    "size": [
+      8.800018310546875,
+      4.747833251953125,
+      3.8283729553222656
+    ],
+    "collection": "Z01_SNOW_TEST"
+  },
+  "Z01_SNOW_02_UpperShelf": {
+    "mesh": "Z01_SNOW_02_UpperShelf",
+    "triangles": 1288,
+    "center": [
+      38.70000076293945,
+      191.81739807128906,
+      50.84816360473633
+    ],
+    "size": [
+      8.800003051757812,
+      7.304351806640625,
+      6.198604583740234
+    ],
+    "collection": "Z01_SNOW_TEST"
+  },
+  "Z01_SNOW_03_TransBench": {
+    "mesh": "Z01_SNOW_03_TransBench",
+    "triangles": 1052,
+    "center": [
+      50.10869598388672,
+      145.50001525878906,
+      45.84463882446289
+    ],
+    "size": [
+      7.434787750244141,
+      6.6087188720703125,
+      2.8471717834472656
+    ],
+    "collection": "Z01_SNOW_TEST"
+  },
+  "Z01_TAL_01_SouthFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      31.116744995117188,
+      139.98829650878906,
+      11.534110069274902
+    ],
+    "size": [
+      20.667648315429688,
+      8.63385009765625,
+      6.2195329666137695
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_02_MidFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      31.887042999267578,
+      160.12803649902344,
+      10.193626403808594
+    ],
+    "size": [
+      20.376554489135742,
+      8.498946189880371,
+      6.120810031890869
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_03_CouloirFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      26.936359405517578,
+      180.1593017578125,
+      15.622334480285645
+    ],
+    "size": [
+      20.085460662841797,
+      8.498946189880371,
+      6.120810031890869
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_04_TransFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      24.35940933227539,
+      198.89669799804688,
+      15.228846549987793
+    ],
+    "size": [
+      20.085460662841797,
+      8.431493759155273,
+      6.022087574005127
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_05_SouthScree1_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      27.858135223388672,
+      141.02503967285156,
+      7.368233680725098
+    ],
+    "size": [
+      12.696582794189453,
+      7.869052410125732,
+      2.550278902053833
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_06_MidScree2_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      26.945886611938477,
+      156.03927612304688,
+      7.624213695526123
+    ],
+    "size": [
+      12.52729606628418,
+      7.753331184387207,
+      2.550278902053833
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_07_NorthScree3_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      26.202627182006836,
+      174.55516052246094,
+      10.292963981628418
+    ],
+    "size": [
+      12.52729606628418,
+      7.811192512512207,
+      2.550278902053833
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_08_TransRoadApron_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      21.254222869873047,
+      192.37802124023438,
+      11.96826457977295
+    ],
+    "size": [
+      12.358007431030273,
+      7.753331184387207,
+      2.550278902053833
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_09_MidApronUpperBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      34.30293655395508,
+      165.62315368652344,
+      14.15884780883789
+    ],
+    "size": [
+      19.79436683654785,
+      8.364042282104492,
+      5.923364639282227
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_10_MidApronSlab_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      30.08572006225586,
+      153.63308715820312,
+      9.93421745300293
+    ],
+    "size": [
+      17.174524307250977,
+      7.284811496734619,
+      5.034859657287598
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z01_TAL_11_MidApronScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      24.416378021240234,
+      162.57586669921875,
+      8.416808128356934
+    ],
+    "size": [
+      12.019431114196777,
+      7.521888256072998,
+      2.4039511680603027
+    ],
+    "collection": "Z01_TALUS_TRANSITION"
+  },
+  "Z02A_CONN_01_Collar_SouthBend": {
+    "mesh": "Z02A_CONN_01_Collar_SouthBend",
+    "triangles": 1916,
+    "center": [
+      -36.500003814697266,
+      198.5,
+      53.61804962158203
+    ],
+    "size": [
+      35.486297607421875,
+      32.534637451171875,
+      76.0716781616211
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_02_Collar_CentralCirque": {
+    "mesh": "Z02A_CONN_02_Collar_CentralCirque",
+    "triangles": 1916,
+    "center": [
+      -45.499996185302734,
+      219.0,
+      56.01611328125
+    ],
+    "size": [
+      36.984230041503906,
+      34.302734375,
+      68.25812530517578
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_03_Collar_NorthWall": {
+    "mesh": "Z02A_CONN_03_Collar_NorthWall",
+    "triangles": 1916,
+    "center": [
+      -54.99999237060547,
+      238.5,
+      67.56426239013672
+    ],
+    "size": [
+      37.25412368774414,
+      34.846038818359375,
+      83.25634002685547
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_04_TransBridge_South": {
+    "mesh": "Z02A_CONN_04_TransBridge_South",
+    "triangles": 1916,
+    "center": [
+      -44.0,
+      185.0,
+      54.024227142333984
+    ],
+    "size": [
+      38.85186004638672,
+      31.488525390625,
+      59.201087951660156
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_05_TransBridge_North": {
+    "mesh": "Z02A_CONN_05_TransBridge_North",
+    "triangles": 1916,
+    "center": [
+      -64.5,
+      254.0,
+      76.60669708251953
+    ],
+    "size": [
+      39.01234436035156,
+      34.37127685546875,
+      70.91248321533203
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_06_BackSlope_WestBridge": {
+    "mesh": "Z02A_CONN_06_BackSlope_WestBridge",
+    "triangles": 2236,
+    "center": [
+      -88.5,
+      221.0,
+      61.5682487487793
+    ],
+    "size": [
+      25.0,
+      74.0,
+      86.16423034667969
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_07_TalusFan_SouthCouloir": {
+    "mesh": "Z02A_CONN_07_TalusFan_SouthCouloir",
+    "triangles": 2108,
+    "center": [
+      -25.69651222229004,
+      205.99998474121094,
+      17.374128341674805
+    ],
+    "size": [
+      22.650623321533203,
+      27.674407958984375,
+      14.43759822845459
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_CONN_08_TalusFan_NorthGate": {
+    "mesh": "Z02A_CONN_08_TalusFan_NorthGate",
+    "triangles": 2108,
+    "center": [
+      -40.34627151489258,
+      235.0,
+      18.845664978027344
+    ],
+    "size": [
+      17.721235275268555,
+      23.467254638671875,
+      13.687686920166016
+    ],
+    "collection": "Z02A_CONNECTION_GEOMETRY"
+  },
+  "Z02A_GEO_Core_WestNorth_Sculpted": {
+    "mesh": "Z02A_GEO_Core_WestNorth_Sculpted",
+    "triangles": 51908,
+    "center": [
+      -56.0,
+      220.5,
+      60.82127380371094
+    ],
+    "size": [
+      92.0,
+      85.0,
+      107.9544448852539
+    ],
+    "collection": "Z02A_GEOLOGY_CORE"
+  },
+  "Z02A_PRIM_01_NorthBastionCrown_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -75.17715454101562,
+      236.57427978515625,
+      94.9937744140625
+    ],
+    "size": [
+      34.91914367675781,
+      28.134899139404297,
+      36.66849899291992
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_02_SouthBendBastion_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -52.30812454223633,
+      193.74827575683594,
+      84.45209503173828
+    ],
+    "size": [
+      32.88896179199219,
+      26.69208526611328,
+      34.196468353271484
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_03_NorthAreteSpur_A03": {
+    "mesh": "ROCK_A03_JaggedRidgePeak",
+    "triangles": 5998,
+    "center": [
+      -67.08068084716797,
+      248.65895080566406,
+      89.59867095947266
+    ],
+    "size": [
+      22.396926879882812,
+      17.539094924926758,
+      28.46575927734375
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_04_LowerBendCliff_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -40.38608932495117,
+      192.8157958984375,
+      51.83845138549805
+    ],
+    "size": [
+      29.135835647583008,
+      24.386030197143555,
+      26.441001892089844
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_05_CentralCirqueWall_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -40.58020782470703,
+      210.06423950195312,
+      53.98511505126953
+    ],
+    "size": [
+      33.31953811645508,
+      23.690568923950195,
+      37.47503662109375
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_06_UpperNorthWall_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -58.599830627441406,
+      228.8584442138672,
+      64.35262298583984
+    ],
+    "size": [
+      29.976295471191406,
+      24.91615867614746,
+      26.949481964111328
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_PRIM_07_ExitGateButtress_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -57.57933807373047,
+      238.2130126953125,
+      67.18795013427734
+    ],
+    "size": [
+      33.31953811645508,
+      23.390687942504883,
+      37.47503662109375
+    ],
+    "collection": "Z02A_PRIMARY_STRATA"
+  },
+  "Z02A_SEC_01_SouthSnowTerrace_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -39.66389083862305,
+      200.7638397216797,
+      49.69784927368164
+    ],
+    "size": [
+      18.88228416442871,
+      19.561138153076172,
+      7.638505458831787
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_02_CirqueSnowShelf_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -53.2859001159668,
+      220.97569274902344,
+      48.810386657714844
+    ],
+    "size": [
+      19.326576232910156,
+      19.808746337890625,
+      7.715662002563477
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_03_NorthGateBench_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -53.824951171875,
+      238.0717315673828,
+      57.01804733276367
+    ],
+    "size": [
+      18.660140991210938,
+      19.313526153564453,
+      7.561349391937256
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_04_SouthCouloirRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -43.995784759521484,
+      205.5006561279297,
+      51.35221862792969
+    ],
+    "size": [
+      15.590293884277344,
+      13.453439712524414,
+      20.209848403930664
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_05_NorthCouloirRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -49.322757720947266,
+      225.17190551757812,
+      55.580326080322266
+    ],
+    "size": [
+      15.787640571594238,
+      13.637733459472656,
+      20.630887985229492
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_06_SouthTransitionBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -44.86968994140625,
+      185.5646514892578,
+      62.6935920715332
+    ],
+    "size": [
+      25.034055709838867,
+      10.522504806518555,
+      8.391433715820312
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SEC_07_UpperShearBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -60.86201095581055,
+      213.80686950683594,
+      70.20410919189453
+    ],
+    "size": [
+      25.616239547729492,
+      10.657407760620117,
+      8.490156173706055
+    ],
+    "collection": "Z02A_SECONDARY_FRACTURES"
+  },
+  "Z02A_SNOW_01_SouthTerrace": {
+    "mesh": "Z02A_SNOW_01_SouthTerrace",
+    "triangles": 1124,
+    "center": [
+      -35.34783172607422,
+      196.84243774414062,
+      61.81151580810547
+    ],
+    "size": [
+      8.400003433227539,
+      6.5739288330078125,
+      2.790393829345703
+    ],
+    "collection": "Z02A_SNOW_TEST"
+  },
+  "Z02A_SNOW_02_CirqueBench": {
+    "mesh": "Z02A_SNOW_02_CirqueBench",
+    "triangles": 1204,
+    "center": [
+      -45.02646255493164,
+      208.29119873046875,
+      64.99009704589844
+    ],
+    "size": [
+      9.182628631591797,
+      7.2695770263671875,
+      3.5102996826171875
+    ],
+    "collection": "Z02A_SNOW_TEST"
+  },
+  "Z02A_SNOW_03_MidWallShelf": {
+    "mesh": "Z02A_SNOW_03_MidWallShelf",
+    "triangles": 1044,
+    "center": [
+      -54.216270446777344,
+      208.50149536132812,
+      74.16909790039062
+    ],
+    "size": [
+      8.000030517578125,
+      6.57391357421875,
+      2.8164443969726562
+    ],
+    "collection": "Z02A_SNOW_TEST"
+  },
+  "Z02A_SNOW_04_NorthUpperBench": {
+    "mesh": "Z02A_SNOW_04_NorthUpperBench",
+    "triangles": 980,
+    "center": [
+      -58.94017028808594,
+      223.9406280517578,
+      74.31673431396484
+    ],
+    "size": [
+      7.095664978027344,
+      7.26959228515625,
+      2.8519821166992188
+    ],
+    "collection": "Z02A_SNOW_TEST"
+  },
+  "Z02A_SNOW_05_FootApronDrift": {
+    "mesh": "Z02A_SNOW_05_FootApronDrift",
+    "triangles": 1384,
+    "center": [
+      -84.0069351196289,
+      234.708984375,
+      97.53182983398438
+    ],
+    "size": [
+      8.417411804199219,
+      6.9565582275390625,
+      8.637962341308594
+    ],
+    "collection": "Z02A_SNOW_TEST"
+  },
+  "Z02A_TAL_01_SouthFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -23.08873176574707,
+      202.95846557617188,
+      26.154340744018555
+    ],
+    "size": [
+      20.376554489135742,
+      8.63385009765625,
+      6.022087574005127
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02A_TAL_02_MidCouloirBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -25.28911781311035,
+      213.80177307128906,
+      24.985122680664062
+    ],
+    "size": [
+      20.085460662841797,
+      8.498946189880371,
+      5.923365592956543
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02A_TAL_03_NorthGateBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -37.98148727416992,
+      236.9359130859375,
+      30.62483787536621
+    ],
+    "size": [
+      20.085460662841797,
+      8.431493759155273,
+      5.923364162445068
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02A_TAL_04_SouthRoadScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -17.11598014831543,
+      204.41392517089844,
+      16.018280029296875
+    ],
+    "size": [
+      12.52729606628418,
+      7.869052410125732,
+      2.4248552322387695
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02A_TAL_05_MidBendScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -21.691791534423828,
+      214.77508544921875,
+      19.05292510986328
+    ],
+    "size": [
+      12.52729606628418,
+      7.869052410125732,
+      2.4248552322387695
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02A_TAL_06_NorthExitScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -33.99855041503906,
+      238.3850555419922,
+      18.037677764892578
+    ],
+    "size": [
+      12.019432067871094,
+      7.521888256072998,
+      2.383047580718994
+    ],
+    "collection": "Z02A_TALUS_TRANSITION"
+  },
+  "Z02B_CONN_01_Collar_MidBend": {
+    "mesh": "Z02B_CONN_01_Collar_MidBend",
+    "triangles": 1244,
+    "center": [
+      -36.50415802001953,
+      150.5,
+      44.05116271972656
+    ],
+    "size": [
+      34.3207893371582,
+      30.589874267578125,
+      63.03116226196289
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_02_Collar_NorthWall": {
+    "mesh": "Z02B_CONN_02_Collar_NorthWall",
+    "triangles": 1244,
+    "center": [
+      -40.5,
+      174.0,
+      56.8630485534668
+    ],
+    "size": [
+      36.30963134765625,
+      33.0914306640625,
+      66.68721771240234
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_03_Collar_SouthWall": {
+    "mesh": "Z02B_CONN_03_Collar_SouthWall",
+    "triangles": 1244,
+    "center": [
+      -34.997825622558594,
+      127.99988555908203,
+      38.71784973144531
+    ],
+    "size": [
+      32.315799713134766,
+      28.63402557373047,
+      49.493202209472656
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_04_TransBridge_NorthZ02A": {
+    "mesh": "Z02B_CONN_04_TransBridge_NorthZ02A",
+    "triangles": 1244,
+    "center": [
+      -45.999996185302734,
+      185.4890899658203,
+      60.344173431396484
+    ],
+    "size": [
+      40.750831604003906,
+      34.16929626464844,
+      63.8376579284668
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_05_TransBridge_SouthFG": {
+    "mesh": "Z02B_CONN_05_TransBridge_SouthFG",
+    "triangles": 1244,
+    "center": [
+      -42.000003814697266,
+      116.500732421875,
+      51.15553283691406
+    ],
+    "size": [
+      36.93891906738281,
+      29.179176330566406,
+      49.17184829711914
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_06_TalusFan_MidCouloir": {
+    "mesh": "Z02B_CONN_06_TalusFan_MidCouloir",
+    "triangles": 1370,
+    "center": [
+      -17.092082977294922,
+      153.0,
+      15.555811882019043
+    ],
+    "size": [
+      26.39891815185547,
+      30.9761962890625,
+      14.851157188415527
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_CONN_07_TalusFan_NorthCouloir": {
+    "mesh": "Z02B_CONN_07_TalusFan_NorthCouloir",
+    "triangles": 1370,
+    "center": [
+      -19.102275848388672,
+      174.0,
+      16.187274932861328
+    ],
+    "size": [
+      26.34093475341797,
+      28.97772216796875,
+      13.671597480773926
+    ],
+    "collection": "Z02B_CONNECTION_GEOMETRY"
+  },
+  "Z02B_GEO_Core_WestSouth_Sculpted": {
+    "mesh": "Z02B_GEO_Core_WestSouth_Sculpted",
+    "triangles": 19778,
+    "center": [
+      -53.4999885559082,
+      150.4998016357422,
+      49.898502349853516
+    ],
+    "size": [
+      97.00010681152344,
+      85.00049591064453,
+      90.96739196777344
+    ],
+    "collection": "Z02B_GEOLOGY_CORE"
+  },
+  "Z02B_PRIM_01_NorthLinkBastion_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -63.58253479003906,
+      173.85325622558594,
+      93.16410064697266
+    ],
+    "size": [
+      34.10707092285156,
+      27.41349220275879,
+      35.43248748779297
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_PRIM_02_SouthSpurCrown_D01": {
+    "mesh": "ROCK_D01_StratifiedRidgeMass",
+    "triangles": 7908,
+    "center": [
+      -52.21844482421875,
+      124.7258529663086,
+      76.93407440185547
+    ],
+    "size": [
+      32.07688903808594,
+      25.970678329467773,
+      32.54844665527344
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_PRIM_03_CentralBendWall_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -38.11690902709961,
+      149.79283142089844,
+      44.428279876708984
+    ],
+    "size": [
+      28.855684280395508,
+      24.120962142944336,
+      25.93252182006836
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_PRIM_04_MidEscarpProw_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -41.11143493652344,
+      137.91261291503906,
+      55.26249694824219
+    ],
+    "size": [
+      32.562278747558594,
+      23.090805053710938,
+      36.31601333618164
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_PRIM_05_NorthTransCliff_D02": {
+    "mesh": "ROCK_D02_FracturedCliffEscarpment",
+    "triangles": 7632,
+    "center": [
+      -43.0230598449707,
+      169.9191131591797,
+      63.635009765625
+    ],
+    "size": [
+      33.31953811645508,
+      23.690570831298828,
+      37.08869171142578
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_PRIM_06_SouthFaultWall_A01": {
+    "mesh": "ROCK_A01_TiltedFaultWall",
+    "triangles": 5680,
+    "center": [
+      -39.37892532348633,
+      124.31990051269531,
+      44.70986557006836
+    ],
+    "size": [
+      27.735076904296875,
+      23.590829849243164,
+      24.661319732666016
+    ],
+    "collection": "Z02B_PRIMARY_STRATA"
+  },
+  "Z02B_SEC_01_SouthTerrace_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -42.50813293457031,
+      133.4576873779297,
+      39.833553314208984
+    ],
+    "size": [
+      18.43799591064453,
+      19.06591796875,
+      8.294337272644043
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SEC_02_MidBendBench_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -46.62427520751953,
+      154.93397521972656,
+      50.946956634521484
+    ],
+    "size": [
+      19.104429244995117,
+      19.561138153076172,
+      8.41007137298584
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SEC_03_NorthTransLedge_A02": {
+    "mesh": "ROCK_A02_SteppedTerrace",
+    "triangles": 6200,
+    "center": [
+      -50.606910705566406,
+      180.244140625,
+      73.83052062988281
+    ],
+    "size": [
+      18.660139083862305,
+      19.313526153564453,
+      8.680119514465332
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SEC_04_MidCouloirRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -38.82877731323242,
+      160.43174743652344,
+      45.796085357666016
+    ],
+    "size": [
+      15.392949104309082,
+      13.269145965576172,
+      19.78881072998047
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SEC_05_NorthTransRib_A05": {
+    "mesh": "ROCK_A05_ErodedPillar",
+    "triangles": 4700,
+    "center": [
+      -28.584726333618164,
+      180.53378295898438,
+      49.86186599731445
+    ],
+    "size": [
+      15.59029483795166,
+      13.453438758850098,
+      19.99932861328125
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SEC_06_UpperShearBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -56.45464324951172,
+      156.7827911376953,
+      73.74934387207031
+    ],
+    "size": [
+      25.034055709838867,
+      10.522503852844238,
+      8.292709350585938
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02B_SNOW_01_SouthBendShelf": {
+    "mesh": "Z02B_SNOW_01_SouthBendShelf",
+    "triangles": 1584,
+    "center": [
+      -37.33259582519531,
+      123.24160766601562,
+      53.74279022216797
+    ],
+    "size": [
+      6.727989196777344,
+      5.637306213378906,
+      2.1766281127929688
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02B_SNOW_02_CentralBendDrift": {
+    "mesh": "Z02B_SNOW_02_CentralBendDrift",
+    "triangles": 1584,
+    "center": [
+      -33.314735412597656,
+      150.9022979736328,
+      54.06566619873047
+    ],
+    "size": [
+      7.740650177001953,
+      6.557037353515625,
+      2.4268455505371094
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02B_SNOW_03_NorthLinkBench": {
+    "mesh": "Z02B_SNOW_03_NorthLinkBench",
+    "triangles": 1584,
+    "center": [
+      -41.050132751464844,
+      165.22373962402344,
+      78.10255432128906
+    ],
+    "size": [
+      5.905494689941406,
+      4.878265380859375,
+      2.5017852783203125
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02B_SNOW_04_UpperSpurDrift": {
+    "mesh": "Z02B_SNOW_04_UpperSpurDrift",
+    "triangles": 1584,
+    "center": [
+      -47.45476531982422,
+      172.00332641601562,
+      81.84957885742188
+    ],
+    "size": [
+      7.466716766357422,
+      6.43359375,
+      1.9953994750976562
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02B_TAL_01_SouthFootBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -21.107776641845703,
+      127.03321838378906,
+      19.225948333740234
+    ],
+    "size": [
+      20.958742141723633,
+      8.903657913208008,
+      6.120809555053711
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02B_TAL_02_MidBendBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -18.3496036529541,
+      150.71189880371094,
+      18.18157958984375
+    ],
+    "size": [
+      22.123117446899414,
+      9.308369636535645,
+      6.5157012939453125
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02B_TAL_03_NorthTransBlock_A04": {
+    "mesh": "ROCK_A04_FracturedBoulder",
+    "triangles": 5396,
+    "center": [
+      -20.101560592651367,
+      173.96742248535156,
+      22.639860153198242
+    ],
+    "size": [
+      21.832021713256836,
+      9.173465728759766,
+      6.416978359222412
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02B_TAL_04_SouthRoadScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -9.586861610412598,
+      145.3866424560547,
+      12.66833782196045
+    ],
+    "size": [
+      13.712309837341309,
+      8.56338119506836,
+      2.717510223388672
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02B_TAL_05_MidBendScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -7.9198899269104,
+      157.2158660888672,
+      13.07903003692627
+    ],
+    "size": [
+      14.050885200500488,
+      8.79482364654541,
+      2.80112624168396
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02B_TAL_06_NorthExitScree_A06": {
+    "mesh": "ROCK_A06_TalusScreeCluster",
+    "triangles": 5400,
+    "center": [
+      -10.443684577941895,
+      175.27825927734375,
+      14.053057670593262
+    ],
+    "size": [
+      13.543022155761719,
+      8.44765853881836,
+      2.6757025718688965
+    ],
+    "collection": "Z02B_TALUS_TRANSITION"
+  },
+  "Z02C_Bed_00": {
+    "mesh": "Z02C_Bed_00",
+    "triangles": 196,
+    "center": [
+      -25.625308990478516,
+      183.4308624267578,
+      31.71755027770996
+    ],
+    "size": [
+      14.360347747802734,
+      18.232128143310547,
+      16.5062255859375
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_01": {
+    "mesh": "Z02C_Bed_01",
+    "triangles": 196,
+    "center": [
+      -28.252883911132812,
+      191.25083923339844,
+      35.455474853515625
+    ],
+    "size": [
+      14.843905448913574,
+      17.36071014404297,
+      15.517934799194336
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_02": {
+    "mesh": "Z02C_Bed_02",
+    "triangles": 196,
+    "center": [
+      -23.394224166870117,
+      189.61666870117188,
+      26.364870071411133
+    ],
+    "size": [
+      11.957820892333984,
+      15.910955429077148,
+      13.233464241027832
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_03": {
+    "mesh": "Z02C_Bed_03",
+    "triangles": 196,
+    "center": [
+      -19.017061233520508,
+      185.1848907470703,
+      21.404569625854492
+    ],
+    "size": [
+      11.157783508300781,
+      12.784381866455078,
+      10.724546432495117
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_04": {
+    "mesh": "Z02C_Bed_04",
+    "triangles": 196,
+    "center": [
+      -16.49797248840332,
+      192.3128204345703,
+      17.319597244262695
+    ],
+    "size": [
+      10.210041999816895,
+      14.615337371826172,
+      9.03918170928955
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_05": {
+    "mesh": "Z02C_Bed_05",
+    "triangles": 196,
+    "center": [
+      -14.534382820129395,
+      183.09408569335938,
+      15.862519264221191
+    ],
+    "size": [
+      8.751258850097656,
+      9.48176097869873,
+      7.457748889923096
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_06": {
+    "mesh": "Z02C_Bed_06",
+    "triangles": 196,
+    "center": [
+      -14.625020980834961,
+      169.30419921875,
+      16.331310272216797
+    ],
+    "size": [
+      9.808881759643555,
+      13.793397903442383,
+      8.81796646118164
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_07": {
+    "mesh": "Z02C_Bed_07",
+    "triangles": 196,
+    "center": [
+      -11.447571754455566,
+      161.8861541748047,
+      14.455987930297852
+    ],
+    "size": [
+      8.511208534240723,
+      10.948567390441895,
+      6.315786361694336
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_08": {
+    "mesh": "Z02C_Bed_08",
+    "triangles": 196,
+    "center": [
+      -12.74299430847168,
+      152.30970764160156,
+      14.272989273071289
+    ],
+    "size": [
+      9.28646183013916,
+      10.589666366577148,
+      6.742570877075195
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Bed_09": {
+    "mesh": "Z02C_Bed_09",
+    "triangles": 196,
+    "center": [
+      -18.060123443603516,
+      199.02230834960938,
+      18.33013343811035
+    ],
+    "size": [
+      10.583983421325684,
+      10.366568565368652,
+      10.798558235168457
+    ],
+    "collection": "Z02B_SECONDARY_FRACTURES"
+  },
+  "Z02C_Chip_00": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -10.62515640258789,
+      181.2782440185547,
+      16.248619079589844
+    ],
+    "size": [
+      1.6588413715362549,
+      2.924485445022583,
+      1.3360093832015991
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_01": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -10.774746894836426,
+      188.99044799804688,
+      15.306578636169434
+    ],
+    "size": [
+      0.4397326707839966,
+      0.48570331931114197,
+      0.3784029483795166
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_02": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -9.08781623840332,
+      186.6657257080078,
+      15.042719841003418
+    ],
+    "size": [
+      1.8142629861831665,
+      2.752814769744873,
+      1.0849859714508057
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_03": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -5.793978214263916,
+      187.93101501464844,
+      14.118240356445312
+    ],
+    "size": [
+      0.5506156086921692,
+      0.967059314250946,
+      0.3950926661491394
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_04": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -10.942564964294434,
+      184.83544921875,
+      17.154815673828125
+    ],
+    "size": [
+      1.7328566312789917,
+      2.834869623184204,
+      1.6883612871170044
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_05": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.205763816833496,
+      184.75,
+      14.248295783996582
+    ],
+    "size": [
+      0.368279367685318,
+      0.6809510588645935,
+      0.35882285237312317
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_06": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.076481819152832,
+      185.8694305419922,
+      14.160757064819336
+    ],
+    "size": [
+      0.8899396657943726,
+      0.9959182143211365,
+      0.867088258266449
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_07": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -6.321617603302002,
+      182.09999084472656,
+      14.528921127319336
+    ],
+    "size": [
+      0.3304808437824249,
+      0.5369866490364075,
+      0.26616501808166504
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_08": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -10.24496841430664,
+      188.87551879882812,
+      15.03091049194336
+    ],
+    "size": [
+      0.6708296537399292,
+      1.1881963014602661,
+      0.40117716789245605
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_09": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -4.927550315856934,
+      182.84471130371094,
+      14.225714683532715
+    ],
+    "size": [
+      0.4985226094722748,
+      0.5683485865592957,
+      0.3577134609222412
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_10": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.787516117095947,
+      181.20907592773438,
+      14.61313533782959
+    ],
+    "size": [
+      0.4899185299873352,
+      0.888364315032959,
+      0.47733861207962036
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_11": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -5.981354713439941,
+      183.3696746826172,
+      14.487744331359863
+    ],
+    "size": [
+      0.3011039197444916,
+      0.46616965532302856,
+      0.18006955087184906
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_12": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -7.452142238616943,
+      185.3912353515625,
+      14.841619491577148
+    ],
+    "size": [
+      0.7201807498931885,
+      1.0560438632965088,
+      0.4306906461715698
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_13": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -5.622877597808838,
+      182.2678985595703,
+      14.607213020324707
+    ],
+    "size": [
+      0.849158525466919,
+      1.1962612867355347,
+      0.7307260036468506
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_14": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -4.811166286468506,
+      186.92784118652344,
+      13.895975112915039
+    ],
+    "size": [
+      0.9297614693641663,
+      1.7123467922210693,
+      0.667147696018219
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_15": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -9.511613845825195,
+      188.0429229736328,
+      15.207906723022461
+    ],
+    "size": [
+      0.7844155430793762,
+      1.3997466564178467,
+      0.7642738223075867
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_16": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -7.5898213386535645,
+      193.09556579589844,
+      14.162158966064453
+    ],
+    "size": [
+      1.1295446157455444,
+      1.6871418952941895,
+      0.6755030751228333
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_17": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -11.050959587097168,
+      187.78553771972656,
+      15.254685401916504
+    ],
+    "size": [
+      0.5108736753463745,
+      0.931891679763794,
+      0.43962183594703674
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_18": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -12.002519607543945,
+      192.99078369140625,
+      15.566487312316895
+    ],
+    "size": [
+      1.617568016052246,
+      2.4697189331054688,
+      1.3919650316238403
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_19": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -11.333598136901855,
+      194.39857482910156,
+      15.331910133361816
+    ],
+    "size": [
+      0.43074414134025574,
+      0.7622716426849365,
+      0.2575984597206116
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_20": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -8.315704345703125,
+      189.58383178710938,
+      14.911161422729492
+    ],
+    "size": [
+      1.1164307594299316,
+      1.3834726810455322,
+      0.8991590142250061
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_21": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -9.724895477294922,
+      191.3301544189453,
+      15.032785415649414
+    ],
+    "size": [
+      0.7995740175247192,
+      0.8986971974372864,
+      0.4781702756881714
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_22": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -8.70770263671875,
+      193.9985809326172,
+      14.492208480834961
+    ],
+    "size": [
+      0.4614030420780182,
+      0.5092097520828247,
+      0.331078439950943
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_23": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -10.980864524841309,
+      187.1687774658203,
+      15.16236686706543
+    ],
+    "size": [
+      0.5661853551864624,
+      0.7892144918441772,
+      0.33859655261039734
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_24": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -6.584760665893555,
+      167.59503173828125,
+      13.696205139160156
+    ],
+    "size": [
+      0.8561582565307617,
+      1.2290350198745728,
+      0.7367494702339172
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_25": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -4.577963352203369,
+      163.11053466796875,
+      13.367573738098145
+    ],
+    "size": [
+      0.8838886022567749,
+      1.4147365093231201,
+      0.861192524433136
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_26": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -5.034387588500977,
+      164.89785766601562,
+      13.447888374328613
+    ],
+    "size": [
+      1.2267546653747559,
+      2.0181920528411865,
+      0.9880122542381287
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_27": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -9.352375984191895,
+      164.17547607421875,
+      17.121904373168945
+    ],
+    "size": [
+      1.5578484535217285,
+      1.9686167240142822,
+      1.2546708583831787
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_28": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.309642314910889,
+      163.8406524658203,
+      13.456378936767578
+    ],
+    "size": [
+      0.8011649250984192,
+      1.1720343828201294,
+      0.7805931568145752
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_29": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -5.596925735473633,
+      166.6859893798828,
+      13.460143089294434
+    ],
+    "size": [
+      1.1318471431732178,
+      1.8979816436767578,
+      0.6768800020217896
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_30": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -10.332555770874023,
+      167.580078125,
+      14.986320495605469
+    ],
+    "size": [
+      1.6556529998779297,
+      1.874106526374817,
+      1.6131399869918823
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_31": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -6.036494731903076,
+      164.86756896972656,
+      13.478254318237305
+    ],
+    "size": [
+      0.8256547451019287,
+      1.4469122886657715,
+      0.5924462080001831
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_32": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -7.1832380294799805,
+      162.3466033935547,
+      13.706011772155762
+    ],
+    "size": [
+      1.166207194328308,
+      1.3916277885437012,
+      1.0035555362701416
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_33": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -8.964656829833984,
+      169.4879608154297,
+      14.071854591369629
+    ],
+    "size": [
+      0.5214170813560486,
+      0.7527919411659241,
+      0.31182369589805603
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_34": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -6.476899147033691,
+      169.219482421875,
+      13.791275024414062
+    ],
+    "size": [
+      0.8858401775360107,
+      1.0904524326324463,
+      0.762291669845581
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_35": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -5.485607624053955,
+      165.81227111816406,
+      13.432106018066406
+    ],
+    "size": [
+      0.4464742839336395,
+      0.5263425707817078,
+      0.32036635279655457
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_36": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.708446502685547,
+      152.78565979003906,
+      13.27021598815918
+    ],
+    "size": [
+      0.32758599519729614,
+      0.5201223492622375,
+      0.3191744089126587
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_37": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -5.19515323638916,
+      155.38121032714844,
+      13.518553733825684
+    ],
+    "size": [
+      0.40134963393211365,
+      0.645417332649231,
+      0.32324182987213135
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_38": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -3.387207269668579,
+      150.55471801757812,
+      12.760490417480469
+    ],
+    "size": [
+      0.2705153524875641,
+      0.41760319471359253,
+      0.1941075176000595
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_39": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -5.092771053314209,
+      153.48744201660156,
+      13.218609809875488
+    ],
+    "size": [
+      0.4755181074142456,
+      0.6458007097244263,
+      0.38297614455223083
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_40": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -3.069101095199585,
+      151.6624755859375,
+      12.826016426086426
+    ],
+    "size": [
+      0.6708580255508423,
+      0.7579119205474854,
+      0.5772931575775146
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_41": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -4.3681416511535645,
+      149.83380126953125,
+      12.907465934753418
+    ],
+    "size": [
+      0.5844583511352539,
+      1.1049540042877197,
+      0.569450855255127
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_42": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -3.633601188659668,
+      148.8323974609375,
+      12.76527214050293
+    ],
+    "size": [
+      0.8074634671211243,
+      1.1703872680664062,
+      0.6948462128639221
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_43": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -3.0958573818206787,
+      149.97079467773438,
+      12.731203079223633
+    ],
+    "size": [
+      0.5664342641830444,
+      0.8647516965866089,
+      0.4561988115310669
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_44": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -2.8027126789093018,
+      148.34423828125,
+      12.526835441589355
+    ],
+    "size": [
+      0.6359223127365112,
+      1.1851816177368164,
+      0.4563042223453522
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_45": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -3.3384244441986084,
+      153.73052978515625,
+      12.967865943908691
+    ],
+    "size": [
+      0.24512697756290436,
+      0.3362438678741455,
+      0.2388327419757843
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_46": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -8.206134796142578,
+      149.8865203857422,
+      14.35169792175293
+    ],
+    "size": [
+      0.7785462737083435,
+      0.9800234436988831,
+      0.6699621081352234
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_47": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.629949569702148,
+      150.00048828125,
+      13.120003700256348
+    ],
+    "size": [
+      0.6340157389640808,
+      1.208818793296814,
+      0.6177358627319336
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_48": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.686026573181152,
+      149.7298126220703,
+      13.289268493652344
+    ],
+    "size": [
+      0.6058521270751953,
+      0.8881696462631226,
+      0.5902953743934631
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_49": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -9.999137878417969,
+      177.77232360839844,
+      15.673380851745605
+    ],
+    "size": [
+      0.2700130343437195,
+      0.31584903597831726,
+      0.19374707341194153
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_50": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -12.42474365234375,
+      182.92005920410156,
+      18.528411865234375
+    ],
+    "size": [
+      1.236031174659729,
+      2.4009153842926025,
+      1.204292893409729
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_51": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -8.521167755126953,
+      177.35382080078125,
+      14.654038429260254
+    ],
+    "size": [
+      0.569322407245636,
+      0.703934907913208,
+      0.5547036528587341
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_52": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -8.678903579711914,
+      176.83547973632812,
+      14.588396072387695
+    ],
+    "size": [
+      0.4987850785255432,
+      0.7446330189704895,
+      0.35790181159973145
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_53": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -7.554901599884033,
+      176.21240234375,
+      14.439804077148438
+    ],
+    "size": [
+      0.47324880957603455,
+      0.5739988088607788,
+      0.40724459290504456
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_54": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.943399906158447,
+      177.89712524414062,
+      15.40876293182373
+    ],
+    "size": [
+      0.5815032720565796,
+      1.0080413818359375,
+      0.5665717124938965
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_55": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -7.591922283172607,
+      178.6829071044922,
+      14.585916519165039
+    ],
+    "size": [
+      0.32472431659698486,
+      0.41361162066459656,
+      0.26152876019477844
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Chip_56": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -7.817537784576416,
+      177.6110076904297,
+      14.575508117675781
+    ],
+    "size": [
+      0.5949642062187195,
+      0.8114911913871765,
+      0.47917646169662476
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_00_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -10.038891792297363,
+      180.55076599121094,
+      15.857580184936523
+    ],
+    "size": [
+      0.25698181986808777,
+      0.5175434350967407,
+      0.18778736889362335
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_02_1": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -10.588690757751465,
+      183.27723693847656,
+      15.485262870788574
+    ],
+    "size": [
+      0.23757843673229218,
+      0.47846636176109314,
+      0.17360849678516388
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_03_0": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -4.336380958557129,
+      185.82376098632812,
+      13.832234382629395
+    ],
+    "size": [
+      0.3526744842529297,
+      0.6626209616661072,
+      0.21302960813045502
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_03_1": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -5.941025733947754,
+      186.29022216796875,
+      14.333398818969727
+    ],
+    "size": [
+      0.13875974714756012,
+      0.2660020589828491,
+      0.07467500120401382
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_03_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -5.578466415405273,
+      187.2214813232422,
+      14.1345853805542
+    ],
+    "size": [
+      0.3065357506275177,
+      0.5759334564208984,
+      0.18515996634960175
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_04_1": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -11.832440376281738,
+      187.76834106445312,
+      15.309308052062988
+    ],
+    "size": [
+      0.3177838921546936,
+      0.5853771567344666,
+      0.14253351092338562
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_04_2": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -10.230924606323242,
+      187.83712768554688,
+      15.148025512695312
+    ],
+    "size": [
+      0.2559739053249359,
+      0.48708662390708923,
+      0.16520483791828156
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_05_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -7.183601379394531,
+      182.38026428222656,
+      14.833014488220215
+    ],
+    "size": [
+      0.3707045912742615,
+      0.7106395959854126,
+      0.1994985044002533
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_05_1": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -7.9522881507873535,
+      181.29525756835938,
+      14.838367462158203
+    ],
+    "size": [
+      0.15826533734798431,
+      0.31873536109924316,
+      0.11565111577510834
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_05_2": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -8.184708595275879,
+      181.975341796875,
+      14.933856964111328
+    ],
+    "size": [
+      0.2820119261741638,
+      0.5366337299346924,
+      0.18200969696044922
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_06_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -7.403519630432129,
+      184.09292602539062,
+      14.984908103942871
+    ],
+    "size": [
+      0.1852196305990219,
+      0.3550654947757721,
+      0.09967785328626633
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_06_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -9.03515338897705,
+      184.78570556640625,
+      15.023137092590332
+    ],
+    "size": [
+      0.3786624073982239,
+      0.7114482522010803,
+      0.22872737050056458
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_07_0": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -3.7845959663391113,
+      187.8211669921875,
+      13.48866081237793
+    ],
+    "size": [
+      0.3973536789417267,
+      0.7561149001121521,
+      0.25645095109939575
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_07_1": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -3.586345672607422,
+      188.1687774658203,
+      13.383936882019043
+    ],
+    "size": [
+      0.2564719319343567,
+      0.48803427815437317,
+      0.16552624106407166
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_07_2": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -5.896546363830566,
+      186.8204803466797,
+      14.262287139892578
+    ],
+    "size": [
+      0.26899778842926025,
+      0.4955103099346161,
+      0.12065181881189346
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_08_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -8.14336109161377,
+      191.5456085205078,
+      14.530804634094238
+    ],
+    "size": [
+      0.3197900950908661,
+      0.6130366921424866,
+      0.1720983386039734
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_08_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -8.767354965209961,
+      192.9337158203125,
+      14.646812438964844
+    ],
+    "size": [
+      0.2995377779006958,
+      0.562785267829895,
+      0.180932879447937
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_09_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -10.844415664672852,
+      192.19635009765625,
+      15.407111167907715
+    ],
+    "size": [
+      0.2658231854438782,
+      0.5353493690490723,
+      0.19424813985824585
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_09_1": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -10.885586738586426,
+      194.4968719482422,
+      15.226663589477539
+    ],
+    "size": [
+      0.3266250193119049,
+      0.6215268969535828,
+      0.2108028531074524
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_10_0": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -8.429001808166504,
+      190.43515014648438,
+      14.743769645690918
+    ],
+    "size": [
+      0.30453190207481384,
+      0.5609662532806396,
+      0.13658970594406128
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_11_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -9.933176040649414,
+      192.8829345703125,
+      15.09655475616455
+    ],
+    "size": [
+      0.24393782019615173,
+      0.4912737309932709,
+      0.1782555729150772
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_11_1": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -9.04521369934082,
+      193.15243530273438,
+      14.733967781066895
+    ],
+    "size": [
+      0.32892608642578125,
+      0.6180015206336975,
+      0.19868463277816772
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_11_2": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -9.412151336669922,
+      192.6072540283203,
+      14.936147689819336
+    ],
+    "size": [
+      0.3359886705875397,
+      0.6393447518348694,
+      0.21684612333774567
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_12_1": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -8.070836067199707,
+      167.6464385986328,
+      13.862015724182129
+    ],
+    "size": [
+      0.2650178074836731,
+      0.5080384612083435,
+      0.14262208342552185
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_12_2": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -6.916538715362549,
+      168.4385986328125,
+      13.739206314086914
+    ],
+    "size": [
+      0.2535611391067505,
+      0.48249542713165283,
+      0.16364765167236328
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_13_0": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -5.020339012145996,
+      166.02210998535156,
+      13.425765037536621
+    ],
+    "size": [
+      0.3264520764350891,
+      0.6133531928062439,
+      0.19719022512435913
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_13_2": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -5.266454219818115,
+      165.81436157226562,
+      13.45286750793457
+    ],
+    "size": [
+      0.3458116054534912,
+      0.6964404582977295,
+      0.25269901752471924
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_14_2": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -3.8510377407073975,
+      165.2369842529297,
+      13.30652141571045
+    ],
+    "size": [
+      0.3492423892021179,
+      0.7033499479293823,
+      0.25520607829093933
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_16_0": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -6.594249248504639,
+      163.43673706054688,
+      13.553102493286133
+    ],
+    "size": [
+      0.32819581031799316,
+      0.6166293621063232,
+      0.19824351370334625
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_16_1": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -8.129100799560547,
+      161.292236328125,
+      14.474661827087402
+    ],
+    "size": [
+      0.3482546806335449,
+      0.6676033735275269,
+      0.18741686642169952
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_17_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.026134014129639,
+      170.5136260986328,
+      13.74435806274414
+    ],
+    "size": [
+      0.3154962658882141,
+      0.6353874802589417,
+      0.23054634034633636
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_17_1": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -7.359034061431885,
+      168.8828582763672,
+      13.802718162536621
+    ],
+    "size": [
+      0.27011531591415405,
+      0.497568815946579,
+      0.12115304172039032
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_17_2": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -8.084739685058594,
+      169.27444458007812,
+      13.949981689453125
+    ],
+    "size": [
+      0.24691873788833618,
+      0.4548393487930298,
+      0.11074884235858917
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_18_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -6.4939141273498535,
+      153.35540771484375,
+      13.396720886230469
+    ],
+    "size": [
+      0.1496843695640564,
+      0.28694450855255127,
+      0.08055419474840164
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_18_1": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -5.743824481964111,
+      153.75555419921875,
+      13.320990562438965
+    ],
+    "size": [
+      0.17591984570026398,
+      0.33475369215011597,
+      0.11353817582130432
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_18_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -7.087582588195801,
+      152.21876525878906,
+      13.449505805969238
+    ],
+    "size": [
+      0.3140355050563812,
+      0.5900242924690247,
+      0.18969009816646576
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_19_0": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -1.982163667678833,
+      149.0460968017578,
+      12.488666534423828
+    ],
+    "size": [
+      0.3838382661342621,
+      0.7070534825325012,
+      0.17216047644615173
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_19_1": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -3.4750823974609375,
+      150.1654052734375,
+      12.765698432922363
+    ],
+    "size": [
+      0.32064875960350037,
+      0.5906545519828796,
+      0.14381849765777588
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_19_2": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -4.514816761016846,
+      151.27261352539062,
+      12.991941452026367
+    ],
+    "size": [
+      0.23674587905406952,
+      0.4538411498069763,
+      0.1274072378873825
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_20_0": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -3.6650924682617188,
+      152.3241729736328,
+      12.912487983703613
+    ],
+    "size": [
+      0.21028542518615723,
+      0.38735854625701904,
+      0.09431794285774231
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_20_1": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -2.6552422046661377,
+      151.30453491210938,
+      12.725648880004883
+    ],
+    "size": [
+      0.23605336248874664,
+      0.4491802453994751,
+      0.15234816074371338
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_20_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -1.9300693273544312,
+      151.7225341796875,
+      12.638433456420898
+    ],
+    "size": [
+      0.301742821931839,
+      0.5669282078742981,
+      0.18226483464241028
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_21_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -4.788621425628662,
+      148.92291259765625,
+      14.081677436828613
+    ],
+    "size": [
+      0.2602444291114807,
+      0.4988878667354584,
+      0.14005324244499207
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_21_2": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -2.269303798675537,
+      148.2541046142578,
+      12.494830131530762
+    ],
+    "size": [
+      0.2502516806125641,
+      0.4701843559741974,
+      0.15116211771965027
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_22_0": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -1.5270659923553467,
+      148.9688262939453,
+      12.437529563903809
+    ],
+    "size": [
+      0.20822280645370483,
+      0.39622217416763306,
+      0.13438640534877777
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_22_1": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -2.697582483291626,
+      149.10093688964844,
+      12.609086990356445
+    ],
+    "size": [
+      0.28115808963775635,
+      0.5662328004837036,
+      0.20545397698879242
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_22_2": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -2.0797080993652344,
+      149.10948181152344,
+      12.534281730651855
+    ],
+    "size": [
+      0.3634180426597595,
+      0.7318985462188721,
+      0.26556479930877686
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_23_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.978281497955322,
+      148.77159118652344,
+      13.244548797607422
+    ],
+    "size": [
+      0.28523287177085876,
+      0.5744391083717346,
+      0.20843160152435303
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_23_1": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -7.095012664794922,
+      149.63230895996094,
+      13.298528671264648
+    ],
+    "size": [
+      0.20932233333587646,
+      0.40127032995224,
+      0.11264897882938385
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_24_1": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -6.3123650550842285,
+      150.2456817626953,
+      13.214943885803223
+    ],
+    "size": [
+      0.355517715215683,
+      0.6815264821052551,
+      0.19132554531097412
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_24_2": {
+    "mesh": "Z02C_Chip_01",
+    "triangles": 56,
+    "center": [
+      -5.053641319274902,
+      149.23155212402344,
+      12.981961250305176
+    ],
+    "size": [
+      0.354586660861969,
+      0.6747344732284546,
+      0.22884921729564667
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_25_1": {
+    "mesh": "Z02C_Chip_02",
+    "triangles": 56,
+    "center": [
+      -13.267918586730957,
+      182.59283447265625,
+      18.687244415283203
+    ],
+    "size": [
+      0.15879446268081665,
+      0.2925090789794922,
+      0.07122304290533066
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_27_0": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -7.792079925537109,
+      176.78726196289062,
+      14.48607063293457
+    ],
+    "size": [
+      0.2301722913980484,
+      0.46355095505714417,
+      0.16819652915000916
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_28_0": {
+    "mesh": "Z02C_Chip_03",
+    "triangles": 56,
+    "center": [
+      -9.028395652770996,
+      178.80853271484375,
+      14.86750602722168
+    ],
+    "size": [
+      0.18329031765460968,
+      0.3513670563697815,
+      0.0986395925283432
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_28_1": {
+    "mesh": "Z02C_Chip_00",
+    "triangles": 56,
+    "center": [
+      -9.462294578552246,
+      178.04400634765625,
+      15.252618789672852
+    ],
+    "size": [
+      0.1630842387676239,
+      0.30641016364097595,
+      0.09850945323705673
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_Flake_28_2": {
+    "mesh": "Z02C_Chip_04",
+    "triangles": 56,
+    "center": [
+      -6.922433376312256,
+      178.99557495117188,
+      14.545150756835938
+    ],
+    "size": [
+      0.16478094458580017,
+      0.3318573236465454,
+      0.12041234225034714
+    ],
+    "collection": "Z02C_Scree"
+  },
+  "Z02C_SNOW_01": {
+    "mesh": "Z02C_SNOW_01",
+    "triangles": 1584,
+    "center": [
+      -26.24723243713379,
+      190.75331115722656,
+      41.22041702270508
+    ],
+    "size": [
+      3.281505584716797,
+      5.181396484375,
+      1.99725341796875
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02C_SNOW_04": {
+    "mesh": "Z02C_SNOW_04",
+    "triangles": 1584,
+    "center": [
+      -15.445159912109375,
+      192.32852172851562,
+      20.319923400878906
+    ],
+    "size": [
+      3.441497802734375,
+      2.9698944091796875,
+      1.9242610931396484
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02C_SNOW_06": {
+    "mesh": "Z02C_SNOW_06",
+    "triangles": 1584,
+    "center": [
+      -14.392738342285156,
+      168.83953857421875,
+      19.60319709777832
+    ],
+    "size": [
+      3.4329233169555664,
+      3.9478912353515625,
+      1.3414859771728516
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  },
+  "Z02C_SNOW_09": {
+    "mesh": "Z02C_SNOW_09",
+    "triangles": 1584,
+    "center": [
+      -16.96841049194336,
+      198.85455322265625,
+      22.466876983642578
+    ],
+    "size": [
+      3.306896209716797,
+      3.58197021484375,
+      1.460723876953125
+    ],
+    "collection": "Z02B_SNOW_TEST"
+  }
+}

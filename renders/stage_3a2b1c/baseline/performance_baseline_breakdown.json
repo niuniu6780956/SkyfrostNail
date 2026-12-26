@@ -1,0 +1,373 @@
+{
+  "stage": "3A.2B.1B-B1B.0",
+  "generated_utc": "2026-12-24T08:46:38Z",
+  "baseline_blend": "dragonspine_canyon_expansion_v3a2b1a.blend",
+  "baseline_blend_sha256": "12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a",
+  "verified_active_objects": 222,
+  "verified_active_verts": 726496,
+  "verified_active_triangles": 1452298,
+  "hard_cap_triangles": 1500000,
+  "remaining_headroom_triangles": 47702,
+  "budget_utilization_pct": 96.82,
+  "by_collection": {
+    "PRIMARY_MOUNTAIN_MASSES": {
+      "object_count": 31,
+      "triangles": 212680,
+      "verts": 106366
+    },
+    "PRIMARY_FAULT_WALLS": {
+      "object_count": 23,
+      "triangles": 158286,
+      "verts": 78999
+    },
+    "TALUS_TRANSITIONS": {
+      "object_count": 17,
+      "triangles": 91772,
+      "verts": 45922
+    },
+    "CANYON_GEOLOGY_CORE": {
+      "object_count": 6,
+      "triangles": 84520,
+      "verts": 42272
+    },
+    "R1_GEOLOGY_CORE": {
+      "object_count": 1,
+      "triangles": 73462,
+      "verts": 36733
+    },
+    "Z01_GEOLOGY_CORE": {
+      "object_count": 1,
+      "triangles": 69748,
+      "verts": 34876
+    },
+    "SECONDARY_ROCK_LAYERS": {
+      "object_count": 12,
+      "triangles": 63900,
+      "verts": 31941
+    },
+    "GEOLOGY_CONNECTIONS": {
+      "object_count": 11,
+      "triangles": 62336,
+      "verts": 31161
+    },
+    "Z01_PRIMARY_STRATA": {
+      "object_count": 9,
+      "triangles": 61750,
+      "verts": 30847
+    },
+    "Z01_TALUS_TRANSITION": {
+      "object_count": 11,
+      "triangles": 59376,
+      "verts": 29701
+    },
+    "Z02A_GEOLOGY_CORE": {
+      "object_count": 1,
+      "triangles": 51908,
+      "verts": 25956
+    },
+    "TERRAIN_PATH": {
+      "object_count": 1,
+      "triangles": 51034,
+      "verts": 25840
+    },
+    "Z01_SECONDARY_FRACTURES": {
+      "object_count": 9,
+      "triangles": 49692,
+      "verts": 24840
+    },
+    "Z02A_PRIMARY_STRATA": {
+      "object_count": 7,
+      "triangles": 48438,
+      "verts": 24201
+    },
+    "R1_PRIMARY_STRATA": {
+      "object_count": 7,
+      "triangles": 46528,
+      "verts": 23248
+    },
+    "R1_SECONDARY_FRACTURES": {
+      "object_count": 8,
+      "triangles": 44992,
+      "verts": 22492
+    },
+    "R1_TALUS_TRANSITION": {
+      "object_count": 8,
+      "triangles": 43188,
+      "verts": 21613
+    },
+    "Z02A_SECONDARY_FRACTURES": {
+      "object_count": 7,
+      "triangles": 38792,
+      "verts": 19391
+    },
+    "BACKGROUND_EXTENSION": {
+      "object_count": 3,
+      "triangles": 36420,
+      "verts": 18216
+    },
+    "Z02A_TALUS_TRANSITION": {
+      "object_count": 6,
+      "triangles": 32388,
+      "verts": 16203
+    },
+    "Z01_CONNECTION_GEOMETRY": {
+      "object_count": 11,
+      "triangles": 24068,
+      "verts": 12056
+    },
+    "Z02A_CONNECTION_GEOMETRY": {
+      "object_count": 8,
+      "triangles": 16032,
+      "verts": 8032
+    },
+    "R1_CONNECTION_GEOMETRY": {
+      "object_count": 7,
+      "triangles": 13124,
+      "verts": 6576
+    },
+    "Z02A_SNOW_TEST": {
+      "object_count": 5,
+      "triangles": 5736,
+      "verts": 2876
+    },
+    "SNOW_TEST": {
+      "object_count": 2,
+      "triangles": 5376,
+      "verts": 2692
+    },
+    "Z01_SNOW_TEST": {
+      "object_count": 3,
+      "triangles": 3272,
+      "verts": 1642
+    },
+    "R1_SNOW_TEST": {
+      "object_count": 1,
+      "triangles": 3072,
+      "verts": 1538
+    },
+    "SCALE_REFERENCES": {
+      "object_count": 5,
+      "triangles": 336,
+      "verts": 218
+    },
+    "R1_SCALE_REFERENCE": {
+      "object_count": 1,
+      "triangles": 72,
+      "verts": 48
+    }
+  },
+  "b1b0_far_lod1_23_targets_current_tris": 153002,
+  "z02b_12_superseded_rocks_current_tris": 75766,
+  "top_30_heaviest_objects": [
+    {
+      "object": "R1_GEO_Core_ExitEast_Sculpted",
+      "collection": "R1_GEOLOGY_CORE",
+      "mesh": "R1_GEO_Core_ExitEast_Sculpted",
+      "triangles": 73462,
+      "verts": 36733
+    },
+    {
+      "object": "Z01_GEO_Core_EastMid_Sculpted",
+      "collection": "Z01_GEOLOGY_CORE",
+      "mesh": "Z01_GEO_Core_EastMid_Sculpted",
+      "triangles": 69748,
+      "verts": 34876
+    },
+    {
+      "object": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "collection": "Z02A_GEOLOGY_CORE",
+      "mesh": "Z02A_GEO_Core_WestNorth_Sculpted",
+      "triangles": 51908,
+      "verts": 25956
+    },
+    {
+      "object": "TERRAIN_Canyon_Road_And_Basin",
+      "collection": "TERRAIN_PATH",
+      "mesh": "TERRAIN_Canyon_Road_And_Basin",
+      "triangles": 51034,
+      "verts": 25840
+    },
+    {
+      "object": "GEO_Core_05_Back_West_PeakRange",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_05_Back_West_PeakRange",
+      "triangles": 15356,
+      "verts": 7680
+    },
+    {
+      "object": "GEO_Core_06_Back_East_PeakRange",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_06_Back_East_PeakRange",
+      "triangles": 15356,
+      "verts": 7680
+    },
+    {
+      "object": "GEO_Core_03_Left_MG_Bastion",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_03_Left_MG_Bastion",
+      "triangles": 14844,
+      "verts": 7424
+    },
+    {
+      "object": "GEO_Core_04_Right_MG_FaultSpur",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_04_Right_MG_FaultSpur",
+      "triangles": 14844,
+      "verts": 7424
+    },
+    {
+      "object": "GEO_Ext_08_Outer_West_Slopes",
+      "collection": "BACKGROUND_EXTENSION",
+      "mesh": "GEO_Ext_08_Outer_West_Slopes",
+      "triangles": 12668,
+      "verts": 6336
+    },
+    {
+      "object": "GEO_Ext_09_Outer_East_Slopes",
+      "collection": "BACKGROUND_EXTENSION",
+      "mesh": "GEO_Ext_09_Outer_East_Slopes",
+      "triangles": 12668,
+      "verts": 6336
+    },
+    {
+      "object": "GEO_Core_01_Left_FG_Massif",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_01_Left_FG_Massif",
+      "triangles": 12060,
+      "verts": 6032
+    },
+    {
+      "object": "GEO_Core_02_Right_FG_Flank",
+      "collection": "CANYON_GEOLOGY_CORE",
+      "mesh": "GEO_Core_02_Right_FG_Flank",
+      "triangles": 12060,
+      "verts": 6032
+    },
+    {
+      "object": "GEO_Ext_07_Far_Saddle_Horizon",
+      "collection": "BACKGROUND_EXTENSION",
+      "mesh": "GEO_Ext_07_Far_Saddle_Horizon",
+      "triangles": 11084,
+      "verts": 5544
+    },
+    {
+      "object": "PM_L01_FG_Crest1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L02_FG_Crest2_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L05_MG_Bastion1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L06_MG_Bastion2_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L08_MG_WestSpur1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L11_BG_Arete1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L13_BG_WestSummit1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_L14_BG_WestSummit2_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R01_FG_Crest1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R02_FG_Crest2_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R05_MG_Bastion1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R08_MG_EastSpur1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R11_BG_Arete1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R13_BG_EastSummit1_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "PM_R14_BG_EastSummit2_D01",
+      "collection": "PRIMARY_MOUNTAIN_MASSES",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "R1_PRIM_05_UpperBastion_D01",
+      "collection": "R1_PRIMARY_STRATA",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    },
+    {
+      "object": "Z01_PRIM_01_MainBastionSummit_D01",
+      "collection": "Z01_PRIMARY_STRATA",
+      "mesh": "ROCK_D01_StratifiedRidgeMass",
+      "triangles": 7908,
+      "verts": 3954
+    }
+  ]
+}
