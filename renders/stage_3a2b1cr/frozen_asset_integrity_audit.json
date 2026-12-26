@@ -29,5 +29,5 @@
   "git_lfs_rule_active": true,
   "missing_dependency_count": 0,
   "overall_frozen_integrity": true,
-  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)"
+  "audit_source": "verify_stage_3a2b1b.py (legacy field names)"
 }

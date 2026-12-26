@@ -296,5 +296,5 @@
       "intruded": false
     }
   ],
-  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)"
+  "audit_source": "verify_stage_3a2b1b.py (legacy field names)"
 }

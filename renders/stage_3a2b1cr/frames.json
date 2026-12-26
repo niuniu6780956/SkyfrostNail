@@ -1,0 +1,82 @@
+{
+  "engine": "Cycles CPU 6 spp / AgX / OIDN",
+  "size": [
+    1920,
+    1080
+  ],
+  "sha256": "009d6c747be962fa0fd14af283b1a445fcd836ab285773e19bba7184eb22b999",
+  "frames": {
+    "01": [
+      "Link_01",
+      "4f5570ece00f8d24d24709ad046791afdd88013bfc17814bd8588eec70f105f1"
+    ],
+    "02": [
+      "Link_01",
+      "4406eae8b0df85ed00382c624ed1d73ceaa67ca064c0b2e5a8ecad487e9581e2"
+    ],
+    "03": [
+      "Link_03",
+      "435c2f43d6ab91b229e44f919d841da875a5e1c3bc1b0431736efc8c406fa553"
+    ],
+    "04": [
+      "Link_04",
+      "128614ae76e0955bdf59b2b832c3b87181295484cc71cea65446d02f9f803c47"
+    ],
+    "05": [
+      "Link_05",
+      "638c20038a3ccee685109554ab5c06491273cf3d7b51db7c6043146aae4396fc"
+    ],
+    "06": [
+      "Link_06",
+      "a811d04adce8f9f93b5073bd4db218878187a00c0a2b82614a2dd4f444350525"
+    ],
+    "07": [
+      "Link_07",
+      "ea45b401281be60d46d47ba7c20e582a549db47b60e08636d731397aa242f0d7"
+    ],
+    "08": [
+      "Link_08",
+      "f3184ddb9fcd23d32c4233b67956ce8161a7b73c5e664791a781ee25e4d11b92"
+    ],
+    "09": [
+      "Link_09",
+      "6902eaa2cbf955293dfa80d95430d4997735b293d2367d07989dae601715d5d0"
+    ],
+    "10": [
+      "Link_10",
+      "61d33e9fe3bf4918f6270a34438fd4c033c48f95a7a77c239e2a0831f4487d84"
+    ],
+    "11": [
+      "Link_11",
+      "0c89280e82a93c38c616c15f9c0f982b7c5cde61e83f4512b5d057aef8b5ea4b"
+    ],
+    "12": [
+      "Link_12",
+      "3ef12fdf62f3dde11c5df4b3863e65acb8223bd68b7e6e5ce389e7258ac1424a"
+    ],
+    "13": [
+      "Link_13",
+      "ed70edbe23583374ef1c4c5be08644609f5911a131f1a0e69f475bd7a8bf8104"
+    ],
+    "14": [
+      "Link_14",
+      "aefcc3441aff71aaf547e4c7c2fe043a54d655f35c9e44f063ddfe4a11b28f89"
+    ],
+    "15": [
+      "Link_15",
+      "2450bbbf773248e4690c5a148d5aa6e57e3814d5611e778e991057f3e979d329"
+    ],
+    "current": [
+      "Z02B_CAM_13_Transition",
+      "1f7a0028d3fd3463e360f5c92d9a6f5f68ec8dac69c878ef3c6f06a92c645cd0"
+    ],
+    "toe": [
+      "Z02B_CAM_12_MountainFoot",
+      "393e3384c1ed542c359ebd39447c92789765a0e765dd212a291f5dde50a6ccbb"
+    ],
+    "rim": [
+      "Z02B_CAM_16_SnowClose_R",
+      "5cc2136e03a0e4766094a7e0ac0c77accfec92c39825cc2cf3c3b9e7faa88735"
+    ]
+  }
+}
