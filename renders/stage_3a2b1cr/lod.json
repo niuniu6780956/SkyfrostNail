@@ -1,0 +1,248 @@
+{
+  "FW_L18_ExitGateInner_D02": [
+    "ROCK_D02_LOD1_Far",
+    2170,
+    "CR_ROCK_D02_LOD1_Far",
+    824
+  ],
+  "FW_R17_BG_BridgeWall_A01": [
+    "ROCK_A01_LOD1_Far",
+    1704,
+    "CR_ROCK_A01_LOD1_Far",
+    646
+  ],
+  "FW_R18_ExitGateInner_D02": [
+    "ROCK_D02_LOD1_Far",
+    2170,
+    "CR_ROCK_D02_LOD1_Far",
+    824
+  ],
+  "PM_L08_MG_WestSpur1_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_L09_MG_WestSpur2_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_L10_MG_NWSpur_A01": [
+    "ROCK_A01_LOD1_Far",
+    1704,
+    "CR_ROCK_A01_LOD1_Far",
+    646
+  ],
+  "PM_L12_BG_InnerSpire_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_L13_BG_WestSummit1_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_L14_BG_WestSummit2_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_L15_BG_NorthArete_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_L16_BG_WestArm_A01": [
+    "ROCK_A01_LOD1_Far",
+    1704,
+    "CR_ROCK_A01_LOD1_Far",
+    646
+  ],
+  "PM_L17_BG_SaddleSpur_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_R04_FG_SpurLink2_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_R08_MG_EastSpur1_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_R09_MG_EastSpur2_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_R10_MG_NESpur_A01": [
+    "ROCK_A01_LOD1_Far",
+    1704,
+    "CR_ROCK_A01_LOD1_Far",
+    646
+  ],
+  "PM_R11_BG_Arete1_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_R12_BG_InnerSpire_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_R13_BG_EastSummit1_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_R14_BG_EastSummit2_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "CR_ROCK_D01_LOD1_Far",
+    828
+  ],
+  "PM_R15_BG_NorthArete_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "PM_R16_BG_EastArm_A01": [
+    "ROCK_A01_LOD1_Far",
+    1704,
+    "CR_ROCK_A01_LOD1_Far",
+    646
+  ],
+  "PM_R17_BG_SaddleSpur_A03": [
+    "ROCK_A03_LOD1_Far",
+    1738,
+    "CR_ROCK_A03_LOD1_Far",
+    660
+  ],
+  "Z02B_PRIM_01_NorthLinkBastion_D01": [
+    "ROCK_D01_StratifiedRidgeMass",
+    7908,
+    "ROCK_D01_LOD1_Far",
+    2180
+  ],
+  "Z02B_PRIM_02_SouthSpurCrown_D01": [
+    "ROCK_D01_StratifiedRidgeMass",
+    7908,
+    "ROCK_D01_LOD1_Far",
+    2180
+  ],
+  "Z02B_PRIM_03_CentralBendWall_A01": [
+    "ROCK_A01_TiltedFaultWall",
+    5680,
+    "CR_ROCK_A01_TiltedFaultWall",
+    1874
+  ],
+  "Z02B_PRIM_04_MidEscarpProw_D02": [
+    "ROCK_D02_FracturedCliffEscarpment",
+    7632,
+    "CR_ROCK_D02_FracturedCliffEscarpment",
+    2518
+  ],
+  "Z02B_PRIM_05_NorthTransCliff_D02": [
+    "ROCK_D02_FracturedCliffEscarpment",
+    7632,
+    "CR_ROCK_D02_FracturedCliffEscarpment",
+    2518
+  ],
+  "Z02B_PRIM_06_SouthFaultWall_A01": [
+    "ROCK_A01_TiltedFaultWall",
+    5680,
+    "CR_ROCK_A01_TiltedFaultWall",
+    1874
+  ],
+  "Z02B_SEC_01_SouthTerrace_A02": [
+    "ROCK_A02_SteppedTerrace",
+    6200,
+    "CR_ROCK_A02_SteppedTerrace",
+    1984
+  ],
+  "Z02B_SEC_02_MidBendBench_A02": [
+    "ROCK_A02_SteppedTerrace",
+    6200,
+    "CR_ROCK_A02_SteppedTerrace",
+    1984
+  ],
+  "Z02B_SEC_03_NorthTransLedge_A02": [
+    "ROCK_A02_SteppedTerrace",
+    6200,
+    "CR_ROCK_A02_SteppedTerrace",
+    1984
+  ],
+  "Z02B_SEC_04_MidCouloirRib_A05": [
+    "ROCK_A05_ErodedPillar",
+    4700,
+    "CR_ROCK_A05_ErodedPillar",
+    1504
+  ],
+  "Z02B_SEC_05_NorthTransRib_A05": [
+    "ROCK_A05_ErodedPillar",
+    4700,
+    "CR_ROCK_A05_ErodedPillar",
+    1504
+  ],
+  "Z02B_SEC_06_UpperShearBlock_A04": [
+    "ROCK_A04_FracturedBoulder",
+    5396,
+    "CR_ROCK_A04_FracturedBoulder",
+    1726
+  ],
+  "Z02B_TAL_01_SouthFootBlock_A04": [
+    "ROCK_A04_FracturedBoulder",
+    5396,
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050
+  ],
+  "Z02B_TAL_02_MidBendBlock_A04": [
+    "ROCK_A04_FracturedBoulder",
+    5396,
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050
+  ],
+  "Z02B_TAL_03_NorthTransBlock_A04": [
+    "ROCK_A04_FracturedBoulder",
+    5396,
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050
+  ],
+  "Z02B_TAL_04_SouthRoadScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "ROCK_A06_TalusScreeCluster",
+    5400
+  ],
+  "Z02B_TAL_05_MidBendScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "ROCK_A06_TalusScreeCluster",
+    5400
+  ],
+  "Z02B_TAL_06_NorthExitScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "ROCK_A06_TalusScreeCluster",
+    5400
+  ]
+}

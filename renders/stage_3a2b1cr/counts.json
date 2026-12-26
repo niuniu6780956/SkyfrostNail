@@ -1,0 +1,26 @@
+{
+  "B1C": {
+    "objects": 367,
+    "scene": 1425214,
+    "unique": 538248,
+    "expanded": 1416766,
+    "incl_archive": 1767990,
+    "full_snow_instances": 1425214
+  },
+  "LOD": {
+    "objects": 367,
+    "scene": 1336022,
+    "unique": 547250,
+    "expanded": 1327574,
+    "incl_archive": 1678798,
+    "full_snow_instances": 1336022
+  },
+  "B1C-R": {
+    "objects": 387,
+    "scene": 1348608,
+    "unique": 559836,
+    "expanded": 1340160,
+    "incl_archive": 1691384,
+    "full_snow_instances": 1348608
+  }
+}

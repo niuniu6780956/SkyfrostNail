@@ -1,0 +1,53 @@
+{
+  "stage": "3A.2B.1C-R",
+  "generated_utc": "2026-12-26T07:24:51Z",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1cr.blend",
+  "blend_sha256": "009d6c747be962fa0fd14af283b1a445fcd836ab285773e19bba7184eb22b999",
+  "before_b1a_baseline": {
+    "full_scene_instanced_verts": 726496,
+    "full_scene_instanced_triangles": 1452298,
+    "blend_size_mb": 10.118
+  },
+  "current_breakdown": {
+    "B1C": {
+      "objects": 367,
+      "scene": 1425214,
+      "unique": 538248,
+      "expanded": 1416766,
+      "incl_archive": 1767990,
+      "full_snow_instances": 1425214
+    },
+    "LOD": {
+      "objects": 367,
+      "scene": 1336022,
+      "unique": 547250,
+      "expanded": 1327574,
+      "incl_archive": 1678798,
+      "full_snow_instances": 1336022
+    },
+    "B1C-R": {
+      "objects": 387,
+      "scene": 1348608,
+      "unique": 559836,
+      "expanded": 1340160,
+      "incl_archive": 1691384,
+      "full_snow_instances": 1348608
+    }
+  },
+  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)",
+  "after_b1cr_final": {
+    "z02b_core_triangles": 19778,
+    "z02b_rock_instances": 42,
+    "z02b_connection_meshes": 7,
+    "z02b_snow_meshes": 14,
+    "archived_legacy_z02b_triangles": 75766,
+    "full_scene_instanced_verts": 675020,
+    "full_scene_instanced_triangles": 1348608,
+    "net_delta_vs_b1a": -103690,
+    "remaining_headroom_to_1_5m": 151392,
+    "within_1_5m_hard_cap": true,
+    "blend_size_mb": 11.276,
+    "audit_elapsed_sec": 79.43,
+    "peak_rss_memory_mb": 725.2
+  }
+}

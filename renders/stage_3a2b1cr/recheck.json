@@ -1,0 +1,98 @@
+{
+  "baseline": "27d38257484c94c21f74ef0171e066f3363bead42db6ef20c4986b350225e529",
+  "final": "009d6c747be962fa0fd14af283b1a445fcd836ab285773e19bba7184eb22b999",
+  "inherited_transforms_and_visibility_unchanged": 516,
+  "cameras_unchanged": 95,
+  "lod_changed": 38,
+  "extra_meshes": [
+    "Z02C_SNOW_00",
+    "Z02C_SNOW_02",
+    "Z02C_SNOW_03",
+    "Z02C_SNOW_05",
+    "Z02C_SNOW_07",
+    "Z02C_SNOW_08",
+    "Z02C_Splay_00",
+    "Z02C_Splay_01",
+    "Z02C_Splay_02",
+    "Z02C_Splay_03",
+    "Z02C_Splay_04",
+    "Z02C_Splay_05",
+    "Z02C_Splay_06",
+    "Z02C_Splay_07",
+    "Z02C_Splay_08",
+    "Z02C_Splay_09",
+    "Z02C_Splay_10",
+    "Z02C_Splay_11",
+    "Z02C_Splay_12",
+    "Z02C_Splay_13"
+  ],
+  "historical_topology_exceptions": {
+    "R1_CONN_01_Collar_SouthWall": {
+      "mesh_name": "R1_CONN_01_Collar_SouthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        32.481,
+        24.709,
+        59.582
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 100,
+      "inter_component_contacts": 0
+    },
+    "TERRAIN_Canyon_Road_And_Basin": {
+      "mesh_name": "TERRAIN_Canyon_Road_And_Basin",
+      "verts": 25840,
+      "faces": 25517,
+      "triangles": 51034,
+      "dims_xyz_m": [
+        880.0,
+        680.0,
+        105.682
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 644,
+      "non_manifold_edges": 644,
+      "is_closed_manifold": false,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "R1_CONN_03_Collar_NorthWall": {
+      "mesh_name": "R1_CONN_03_Collar_NorthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        38.781,
+        28.55,
+        71.092
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 62,
+      "inter_component_contacts": 0
+    }
+  },
+  "shelf_snow": {
+    "B1C": {
+      "count": 4,
+      "bottom_area_m2": 44.08
+    },
+    "B1C-R": {
+      "count": 10,
+      "bottom_area_m2": 393.83
+    }
+  }
+}

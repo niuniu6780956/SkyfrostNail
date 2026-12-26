@@ -1,0 +1,33 @@
+{
+  "stage": "3A.2B.1C-R",
+  "blend_file": "dragonspine_canyon_expansion_v3a2b1cr.blend",
+  "blend_sha256": "009d6c747be962fa0fd14af283b1a445fcd836ab285773e19bba7184eb22b999",
+  "shared_rock_source_meshes_8_unchanged": true,
+  "rock_asset_provenance_license": "Poly Haven CC0 1.0 Universal (verified in ROCK_ASSET_MANIFEST_V3A1R1.md; 0 third-party copyrighted game assets)",
+  "strict_frozen_objects_225_unchanged": true,
+  "b01_r1_zone_unchanged": true,
+  "z01_east_zone_unchanged": true,
+  "z02a_west_north_zone_unchanged": true,
+  "far_lod1_23_transforms_unchanged": true,
+  "partial_recess_cores_outside_z02b_unchanged": true,
+  "all_existing_65_cameras_unchanged": true,
+  "camera_drifts": [],
+  "protected_files_sha256": {
+    "verify_snow_physics.py": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
+    "dragonspine_canyon_expansion_v3a2b1a.blend": "12ceb3511efd57e6c61e4d0755819d53c09018191d896ae0ead2a7407703b02a",
+    "dragonspine_canyon_expansion_v3a2b02r.blend": "2a01e78c34b284ae7f444d6e7b211c94e8623780fb6a2c0d800a917296213e07",
+    "dragonspine_canyon_expansion_v3a2b02.blend": "560761946091b2cdf5fbc328308a614211cb5fea9175d8946c3dfac6d590763c",
+    "dragonspine_geology_finalized_v3a2b01.blend": "d096f402953da1a5b996fad56cab977f1ce4570cbae52f197753de1b10caf9d5",
+    "dragonspine_geology_refinement_v3a2ar2.blend": "f2dcc078dfada32f71055b24459e2819992c27d52858f1e4bb3b2ac5ad073698",
+    "dragonspine_geology_fusion_v3a2ar1.blend": "746ba8b1f8c0438925c935fb49e644a829a302d984ca2dc48b5fdc706ff15471",
+    "dragonspine_canyon_blockout_v3a2ar.blend": "f3017ce24beb4afc08f944a27b0181e51cb06a15de8a2052b825650cfc1aafbc",
+    "dragonspine_canyon_blockout_v3a2a.blend": "95567855c3ca90bf94336a2af883c24c48273e11d3b92d43433a2c12c78bd58e",
+    "dragonspine_rock_library_v3a1r1.blend": "ce9dc0ea19d473e82ee8eedfeace4ceeb40a11c974e0e0a01770ef72540f2490",
+    "dragonspine_final_v2f.blend": "004aabebb9f8d85393d281e28a9f906c3919aac8c1a9231d5ea4dbeb97c6373b"
+  },
+  "protected_files_11_all_unchanged": true,
+  "git_lfs_rule_active": true,
+  "missing_dependency_count": 0,
+  "overall_frozen_integrity": true,
+  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)"
+}

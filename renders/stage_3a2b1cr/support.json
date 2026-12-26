@@ -1,0 +1,651 @@
+{
+  "unanchored": [],
+  "min_vertex_gap_to_west_road": [
+    7.965587094611349,
+    "Z02C_Flake_07_1"
+  ],
+  "contacts": {
+    "Z02C_Bed_00": {
+      "GEO_Core_03_Left_MG_Bastion": 157,
+      "Z02A_CONN_04_TransBridge_South": 134,
+      "Z02B_CONN_02_Collar_NorthWall": 185,
+      "Z02B_CONN_04_TransBridge_NorthZ02A": 116,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 248,
+      "Z02C_Bed_01": 189,
+      "Z02C_Bed_02": 91,
+      "Z02C_Bed_03": 27,
+      "Z02C_Splay_02": 13,
+      "Z02C_Splay_03": 62
+    },
+    "Z02C_Bed_01": {
+      "GEO_Core_03_Left_MG_Bastion": 113,
+      "Z02A_CONN_01_Collar_SouthBend": 329,
+      "Z02A_CONN_04_TransBridge_South": 321,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 237,
+      "Z02A_PRIM_04_LowerBendCliff_A01": 169,
+      "Z02B_CONN_02_Collar_NorthWall": 116,
+      "Z02B_CONN_04_TransBridge_NorthZ02A": 218,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 168,
+      "Z02C_Bed_00": 189,
+      "Z02C_Bed_02": 118,
+      "Z02C_Splay_02": 64,
+      "Z02C_Splay_10": 22
+    },
+    "Z02C_Bed_02": {
+      "GEO_Core_03_Left_MG_Bastion": 133,
+      "Z02A_CONN_01_Collar_SouthBend": 115,
+      "Z02A_CONN_04_TransBridge_South": 107,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 214,
+      "Z02B_CONN_04_TransBridge_NorthZ02A": 28,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 149,
+      "Z02C_Bed_00": 91,
+      "Z02C_Bed_01": 118,
+      "Z02C_Bed_03": 150,
+      "Z02C_Splay_02": 64,
+      "Z02C_Splay_04": 101,
+      "Z02C_Splay_05": 66,
+      "Z02C_Splay_10": 26
+    },
+    "Z02C_Bed_03": {
+      "GEO_Core_03_Left_MG_Bastion": 205,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 179,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 91,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 169,
+      "Z02C_Bed_00": 27,
+      "Z02C_Bed_02": 150,
+      "Z02C_Bed_04": 101,
+      "Z02C_Bed_05": 130,
+      "Z02C_Flake_25_1": 16,
+      "Z02C_Splay_02": 15,
+      "Z02C_Splay_04": 70,
+      "Z02C_Splay_05": 18,
+      "Z02C_Splay_09": 20
+    },
+    "Z02C_Bed_04": {
+      "GEO_Core_03_Left_MG_Bastion": 85,
+      "TERRAIN_Canyon_Road_And_Basin": 81,
+      "Z02A_CONN_01_Collar_SouthBend": 91,
+      "Z02A_CONN_07_TalusFan_SouthCouloir": 21,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 169,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 46,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 137,
+      "Z02C_Bed_03": 101,
+      "Z02C_Bed_05": 141,
+      "Z02C_Bed_09": 173,
+      "Z02C_Chip_18": 31,
+      "Z02C_Chip_19": 10,
+      "Z02C_Splay_04": 47,
+      "Z02C_Splay_05": 26,
+      "Z02C_Splay_06": 31,
+      "Z02C_Splay_12": 59
+    },
+    "Z02C_Bed_05": {
+      "GEO_Core_03_Left_MG_Bastion": 211,
+      "TERRAIN_Canyon_Road_And_Basin": 88,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 151,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 146,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 168,
+      "Z02C_Bed_03": 130,
+      "Z02C_Bed_04": 141,
+      "Z02C_Chip_00": 43,
+      "Z02C_Chip_04": 68,
+      "Z02C_Chip_50": 29,
+      "Z02C_Splay_04": 21,
+      "Z02C_Splay_05": 44,
+      "Z02C_Splay_09": 67
+    },
+    "Z02C_Bed_06": {
+      "TERRAIN_Canyon_Road_And_Basin": 83,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 80,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 254,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 161,
+      "Z02B_TAL_03_NorthTransBlock_A04": 35,
+      "Z02B_TAL_06_NorthExitScree_A06": 8,
+      "Z02C_Bed_07": 142,
+      "Z02C_Chip_30": 15,
+      "Z02C_Splay_07": 75,
+      "Z02C_Splay_08": 41
+    },
+    "Z02C_Bed_07": {
+      "TERRAIN_Canyon_Road_And_Basin": 99,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 138,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 122,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 138,
+      "Z02B_TAL_05_MidBendScree_A06": 179,
+      "Z02C_Bed_06": 142,
+      "Z02C_Chip_27": 45,
+      "Z02C_Chip_30": 19,
+      "Z02C_Chip_32": 6,
+      "Z02C_Flake_16_1": 21,
+      "Z02C_Splay_07": 93,
+      "Z02C_Splay_08": 70
+    },
+    "Z02C_Bed_08": {
+      "GEO_Core_03_Left_MG_Bastion": 17,
+      "TERRAIN_Canyon_Road_And_Basin": 91,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 50,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 165,
+      "Z02B_TAL_02_MidBendBlock_A04": 156,
+      "Z02B_TAL_04_SouthRoadScree_A06": 147,
+      "Z02B_TAL_05_MidBendScree_A06": 119,
+      "Z02C_Splay_11": 22
+    },
+    "Z02C_Bed_09": {
+      "TERRAIN_Canyon_Road_And_Basin": 76,
+      "Z02A_CONN_01_Collar_SouthBend": 100,
+      "Z02A_CONN_07_TalusFan_SouthCouloir": 100,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 144,
+      "Z02A_TAL_01_SouthFootBlock_A04": 70,
+      "Z02A_TAL_04_SouthRoadScree_A06": 321,
+      "Z02C_Bed_04": 173,
+      "Z02C_Splay_06": 70,
+      "Z02C_Splay_12": 78
+    },
+    "Z02C_Chip_00": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 26,
+      "Z02C_Bed_05": 43,
+      "Z02C_Flake_00_0": 25
+    },
+    "Z02C_Chip_01": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Chip_02": {
+      "GEO_Core_03_Left_MG_Bastion": 17,
+      "TERRAIN_Canyon_Road_And_Basin": 30,
+      "Z02C_Chip_15": 13
+    },
+    "Z02C_Chip_03": {
+      "TERRAIN_Canyon_Road_And_Basin": 28
+    },
+    "Z02C_Chip_04": {
+      "GEO_Core_03_Left_MG_Bastion": 26,
+      "Z02C_Bed_05": 68
+    },
+    "Z02C_Chip_05": {
+      "TERRAIN_Canyon_Road_And_Basin": 23
+    },
+    "Z02C_Chip_06": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Chip_07": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_08": {
+      "TERRAIN_Canyon_Road_And_Basin": 4
+    },
+    "Z02C_Chip_09": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Chip_10": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_11": {
+      "TERRAIN_Canyon_Road_And_Basin": 29
+    },
+    "Z02C_Chip_12": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_13": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Chip_14": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_15": {
+      "TERRAIN_Canyon_Road_And_Basin": 29,
+      "Z02C_Chip_02": 13,
+      "Z02C_Flake_04_2": 14
+    },
+    "Z02C_Chip_16": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Chip_17": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Chip_23": 25
+    },
+    "Z02C_Chip_18": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 21,
+      "Z02C_Bed_04": 31
+    },
+    "Z02C_Chip_19": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Bed_04": 10
+    },
+    "Z02C_Chip_20": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_21": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Chip_22": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Chip_23": {
+      "GEO_Core_03_Left_MG_Bastion": 14,
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02C_Chip_17": 25
+    },
+    "Z02C_Chip_24": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Chip_25": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Chip_26": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02C_Chip_28": 24,
+      "Z02C_Chip_31": 8,
+      "Z02C_Flake_13_2": 20
+    },
+    "Z02C_Chip_27": {
+      "Z02C_Bed_07": 45
+    },
+    "Z02C_Chip_28": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02C_Chip_26": 24
+    },
+    "Z02C_Chip_29": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Chip_35": 33,
+      "Z02C_Flake_13_0": 18,
+      "Z02C_Flake_13_2": 18
+    },
+    "Z02C_Chip_30": {
+      "TERRAIN_Canyon_Road_And_Basin": 5,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 34,
+      "Z02C_Bed_06": 15,
+      "Z02C_Bed_07": 19,
+      "Z02C_Splay_08": 30
+    },
+    "Z02C_Chip_31": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02C_Chip_26": 8
+    },
+    "Z02C_Chip_32": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 26,
+      "Z02C_Bed_07": 6
+    },
+    "Z02C_Chip_33": {
+      "TERRAIN_Canyon_Road_And_Basin": 25,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 16
+    },
+    "Z02C_Chip_34": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Chip_35": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02C_Chip_29": 33,
+      "Z02C_Flake_13_2": 38
+    },
+    "Z02C_Chip_36": {
+      "TERRAIN_Canyon_Road_And_Basin": 27
+    },
+    "Z02C_Chip_37": {
+      "Z02B_TAL_05_MidBendScree_A06": 26
+    },
+    "Z02C_Chip_38": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Chip_39": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Chip_40": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Flake_20_1": 6
+    },
+    "Z02C_Chip_41": {
+      "TERRAIN_Canyon_Road_And_Basin": 28
+    },
+    "Z02C_Chip_42": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02B_TAL_04_SouthRoadScree_A06": 38
+    },
+    "Z02C_Chip_43": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02C_Flake_19_1": 24
+    },
+    "Z02C_Chip_44": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02C_Flake_21_2": 15
+    },
+    "Z02C_Chip_45": {
+      "TERRAIN_Canyon_Road_And_Basin": 21
+    },
+    "Z02C_Chip_46": {
+      "Z02B_CONN_06_TalusFan_MidCouloir": 26
+    },
+    "Z02C_Chip_47": {
+      "TERRAIN_Canyon_Road_And_Basin": 29
+    },
+    "Z02C_Chip_48": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02C_Flake_23_1": 22,
+      "Z02C_Flake_24_1": 13
+    },
+    "Z02C_Chip_49": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 24
+    },
+    "Z02C_Chip_50": {
+      "GEO_Core_03_Left_MG_Bastion": 12,
+      "Z02C_Bed_05": 29
+    },
+    "Z02C_Chip_51": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 17,
+      "Z02C_Chip_52": 20
+    },
+    "Z02C_Chip_52": {
+      "TERRAIN_Canyon_Road_And_Basin": 26,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 13,
+      "Z02C_Chip_51": 20
+    },
+    "Z02C_Chip_53": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Chip_54": {
+      "Z02B_TAL_06_NorthExitScree_A06": 35
+    },
+    "Z02C_Chip_55": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Chip_56": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Flake_00_0": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 29,
+      "Z02C_Chip_00": 25
+    },
+    "Z02C_Flake_02_1": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 18
+    },
+    "Z02C_Flake_03_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 21
+    },
+    "Z02C_Flake_03_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 16
+    },
+    "Z02C_Flake_03_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Flake_04_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Flake_04_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Chip_15": 14
+    },
+    "Z02C_Flake_05_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 25
+    },
+    "Z02C_Flake_05_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_05_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_06_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Flake_06_2": {
+      "GEO_Core_03_Left_MG_Bastion": 26,
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Flake_07_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 28,
+      "Z02C_Flake_07_1": 14
+    },
+    "Z02C_Flake_07_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 18,
+      "Z02C_Flake_07_0": 14
+    },
+    "Z02C_Flake_07_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 18
+    },
+    "Z02C_Flake_08_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Flake_08_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 25,
+      "Z02C_Flake_11_1": 26
+    },
+    "Z02C_Flake_09_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 21
+    },
+    "Z02C_Flake_09_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_10_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_11_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Flake_11_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Flake_08_2": 26
+    },
+    "Z02C_Flake_11_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 23
+    },
+    "Z02C_Flake_12_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Flake_12_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Flake_13_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 25,
+      "Z02C_Chip_29": 18,
+      "Z02C_Flake_13_2": 28
+    },
+    "Z02C_Flake_13_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Chip_26": 20,
+      "Z02C_Chip_29": 18,
+      "Z02C_Chip_35": 38,
+      "Z02C_Flake_13_0": 28
+    },
+    "Z02C_Flake_14_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 26
+    },
+    "Z02C_Flake_16_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_16_1": {
+      "Z02B_CONN_06_TalusFan_MidCouloir": 17,
+      "Z02C_Bed_07": 21
+    },
+    "Z02C_Flake_17_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 20
+    },
+    "Z02C_Flake_17_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 29
+    },
+    "Z02C_Flake_17_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Flake_18_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 24
+    },
+    "Z02C_Flake_18_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_18_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 16
+    },
+    "Z02C_Flake_19_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 20,
+      "Z02C_Flake_22_0": 12,
+      "Z02C_Flake_22_2": 53
+    },
+    "Z02C_Flake_19_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 21,
+      "Z02C_Chip_43": 24
+    },
+    "Z02C_Flake_19_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 19
+    },
+    "Z02C_Flake_20_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_20_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02C_Chip_40": 6
+    },
+    "Z02C_Flake_20_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_21_0": {
+      "Z02B_TAL_04_SouthRoadScree_A06": 41
+    },
+    "Z02C_Flake_21_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02C_Chip_44": 15
+    },
+    "Z02C_Flake_22_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 20,
+      "Z02C_Flake_19_0": 12
+    },
+    "Z02C_Flake_22_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 23
+    },
+    "Z02C_Flake_22_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 20,
+      "Z02C_Flake_19_0": 53
+    },
+    "Z02C_Flake_23_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_23_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 30,
+      "Z02C_Chip_48": 22
+    },
+    "Z02C_Flake_24_1": {
+      "TERRAIN_Canyon_Road_And_Basin": 19,
+      "Z02C_Chip_48": 13
+    },
+    "Z02C_Flake_24_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 21
+    },
+    "Z02C_Flake_25_1": {
+      "Z02C_Bed_03": 16
+    },
+    "Z02C_Flake_27_0": {
+      "TERRAIN_Canyon_Road_And_Basin": 22
+    },
+    "Z02C_Flake_28_0": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 27
+    },
+    "Z02C_Flake_28_1": {
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 16
+    },
+    "Z02C_Flake_28_2": {
+      "TERRAIN_Canyon_Road_And_Basin": 21
+    },
+    "Z02C_Splay_00": {
+      "Z02A_CONN_01_Collar_SouthBend": 69,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 63,
+      "Z02A_PRIM_05_CentralCirqueWall_D02": 106,
+      "Z02C_Splay_01": 27,
+      "Z02C_Splay_13": 27
+    },
+    "Z02C_Splay_01": {
+      "Z02A_CONN_01_Collar_SouthBend": 64,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 42,
+      "Z02A_PRIM_05_CentralCirqueWall_D02": 25,
+      "Z02C_Splay_00": 27
+    },
+    "Z02C_Splay_02": {
+      "GEO_Core_03_Left_MG_Bastion": 14,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 29,
+      "Z02C_Bed_00": 13,
+      "Z02C_Bed_01": 64,
+      "Z02C_Bed_02": 64,
+      "Z02C_Bed_03": 15
+    },
+    "Z02C_Splay_03": {
+      "GEO_Core_03_Left_MG_Bastion": 24,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 32,
+      "Z02C_Bed_00": 62
+    },
+    "Z02C_Splay_04": {
+      "GEO_Core_03_Left_MG_Bastion": 12,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 12,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 33,
+      "Z02C_Bed_02": 101,
+      "Z02C_Bed_03": 70,
+      "Z02C_Bed_04": 47,
+      "Z02C_Bed_05": 21,
+      "Z02C_Splay_05": 31
+    },
+    "Z02C_Splay_05": {
+      "GEO_Core_03_Left_MG_Bastion": 18,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 26,
+      "Z02C_Bed_02": 66,
+      "Z02C_Bed_03": 18,
+      "Z02C_Bed_04": 26,
+      "Z02C_Bed_05": 44,
+      "Z02C_Splay_04": 31
+    },
+    "Z02C_Splay_06": {
+      "TERRAIN_Canyon_Road_And_Basin": 21,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 53,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 30,
+      "Z02C_Bed_04": 31,
+      "Z02C_Bed_09": 70
+    },
+    "Z02C_Splay_07": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 27,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 46,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 35,
+      "Z02C_Bed_06": 75,
+      "Z02C_Bed_07": 93
+    },
+    "Z02C_Splay_08": {
+      "TERRAIN_Canyon_Road_And_Basin": 22,
+      "Z02B_CONN_06_TalusFan_MidCouloir": 25,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 38,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 21,
+      "Z02C_Bed_06": 41,
+      "Z02C_Bed_07": 70,
+      "Z02C_Chip_30": 30
+    },
+    "Z02C_Splay_09": {
+      "GEO_Core_03_Left_MG_Bastion": 33,
+      "TERRAIN_Canyon_Road_And_Basin": 23,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 41,
+      "Z02B_CONN_07_TalusFan_NorthCouloir": 28,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 34,
+      "Z02C_Bed_03": 20,
+      "Z02C_Bed_05": 67
+    },
+    "Z02C_Splay_10": {
+      "Z02A_CONN_01_Collar_SouthBend": 24,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 47,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 28,
+      "Z02C_Bed_01": 22,
+      "Z02C_Bed_02": 26
+    },
+    "Z02C_Splay_11": {
+      "TERRAIN_Canyon_Road_And_Basin": 24,
+      "Z02B_GEO_Core_WestSouth_Sculpted": 40,
+      "Z02C_Bed_08": 22
+    },
+    "Z02C_Splay_12": {
+      "Z02A_CONN_01_Collar_SouthBend": 26,
+      "Z02A_GEO_Core_WestNorth_Sculpted": 50,
+      "Z02A_TAL_01_SouthFootBlock_A04": 36,
+      "Z02C_Bed_04": 59,
+      "Z02C_Bed_09": 78
+    },
+    "Z02C_Splay_13": {
+      "Z02A_GEO_Core_WestNorth_Sculpted": 16,
+      "Z02A_PRIM_05_CentralCirqueWall_D02": 183,
+      "Z02C_Splay_00": 27
+    }
+  }
+}
