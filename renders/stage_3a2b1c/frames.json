@@ -1,0 +1,92 @@
+{
+  "sha256": "27d38257484c94c21f74ef0171e066f3363bead42db6ef20c4986b350225e529",
+  "cycles": "CPU 6 spp OIDN",
+  "frames": {
+    "01.png": {
+      "camera": "Link_01",
+      "sha256": "3a5f5affc70b94bda4389284bedcbbbb011e5f1875ed3d471c7770e133c2de3e"
+    },
+    "02.png": {
+      "camera": "Link_01",
+      "sha256": "d97b65d877c16b500696ca6ebcf5b1466ec3a8a126048cb246ccd39c0e8495a3"
+    },
+    "03.png": {
+      "camera": "Link_03",
+      "sha256": "8b343f70ee72165f996d40dd9585a806f03829f3decd817b4bba245b77918e7d"
+    },
+    "04.png": {
+      "camera": "Link_04",
+      "sha256": "6eb3fef044cccdfa1f8f11a8ac94bb2d7ea493a4d5f16776470af802ac3ecf82"
+    },
+    "05.png": {
+      "camera": "Link_05",
+      "sha256": "026f6a05148ca58e6b1a8aa64c46aacf174780e51e17c2f5d0c27a9aa49be529"
+    },
+    "06.png": {
+      "camera": "Link_06",
+      "sha256": "f44de27b7fce948ed6a942ba2062c6a9fde35a61d2e74c47824bdcf0ea19055c"
+    },
+    "07.png": {
+      "camera": "Link_07",
+      "sha256": "14387b0537568d9ca4672b5ab24760e28d8963fedfff9f912b9a9adf68bad116"
+    },
+    "08.png": {
+      "camera": "Link_08",
+      "sha256": "69078b13e7ee992e4365ae078b1c55003cc84f596df0e11e6e02b75b73ad8662"
+    },
+    "09.png": {
+      "camera": "Link_09",
+      "sha256": "329929b80bd56ed542f9ba6ecfbb28421ef05d71b57587a2bf19c4d285b0653d"
+    },
+    "10.png": {
+      "camera": "Link_10",
+      "sha256": "a024abef2fddaec229a01ad3862620643c7edb105f04848fad6b6f1ee2f7dd37"
+    },
+    "11.png": {
+      "camera": "Link_11",
+      "sha256": "52095783f686b98c5dbdca4861fea718c5327d8749ea8cc566ab0d1be6b88379"
+    },
+    "12.png": {
+      "camera": "Link_12",
+      "sha256": "b5810729d4bb00973117d9ee7c8ea41b0184ccce0655e6204c8f24faa2763340"
+    },
+    "13.png": {
+      "camera": "Link_13",
+      "sha256": "a927ff3d025c354692308a829fdafd75c2d52e6cff800eb0f3a653709e71898f"
+    },
+    "14.png": {
+      "camera": "Link_14",
+      "sha256": "9f8f7fd2a32ba5c58068366d534edf90aa4575870f6992a53bdf3b3d7ae26b22"
+    },
+    "15.png": {
+      "camera": "Link_15",
+      "sha256": "7bcfb32f077a20b539eb113363b33418e240400f49b8a0654fe921faa225621e"
+    },
+    "current.png": {
+      "camera": "Z02B_CAM_13_Transition",
+      "sha256": "5eeb270967a45d5972760c8f9be1bafd18c847f4de69e6c612ae189f676590d5"
+    },
+    "toe.png": {
+      "camera": "Z02B_CAM_12_MountainFoot",
+      "sha256": "2ffa54c1fd583a6507038f1b1a1ecf6c94a7597dfcbd8fb9f966146ebf5d32d4"
+    },
+    "rim.png": {
+      "camera": "Z02B_CAM_16_SnowClose_R",
+      "sha256": "bb50dbd6d87de6fe242fc30786b3d9668f08aff4f0b920f33a9bba15f428a3b3"
+    }
+  },
+  "comparisons": {
+    "16": [
+      "before.png",
+      "optimized.png"
+    ],
+    "17": [
+      "before.png",
+      "current.png"
+    ],
+    "18": [
+      "Entombed_City_-_Outskirts.png",
+      "02.png"
+    ]
+  }
+}

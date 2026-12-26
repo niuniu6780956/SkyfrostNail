@@ -144,4 +144,3 @@ bpy.context.view_layer.update()
 print(count(),flush=True)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(C),compress=True)
-
