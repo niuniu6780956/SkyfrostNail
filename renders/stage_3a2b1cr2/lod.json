@@ -1,0 +1,1106 @@
+{
+  "FW_L18_ExitGateInner_D02": [
+    "CR_ROCK_D02_LOD1_Far",
+    824,
+    "R2_CR_ROCK_D02_LOD1_Far",
+    234
+  ],
+  "FW_R17_BG_BridgeWall_A01": [
+    "CR_ROCK_A01_LOD1_Far",
+    646,
+    "R2_CR_ROCK_A01_LOD1_Far",
+    184
+  ],
+  "FW_R18_ExitGateInner_D02": [
+    "CR_ROCK_D02_LOD1_Far",
+    824,
+    "R2_CR_ROCK_D02_LOD1_Far",
+    234
+  ],
+  "PM_L08_MG_WestSpur1_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_L09_MG_WestSpur2_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_L10_MG_NWSpur_A01": [
+    "CR_ROCK_A01_LOD1_Far",
+    646,
+    "R2_CR_ROCK_A01_LOD1_Far",
+    184
+  ],
+  "PM_L12_BG_InnerSpire_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_L13_BG_WestSummit1_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_L14_BG_WestSummit2_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_L15_BG_NorthArete_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_L16_BG_WestArm_A01": [
+    "CR_ROCK_A01_LOD1_Far",
+    646,
+    "R2_CR_ROCK_A01_LOD1_Far",
+    184
+  ],
+  "PM_L17_BG_SaddleSpur_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_R04_FG_SpurLink2_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_R08_MG_EastSpur1_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_R09_MG_EastSpur2_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_R10_MG_NESpur_A01": [
+    "CR_ROCK_A01_LOD1_Far",
+    646,
+    "R2_CR_ROCK_A01_LOD1_Far",
+    184
+  ],
+  "PM_R11_BG_Arete1_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_R12_BG_InnerSpire_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_R13_BG_EastSummit1_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_R14_BG_EastSummit2_D01": [
+    "CR_ROCK_D01_LOD1_Far",
+    828,
+    "R2_CR_ROCK_D01_LOD1_Far",
+    234
+  ],
+  "PM_R15_BG_NorthArete_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "PM_R16_BG_EastArm_A01": [
+    "CR_ROCK_A01_LOD1_Far",
+    646,
+    "R2_CR_ROCK_A01_LOD1_Far",
+    184
+  ],
+  "PM_R17_BG_SaddleSpur_A03": [
+    "CR_ROCK_A03_LOD1_Far",
+    660,
+    "R2_CR_ROCK_A03_LOD1_Far",
+    188
+  ],
+  "Z02B_CONN_01_Collar_MidBend": [
+    "Z02B_CONN_01_Collar_MidBend",
+    1244,
+    "R2_Z02B_CONN_01_Collar_MidBend",
+    372
+  ],
+  "Z02B_CONN_02_Collar_NorthWall": [
+    "Z02B_CONN_02_Collar_NorthWall",
+    1244,
+    "R2_Z02B_CONN_02_Collar_NorthWall",
+    372
+  ],
+  "Z02B_CONN_03_Collar_SouthWall": [
+    "Z02B_CONN_03_Collar_SouthWall",
+    1244,
+    "R2_Z02B_CONN_03_Collar_SouthWall",
+    372
+  ],
+  "Z02B_CONN_04_TransBridge_NorthZ02A": [
+    "Z02B_CONN_04_TransBridge_NorthZ02A",
+    1244,
+    "R2_Z02B_CONN_04_TransBridge_NorthZ02A",
+    372
+  ],
+  "Z02B_CONN_05_TransBridge_SouthFG": [
+    "Z02B_CONN_05_TransBridge_SouthFG",
+    1244,
+    "R2_Z02B_CONN_05_TransBridge_SouthFG",
+    372
+  ],
+  "Z02B_CONN_06_TalusFan_MidCouloir": [
+    "Z02B_CONN_06_TalusFan_MidCouloir",
+    1370,
+    "R2_Z02B_CONN_06_TalusFan_MidCouloir",
+    410
+  ],
+  "Z02B_CONN_07_TalusFan_NorthCouloir": [
+    "Z02B_CONN_07_TalusFan_NorthCouloir",
+    1370,
+    "R2_Z02B_CONN_07_TalusFan_NorthCouloir",
+    410
+  ],
+  "Z02B_GEO_Core_WestSouth_Sculpted": [
+    "Z02B_GEO_Core_WestSouth_Sculpted",
+    19778,
+    "R2_Z02B_GEO_Core_WestSouth_Sculpted",
+    6328
+  ],
+  "Z02B_PRIM_01_NorthLinkBastion_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "R2_ROCK_D01_LOD1_Far",
+    740
+  ],
+  "Z02B_PRIM_02_SouthSpurCrown_D01": [
+    "ROCK_D01_LOD1_Far",
+    2180,
+    "R2_ROCK_D01_LOD1_Far",
+    740
+  ],
+  "Z02B_PRIM_04_MidEscarpProw_D02": [
+    "CR_ROCK_D02_FracturedCliffEscarpment",
+    2518,
+    "R2_CR_ROCK_D02_FracturedCliffEscarpment",
+    1410
+  ],
+  "Z02B_PRIM_05_NorthTransCliff_D02": [
+    "CR_ROCK_D02_FracturedCliffEscarpment",
+    2518,
+    "R2_CR_ROCK_D02_FracturedCliffEscarpment",
+    1410
+  ],
+  "Z02B_PRIM_06_SouthFaultWall_A01": [
+    "CR_ROCK_A01_TiltedFaultWall",
+    1874,
+    "R2_CR_ROCK_A01_TiltedFaultWall",
+    636
+  ],
+  "Z02B_SEC_01_SouthTerrace_A02": [
+    "CR_ROCK_A02_SteppedTerrace",
+    1984,
+    "R2_CR_ROCK_A02_SteppedTerrace",
+    634
+  ],
+  "Z02B_SEC_02_MidBendBench_A02": [
+    "CR_ROCK_A02_SteppedTerrace",
+    1984,
+    "R2_CR_ROCK_A02_SteppedTerrace",
+    634
+  ],
+  "Z02B_SEC_03_NorthTransLedge_A02": [
+    "CR_ROCK_A02_SteppedTerrace",
+    1984,
+    "R2_CR_ROCK_A02_SteppedTerrace",
+    634
+  ],
+  "Z02B_SEC_04_MidCouloirRib_A05": [
+    "CR_ROCK_A05_ErodedPillar",
+    1504,
+    "R2_CR_ROCK_A05_ErodedPillar",
+    480
+  ],
+  "Z02B_SEC_05_NorthTransRib_A05": [
+    "CR_ROCK_A05_ErodedPillar",
+    1504,
+    "R2_CR_ROCK_A05_ErodedPillar",
+    480
+  ],
+  "Z02B_SEC_06_UpperShearBlock_A04": [
+    "CR_ROCK_A04_FracturedBoulder",
+    1726,
+    "R2_CR_ROCK_A04_FracturedBoulder",
+    690
+  ],
+  "Z02B_TAL_01_SouthFootBlock_A04": [
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050,
+    "R2_CR_ROCK_A04_FracturedBoulder.001",
+    492
+  ],
+  "Z02B_TAL_02_MidBendBlock_A04": [
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050,
+    "R2_CR_ROCK_A04_FracturedBoulder.001",
+    492
+  ],
+  "Z02B_TAL_03_NorthTransBlock_A04": [
+    "CR_ROCK_A04_FracturedBoulder.001",
+    2050,
+    "R2_CR_ROCK_A04_FracturedBoulder.001",
+    492
+  ],
+  "Z02B_TAL_04_SouthRoadScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "R2_ROCK_A06_TalusScreeCluster",
+    884
+  ],
+  "Z02B_TAL_05_MidBendScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "R2_ROCK_A06_TalusScreeCluster",
+    884
+  ],
+  "Z02B_TAL_06_NorthExitScree_A06": [
+    "ROCK_A06_TalusScreeCluster",
+    5400,
+    "R2_ROCK_A06_TalusScreeCluster",
+    884
+  ],
+  "Z02C_Bed_00": [
+    "Z02C_Bed_00",
+    784,
+    "R2_Z02C_Bed_00",
+    516
+  ],
+  "Z02C_Bed_01": [
+    "Z02C_Bed_01",
+    784,
+    "R2_Z02C_Bed_01",
+    516
+  ],
+  "Z02C_Bed_02": [
+    "Z02C_Bed_02",
+    784,
+    "R2_Z02C_Bed_02",
+    516
+  ],
+  "Z02C_Bed_03": [
+    "Z02C_Bed_03",
+    784,
+    "R2_Z02C_Bed_03",
+    516
+  ],
+  "Z02C_Bed_04": [
+    "Z02C_Bed_04",
+    784,
+    "R2_Z02C_Bed_04",
+    516
+  ],
+  "Z02C_Bed_05": [
+    "Z02C_Bed_05",
+    784,
+    "R2_Z02C_Bed_05",
+    516
+  ],
+  "Z02C_Bed_06": [
+    "Z02C_Bed_06",
+    784,
+    "R2_Z02C_Bed_06",
+    516
+  ],
+  "Z02C_Bed_07": [
+    "Z02C_Bed_07",
+    784,
+    "R2_Z02C_Bed_07",
+    516
+  ],
+  "Z02C_Bed_08": [
+    "Z02C_Bed_08",
+    784,
+    "R2_Z02C_Bed_08",
+    516
+  ],
+  "Z02C_Bed_09": [
+    "Z02C_Bed_09",
+    784,
+    "R2_Z02C_Bed_09",
+    516
+  ],
+  "Z02C_Chip_00": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_01": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_02": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_03": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_04": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_05": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_06": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_07": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_08": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_09": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_10": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_11": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_12": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_13": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_14": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_15": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_16": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_17": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_18": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_19": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_20": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_21": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_22": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_23": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_24": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_25": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_26": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_27": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_28": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_29": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_30": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_31": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_32": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_33": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02",
+    34
+  ],
+  "Z02C_Chip_34": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_35": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_36": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_37": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_38": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_39": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_40": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_41": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_42": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_43": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_44": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_45": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_46": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_47": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_48": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_49": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_50": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_51": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_52": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03",
+    34
+  ],
+  "Z02C_Chip_53": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01",
+    34
+  ],
+  "Z02C_Chip_54": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04",
+    34
+  ],
+  "Z02C_Chip_55": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Chip_56": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00",
+    34
+  ],
+  "Z02C_Flake_00_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_02_1": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_03_0": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_03_1": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_03_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_04_1": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_04_2": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_05_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_05_1": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_05_2": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_06_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_06_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_07_0": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_07_1": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_07_2": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_08_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_08_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_09_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_09_1": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_10_0": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_11_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_11_1": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_11_2": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_12_1": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_12_2": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_13_0": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_13_2": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_14_2": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_16_0": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_16_1": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_17_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_17_1": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_17_2": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_18_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_18_1": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_18_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_19_0": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_19_1": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_19_2": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_20_0": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_20_1": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_20_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_21_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_21_2": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_22_0": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_22_1": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_22_2": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_23_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_23_1": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_24_1": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_24_2": [
+    "Z02C_Chip_01",
+    56,
+    "R2_Z02C_Chip_01.001",
+    20
+  ],
+  "Z02C_Flake_25_1": [
+    "Z02C_Chip_02",
+    56,
+    "R2_Z02C_Chip_02.001",
+    20
+  ],
+  "Z02C_Flake_27_0": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02C_Flake_28_0": [
+    "Z02C_Chip_03",
+    56,
+    "R2_Z02C_Chip_03.001",
+    20
+  ],
+  "Z02C_Flake_28_1": [
+    "Z02C_Chip_00",
+    56,
+    "R2_Z02C_Chip_00.001",
+    20
+  ],
+  "Z02C_Flake_28_2": [
+    "Z02C_Chip_04",
+    56,
+    "R2_Z02C_Chip_04.001",
+    20
+  ],
+  "Z02B_SNOW_01_SouthBendShelf": [
+    "Z02B_SNOW_01_SouthBendShelf",
+    1584,
+    "R2_Z02B_SNOW_01_SouthBendShelf",
+    720
+  ],
+  "Z02B_SNOW_03_NorthLinkBench": [
+    "Z02B_SNOW_03_NorthLinkBench",
+    1584,
+    "R2_Z02B_SNOW_03_NorthLinkBench",
+    720
+  ],
+  "Z02B_SNOW_04_UpperSpurDrift": [
+    "Z02B_SNOW_04_UpperSpurDrift",
+    1584,
+    "R2_Z02B_SNOW_04_UpperSpurDrift",
+    720
+  ],
+  "Z02C_SNOW_00": [
+    "Z02C_SNOW_00",
+    864,
+    "R2_Z02C_SNOW_00",
+    480
+  ],
+  "Z02C_SNOW_01": [
+    "Z02C_SNOW_01",
+    1792,
+    "R2_Z02C_SNOW_01",
+    720
+  ],
+  "Z02C_SNOW_02": [
+    "Z02C_SNOW_02",
+    864,
+    "R2_Z02C_SNOW_02",
+    480
+  ],
+  "Z02C_SNOW_03": [
+    "Z02C_SNOW_03",
+    864,
+    "R2_Z02C_SNOW_03",
+    480
+  ],
+  "Z02C_SNOW_04": [
+    "Z02C_SNOW_04",
+    1792,
+    "R2_Z02C_SNOW_04",
+    720
+  ],
+  "Z02C_SNOW_05": [
+    "Z02C_SNOW_05",
+    864,
+    "Z02C_SNOW_05",
+    864
+  ],
+  "Z02C_SNOW_06": [
+    "Z02C_SNOW_06",
+    1792,
+    "R2_Z02C_SNOW_06",
+    720
+  ],
+  "Z02C_SNOW_07": [
+    "Z02C_SNOW_07",
+    864,
+    "R2_Z02C_SNOW_07",
+    480
+  ],
+  "Z02C_SNOW_08": [
+    "Z02C_SNOW_08",
+    864,
+    "R2_Z02C_SNOW_08",
+    480
+  ],
+  "Z02C_SNOW_09": [
+    "Z02C_SNOW_09",
+    1792,
+    "R2_Z02C_SNOW_09",
+    720
+  ]
+}
