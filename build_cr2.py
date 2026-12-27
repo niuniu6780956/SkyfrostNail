@@ -26,7 +26,17 @@ def outcrop(name,sections,scale=1):
   for k,(a,b) in enumerate(profile):
    cut=(.13*sin(y*.94+b*3.6)+.07*sin(y*2.4+b*7)+.05*cos(y*.55+b*19))
    if j in [0,len(sections)-1]:cut*=.3
+   if 3<=k<=7:
+    # Grade the lower lip into the buttress. Keep the secondary break discontinuous.
+    strength=.5+.5*sin(.53*y+.23*sections[0][0])
+    a=(.065,.075,.065-.048*strength,.067-.018*strength,-.02)[k-3]
+    cut=.58*cut+.045*cos(y*1.16+2*b)
+    b+=.085*sin(.38*y+.2*sections[0][0])*sin(pi*b)
    X=x+(xt-x)*b+d*(a+cut)
+   if name=='Z02C_Strike_North':
+    X-=max(0,1-b/.53)**1.7*(.8+7.9*exp(-((y-172)/7.8)**2))
+   if name=='Z02C_Shear08':
+    X+=.13*cos(1.45*y+4*b)
    Z=z+(zt-z)*(b+.029*sin(y*1.13+b*3.33)+.009*cos(y*1.9+k))
    vs.append(bm.verts.new((X,y+scale*(.52*sin(k*.78+y*.45)+.48*b),Z)))
   if prev:
@@ -36,7 +46,7 @@ def outcrop(name,sections,scale=1):
  bm.faces.new(prev[::-1])
  bmesh.ops.triangulate(bm,faces=bm.faces[:])
  bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
- m=bpy.data.meshes.new(name);finish(bm,m,.56)
+ m=bpy.data.meshes.new(name);finish(bm,m,.82 if name.endswith('Shear08') else .56)
  m.materials.append(bpy.data.materials['MAT_3A2AR_RockClay'])
  o=bpy.data.objects.new(name,m);col.objects.link(o)
  from clean_cr2 import clean
@@ -127,7 +137,8 @@ def drift(name,x,y,z,r,l,theta,depth,n=48,rings=7):
    hollow=max(-.12,min(.19,(z0-zz)*.22))
    h=.017+(depth*(.72+.38*lee+.13*cos(xx*1.32-yy*.91))*(.36+.64*slope)+hollow)*(1-f**3.5)**1.20
    h+=.026*(1-f)*sin(yy*2.1+xx*.73)
-   if j==rings:h=.011+.012*lee
+   if j==rings-1:h+=.043*lee
+   if j==rings:h=.004+.008*lee
    verts.extend([(xx,yy,zz+h),(xx,yy,zz-.29)])
  faces=[]
  for j in range(rings):

@@ -1,7 +1,7 @@
 {
   "stage": "3A.2B.1C-R2",
   "blend_file": "dragonspine_canyon_expansion_v3a2b1cr2.blend",
-  "blend_sha256": "fa9710609ee1b772a7bb097af348ad1e52346210a3724e1442fb3095531bb360",
+  "blend_sha256": "ee1bf4c5bbdb2ed4fa4ad682a859c11128ce266b3ce6695dc58e61a90358dc4c",
   "shared_rock_meshes_8_topology": {
     "A01": {
       "mesh_name": "ROCK_A01_TiltedFaultWall",
@@ -316,7 +316,7 @@
       "faces": 150,
       "triangles": 150,
       "dims_xyz_m": [
-        8.662,
+        8.542,
         7.547,
         8.608
       ],
@@ -355,7 +355,7 @@
       "triangles": 194,
       "dims_xyz_m": [
         21.529,
-        26.563,
+        27.255,
         29.339
       ],
       "connected_components": 1,
@@ -373,8 +373,8 @@
       "faces": 194,
       "triangles": 194,
       "dims_xyz_m": [
-        22.009,
-        27.897,
+        18.277,
+        28.271,
         39.482
       ],
       "connected_components": 1,
@@ -393,7 +393,7 @@
       "triangles": 172,
       "dims_xyz_m": [
         27.579,
-        26.676,
+        26.902,
         29.406
       ],
       "connected_components": 1,
@@ -412,7 +412,7 @@
       "triangles": 172,
       "dims_xyz_m": [
         19.34,
-        25.079,
+        25.096,
         24.306
       ],
       "connected_components": 1,
@@ -431,7 +431,7 @@
       "triangles": 172,
       "dims_xyz_m": [
         19.616,
-        25.1,
+        24.504,
         32.898
       ],
       "connected_components": 1,
@@ -450,8 +450,8 @@
       "triangles": 128,
       "dims_xyz_m": [
         12.414,
-        14.354,
-        4.406
+        14.491,
+        4.868
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -469,7 +469,7 @@
       "triangles": 128,
       "dims_xyz_m": [
         10.04,
-        14.574,
+        14.582,
         4.998
       ],
       "connected_components": 1,
@@ -488,7 +488,7 @@
       "triangles": 172,
       "dims_xyz_m": [
         9.725,
-        12.227,
+        12.381,
         4.672
       ],
       "connected_components": 1,
@@ -548,7 +548,7 @@
       "dims_xyz_m": [
         9.176,
         13.851,
-        5.486
+        5.489
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -605,7 +605,7 @@
       "dims_xyz_m": [
         7.357,
         10.912,
-        2.884
+        2.906
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,
@@ -662,7 +662,7 @@
       "dims_xyz_m": [
         5.226,
         10.188,
-        2.767
+        2.795
       ],
       "connected_components": 1,
       "open_boundary_edges": 0,

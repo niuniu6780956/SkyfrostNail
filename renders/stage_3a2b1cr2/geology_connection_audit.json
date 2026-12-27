@@ -1,7 +1,7 @@
 {
   "stage": "3A.2B.1C-R2",
   "blend_file": "dragonspine_canyon_expansion_v3a2b1cr2.blend",
-  "blend_sha256": "fa9710609ee1b772a7bb097af348ad1e52346210a3724e1442fb3095531bb360",
+  "blend_sha256": "ee1bf4c5bbdb2ed4fa4ad682a859c11128ce266b3ce6695dc58e61a90358dc4c",
   "summary": {
     "z02b_rock_instances": 42,
     "z02b_connection_meshes": 17,
@@ -12,7 +12,7 @@
     "contact_distinction_summary": {
       "rock_neighbor_aabb_overlap_pairs": 104,
       "rock_neighbor_true_tri_contact_pairs": 60,
-      "intentional_cross_object_embedding_tri_pairs": 21829,
+      "intentional_cross_object_embedding_tri_pairs": 21769,
       "single_mesh_illegal_intra_self_intersections": 0
     },
     "cameras_clearance": [
@@ -88,7 +88,7 @@
         "camera": "Z02B_CAM_11_RockConn",
         "type": "PERSP",
         "lens_mm": 36.0,
-        "min_clearance_m": 22.87,
+        "min_clearance_m": 23.97,
         "status": "PASS"
       },
       {
@@ -188,15 +188,15 @@
     },
     {
       "connection_mesh": "Z02C_Shear08",
-      "z02b_core_true_tri_pairs": 44,
-      "z02a_core_true_tri_pairs": 103,
+      "z02b_core_true_tri_pairs": 45,
+      "z02a_core_true_tri_pairs": 109,
       "legacy_cores_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Strike_Hinge",
-      "z02b_core_true_tri_pairs": 118,
+      "z02b_core_true_tri_pairs": 115,
       "z02a_core_true_tri_pairs": 0,
       "legacy_cores_true_tri_pairs": 38,
       "terrain_true_tri_pairs": 0,
@@ -204,41 +204,41 @@
     },
     {
       "connection_mesh": "Z02C_Strike_Mid",
-      "z02b_core_true_tri_pairs": 162,
+      "z02b_core_true_tri_pairs": 163,
       "z02a_core_true_tri_pairs": 0,
-      "legacy_cores_true_tri_pairs": 80,
+      "legacy_cores_true_tri_pairs": 82,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Strike_North",
-      "z02b_core_true_tri_pairs": 204,
+      "z02b_core_true_tri_pairs": 169,
       "z02a_core_true_tri_pairs": 0,
-      "legacy_cores_true_tri_pairs": 68,
+      "legacy_cores_true_tri_pairs": 102,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Strike_Return",
       "z02b_core_true_tri_pairs": 0,
-      "z02a_core_true_tri_pairs": 335,
+      "z02a_core_true_tri_pairs": 344,
       "legacy_cores_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Strike_Saddle",
-      "z02b_core_true_tri_pairs": 127,
-      "z02a_core_true_tri_pairs": 237,
+      "z02b_core_true_tri_pairs": 117,
+      "z02a_core_true_tri_pairs": 236,
       "legacy_cores_true_tri_pairs": 40,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Strike_South",
-      "z02b_core_true_tri_pairs": 143,
+      "z02b_core_true_tri_pairs": 138,
       "z02a_core_true_tri_pairs": 0,
-      "legacy_cores_true_tri_pairs": 101,
+      "legacy_cores_true_tri_pairs": 90,
       "terrain_true_tri_pairs": 0,
       "grounded_status": "PASS"
     },
@@ -255,15 +255,15 @@
       "z02b_core_true_tri_pairs": 76,
       "z02a_core_true_tri_pairs": 0,
       "legacy_cores_true_tri_pairs": 0,
-      "terrain_true_tri_pairs": 73,
+      "terrain_true_tri_pairs": 69,
       "grounded_status": "PASS"
     },
     {
       "connection_mesh": "Z02C_Wash_North",
-      "z02b_core_true_tri_pairs": 91,
-      "z02a_core_true_tri_pairs": 125,
-      "legacy_cores_true_tri_pairs": 77,
-      "terrain_true_tri_pairs": 104,
+      "z02b_core_true_tri_pairs": 101,
+      "z02a_core_true_tri_pairs": 128,
+      "legacy_cores_true_tri_pairs": 73,
+      "terrain_true_tri_pairs": 97,
       "grounded_status": "PASS"
     }
   ],
@@ -299,7 +299,7 @@
       "z02b_core_true_tri_pairs": 255,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 935,
+      "connection_mesh_tri_pairs": 929,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -311,7 +311,7 @@
       "z02b_core_true_tri_pairs": 280,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 592,
+      "connection_mesh_tri_pairs": 594,
       "neighbor_aabb_overlaps": 7,
       "neighbor_true_tri_contacts": 6,
       "support_status": "PASS"
@@ -323,7 +323,7 @@
       "z02b_core_true_tri_pairs": 261,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 732,
+      "connection_mesh_tri_pairs": 739,
       "neighbor_aabb_overlaps": 7,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -335,7 +335,7 @@
       "z02b_core_true_tri_pairs": 169,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 510,
+      "connection_mesh_tri_pairs": 508,
       "neighbor_aabb_overlaps": 2,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -359,7 +359,7 @@
       "z02b_core_true_tri_pairs": 95,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 257,
+      "connection_mesh_tri_pairs": 259,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -383,7 +383,7 @@
       "z02b_core_true_tri_pairs": 134,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 469,
+      "connection_mesh_tri_pairs": 481,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -395,7 +395,7 @@
       "z02b_core_true_tri_pairs": 165,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 659,
+      "connection_mesh_tri_pairs": 657,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -419,7 +419,7 @@
       "z02b_core_true_tri_pairs": 170,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 403,
+      "connection_mesh_tri_pairs": 370,
       "neighbor_aabb_overlaps": 10,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -431,7 +431,7 @@
       "z02b_core_true_tri_pairs": 132,
       "z02a_core_true_tri_pairs": 213,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 544,
+      "connection_mesh_tri_pairs": 550,
       "neighbor_aabb_overlaps": 6,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -443,7 +443,7 @@
       "z02b_core_true_tri_pairs": 107,
       "z02a_core_true_tri_pairs": 188,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 137,
+      "connection_mesh_tri_pairs": 134,
       "neighbor_aabb_overlaps": 14,
       "neighbor_true_tri_contacts": 7,
       "support_status": "PASS"
@@ -455,7 +455,7 @@
       "z02b_core_true_tri_pairs": 125,
       "z02a_core_true_tri_pairs": 159,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 160,
+      "connection_mesh_tri_pairs": 151,
       "neighbor_aabb_overlaps": 12,
       "neighbor_true_tri_contacts": 8,
       "support_status": "PASS"
@@ -467,7 +467,7 @@
       "z02b_core_true_tri_pairs": 104,
       "z02a_core_true_tri_pairs": 149,
       "terrain_true_tri_pairs": 71,
-      "connection_mesh_tri_pairs": 181,
+      "connection_mesh_tri_pairs": 189,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 7,
       "support_status": "PASS"
@@ -479,7 +479,7 @@
       "z02b_core_true_tri_pairs": 120,
       "z02a_core_true_tri_pairs": 140,
       "terrain_true_tri_pairs": 77,
-      "connection_mesh_tri_pairs": 255,
+      "connection_mesh_tri_pairs": 248,
       "neighbor_aabb_overlaps": 8,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -503,7 +503,7 @@
       "z02b_core_true_tri_pairs": 100,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 85,
-      "connection_mesh_tri_pairs": 374,
+      "connection_mesh_tri_pairs": 363,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -515,7 +515,7 @@
       "z02b_core_true_tri_pairs": 126,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 84,
-      "connection_mesh_tri_pairs": 137,
+      "connection_mesh_tri_pairs": 132,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 4,
       "support_status": "PASS"
@@ -527,7 +527,7 @@
       "z02b_core_true_tri_pairs": 0,
       "z02a_core_true_tri_pairs": 125,
       "terrain_true_tri_pairs": 69,
-      "connection_mesh_tri_pairs": 78,
+      "connection_mesh_tri_pairs": 80,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 3,
       "support_status": "PASS"
@@ -551,7 +551,7 @@
       "z02b_core_true_tri_pairs": 0,
       "z02a_core_true_tri_pairs": 42,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 34,
+      "connection_mesh_tri_pairs": 35,
       "neighbor_aabb_overlaps": 1,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -587,7 +587,7 @@
       "z02b_core_true_tri_pairs": 30,
       "z02a_core_true_tri_pairs": 12,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 55,
+      "connection_mesh_tri_pairs": 54,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 5,
       "support_status": "PASS"
@@ -611,7 +611,7 @@
       "z02b_core_true_tri_pairs": 25,
       "z02a_core_true_tri_pairs": 53,
       "terrain_true_tri_pairs": 21,
-      "connection_mesh_tri_pairs": 49,
+      "connection_mesh_tri_pairs": 54,
       "neighbor_aabb_overlaps": 6,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -635,7 +635,7 @@
       "z02b_core_true_tri_pairs": 19,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 22,
-      "connection_mesh_tri_pairs": 74,
+      "connection_mesh_tri_pairs": 76,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -683,7 +683,7 @@
       "z02b_core_true_tri_pairs": 0,
       "z02a_core_true_tri_pairs": 50,
       "terrain_true_tri_pairs": 0,
-      "connection_mesh_tri_pairs": 66,
+      "connection_mesh_tri_pairs": 69,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
@@ -719,7 +719,7 @@
       "z02b_core_true_tri_pairs": 137,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 111,
-      "connection_mesh_tri_pairs": 236,
+      "connection_mesh_tri_pairs": 240,
       "neighbor_aabb_overlaps": 5,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -731,7 +731,7 @@
       "z02b_core_true_tri_pairs": 68,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 15,
-      "connection_mesh_tri_pairs": 203,
+      "connection_mesh_tri_pairs": 173,
       "neighbor_aabb_overlaps": 9,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -743,7 +743,7 @@
       "z02b_core_true_tri_pairs": 60,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 91,
-      "connection_mesh_tri_pairs": 247,
+      "connection_mesh_tri_pairs": 243,
       "neighbor_aabb_overlaps": 3,
       "neighbor_true_tri_contacts": 1,
       "support_status": "PASS"
@@ -755,7 +755,7 @@
       "z02b_core_true_tri_pairs": 61,
       "z02a_core_true_tri_pairs": 0,
       "terrain_true_tri_pairs": 100,
-      "connection_mesh_tri_pairs": 300,
+      "connection_mesh_tri_pairs": 299,
       "neighbor_aabb_overlaps": 4,
       "neighbor_true_tri_contacts": 2,
       "support_status": "PASS"
