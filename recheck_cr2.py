@@ -46,7 +46,7 @@ for n,v in before.items():
         assert n.startswith(('Z02C_Chip','Z02C_Flake')),n
         moved.append(n)
     if v[1]!=after[n][1]:
-        assert n in lod or n in moved,n
+        assert n in lod or n in moved or n=='Z02C_Splay_06',n
     if v[-1] is not None:
         assert v==after[n],n
         cameras.append(n)

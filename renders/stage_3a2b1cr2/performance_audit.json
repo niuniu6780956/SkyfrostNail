@@ -1,8 +1,8 @@
 {
   "stage": "3A.2B.1C-R2",
-  "generated_utc": "2026-12-27T08:35:41Z",
+  "generated_utc": "2026-12-27T08:53:49Z",
   "blend_file": "dragonspine_canyon_expansion_v3a2b1cr2.blend",
-  "blend_sha256": "ee1bf4c5bbdb2ed4fa4ad682a859c11128ce266b3ce6695dc58e61a90358dc4c",
+  "blend_sha256": "554871bfe6e0c431504915e76c392dc02b37788ec5e4a3517a02afe75edc35f0",
   "before_b1a_baseline": {
     "full_scene_instanced_verts": 726496,
     "full_scene_instanced_triangles": 1452298,
@@ -35,8 +35,8 @@
       "unique": 525432,
       "expanded": 1266532,
       "incl_archive": 1617756,
-      "file_bytes": 11344731,
-      "sha256": "ee1bf4c5bbdb2ed4fa4ad682a859c11128ce266b3ce6695dc58e61a90358dc4c",
+      "file_bytes": 11344652,
+      "sha256": "554871bfe6e0c431504915e76c392dc02b37788ec5e4a3517a02afe75edc35f0",
       "full_snow_instances": 1274980
     }
   },
@@ -53,7 +53,7 @@
     "remaining_headroom_to_1_5m": 225020,
     "within_1_5m_hard_cap": true,
     "blend_size_mb": 10.819,
-    "audit_elapsed_sec": 66.22,
-    "peak_rss_memory_mb": 674.3
+    "audit_elapsed_sec": 72.57,
+    "peak_rss_memory_mb": 671.2
   }
 }

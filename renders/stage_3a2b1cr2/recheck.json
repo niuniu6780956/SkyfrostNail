@@ -1,5 +1,5 @@
 {
-  "blend_sha256": "ee1bf4c5bbdb2ed4fa4ad682a859c11128ce266b3ce6695dc58e61a90358dc4c",
+  "blend_sha256": "554871bfe6e0c431504915e76c392dc02b37788ec5e4a3517a02afe75edc35f0",
   "detector_sha256": "0c9fcad69f2143687faa794335bdfb2489c6feb1a3c3a2ff666de225d94f13cd",
   "visibility_unchanged": 536,
   "moved_only_nonfrozen_clasts": [
@@ -250,25 +250,6 @@
       "illegal_intra_mesh_self_intersections": 62,
       "inter_component_contacts": 0
     },
-    "R1_CONN_01_Collar_SouthWall": {
-      "mesh_name": "R1_CONN_01_Collar_SouthWall",
-      "verts": 960,
-      "faces": 1916,
-      "triangles": 1916,
-      "dims_xyz_m": [
-        32.481,
-        24.709,
-        59.582
-      ],
-      "connected_components": 1,
-      "open_boundary_edges": 0,
-      "non_manifold_edges": 0,
-      "is_closed_manifold": true,
-      "degenerate_faces": 0,
-      "inconsistent_normal_edges": 0,
-      "illegal_intra_mesh_self_intersections": 100,
-      "inter_component_contacts": 0
-    },
     "TERRAIN_Canyon_Road_And_Basin": {
       "mesh_name": "TERRAIN_Canyon_Road_And_Basin",
       "verts": 25840,
@@ -286,6 +267,25 @@
       "degenerate_faces": 0,
       "inconsistent_normal_edges": 0,
       "illegal_intra_mesh_self_intersections": 0,
+      "inter_component_contacts": 0
+    },
+    "R1_CONN_01_Collar_SouthWall": {
+      "mesh_name": "R1_CONN_01_Collar_SouthWall",
+      "verts": 960,
+      "faces": 1916,
+      "triangles": 1916,
+      "dims_xyz_m": [
+        32.481,
+        24.709,
+        59.582
+      ],
+      "connected_components": 1,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "is_closed_manifold": true,
+      "degenerate_faces": 0,
+      "inconsistent_normal_edges": 0,
+      "illegal_intra_mesh_self_intersections": 100,
       "inter_component_contacts": 0
     }
   },

@@ -35,6 +35,9 @@ def outcrop(name,sections,scale=1):
    X=x+(xt-x)*b+d*(a+cut)
    if name=='Z02C_Strike_North':
     X-=max(0,1-b/.53)**1.7*(.8+7.9*exp(-((y-172)/7.8)**2))
+   if name=='Z02C_Strike_Saddle':
+    # Recess the saddle where the old 00/01 bench runs into the northern wall.
+    X-=4.9*exp(-((y-190)/7.5)**4)*exp(-((z+(zt-z)*b-41)/8)**4)
    if name=='Z02C_Shear08':
     X+=.13*cos(1.45*y+4*b)
    Z=z+(zt-z)*(b+.029*sin(y*1.13+b*3.33)+.009*cos(y*1.9+k))
@@ -76,6 +79,15 @@ outcrop('Z02C_Wash_North',[
 outcrop('Z02C_Wash_Middle',[(158,-11,11,-13,14,2),(161,-8,12,-11,15.3,3),(164,-6,12,-9,15.1,2.8),(166,-7.8,12,-10.5,15.7,2.7),(169,-8,12,-11,15.4,3),(172,-12,13,-13,15.7,2.3)],.45)
 outcrop('Z02C_Wash_Lower',[(143,-14,10,-16,13,2),(146,-9,10.5,-12,14,3),(149,-6.2,11,-10,13.7,3),(151,-7,11,-11,14.5,3),(154,-6.6,11,-9,13.3,3),(157,-10,11,-12,13.6,2.4)],.4)
 # Individualize the five source fragments and grade along the existing fall lines.
+# A point of the non-frozen secondary rib pierced the junction of drifts 04 and 09.
+rib=O['Z02C_Splay_06']
+assert rib.data.users==1
+for v in rib.data.vertices:
+ q=rib.matrix_world@v.co
+ if q.z>20:
+  q.z-=.44*min(1,(q.z-20)/1.5)*exp(-((q.y-196.25)/3.2)**2)
+  v.co=rib.matrix_world.inverted()@q
+rib.data.update()
 rng=random.Random(218)
 chips=[o for o in active() if o.name.startswith(('Z02C_Chip','Z02C_Flake'))]
 for j,m in enumerate(sorted({o.data for o in chips},key=lambda m:m.name)):
@@ -98,7 +110,7 @@ bvh=[world_bvh_and_aabb(o) for o in active() if o not in chips and 'SNOW' not in
 for o in chips:
  x,y,z=o.location
  hits=[q.z for t,_ in bvh for q,_,_,_ in [t.ray_cast((x,y,z+1.7),(0,0,-1))] if q]
- if hits:o.location.z=max(hits)-.31*o.scale.z
+ if hits:o.location.z=max(hits)-.39*o.scale.z
 update()
 def surface(x,y,z):
  q,n,_,_=support.ray_cast((x,y,180),(0,0,-1))
