@@ -1,0 +1,12 @@
+{
+  "dragonspine_canyon_expansion_v3a2b1cr2.blend": {
+    "sha256": "554871bfe6e0c431504915e76c392dc02b37788ec5e4a3517a02afe75edc35f0",
+    "bytes": 11344652,
+    "remote_readback_matches": true
+  },
+  "renders/stage_3a2b1cr2/optimized.blend": {
+    "sha256": "b117eaaa580c2dc1775fcc9e2836563fafe85681add1b0977e40381f41d48abd",
+    "bytes": 11253751,
+    "remote_readback_matches": true
+  }
+}
