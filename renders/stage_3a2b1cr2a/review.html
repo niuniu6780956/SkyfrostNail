@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyfrostNail · R2a 西岸验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1924;color:#f2f7fc;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1640px;margin:auto;padding:22px 3.2%}
+header,nav,.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between}h1{font-size:clamp(21px,3vw,34px);font-weight:540;margin:0}
+small,.muted{color:#96b8c9}small{letter-spacing:2px}button,a,select{color:inherit;background:#1b3040;border:1px solid #365165;border-radius:5px;padding:6px 11px;font:inherit;text-decoration:none;cursor:pointer}
+button:hover,a:hover,button[aria-pressed=true]{background:#a5e4e3;color:#0d2132}nav{margin:15px 0}
+#stage{position:relative;aspect-ratio:16/9;background:#060f18;overflow:hidden}img{width:100%;height:100%;display:block;object-fit:contain}
+#before{position:absolute;inset:0}#marker{position:absolute;top:0;bottom:0;border-left:2px solid #a5e4e3;pointer-events:none}
+#divider{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:ew-resize;margin:0}#stage:focus-within{outline:2px solid #a5e4e3}
+.line{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:10px 0}#desc{font-size:18px}p{margin:8px 0 16px}footer{margin-top:20px;font-size:14px}
+</style>
+<main>
+<header><div><small>SKYFROSTNAIL　/　3A.2B.1C-R2a</small><h1>西岸断层与雪缘复核</h1></div>
+<div class="links"><a href="index.jpg">验收索引</a><a href="native_index.jpg">全部单帧</a><a href="../../STAGE_3A2B1CR2A_REPORT.md">报告</a></div></header>
+<nav id="shots" aria-label="相机"></nav>
+<div class="line"><span id="desc"></span><select id="mode" aria-label="左侧对照版本"><option value="prev">左侧 B1C-R2</option><option id="opt" value="lod">左侧 纯减面</option><option value="full">只看 R2a</option></select></div>
+<div id="stage"><img id="after" alt="R2a 原图"><img id="before" alt="对照原图"><div id="marker"></div><input type="range" id="divider" min="0" max="100" value="48" aria-label="原图分隔位置"></div>
+<div class="line"><span id="hint" class="muted"></span><div id="links" class="links"></div></div>
+<footer>按镜头编号切换，拖动画面可查看同一机位两次渲染的差异。新旧同机位采用相同采样数，局部亮度差不能单独用来判断结构。<p>原作地貌对照放在本地交付包的 LocalOnly_reference.jpg。仅供人工复核，尚未冻结西岸。</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names="01 02 03 04 05 06 07 08 side high eye 09 10 11 12 13 14 15 rim toe fusion current".split(" ");
+const titles="峡谷白模 材质分区 西岸正视 西岸侧视 俯视 南北衔接 岩壁断层 斜槽 斜槽侧视 斜槽斜上方 道路视高 坡脚 碎岩 雪缘 岩雪接触 人物尺度 入口 仰视 北段雪缘 山脚 地质融合 分区过渡".split(" ");
+let shot="10";
+function split(){
+ const v=$("divider").value+"%";
+ $("before").style.clipPath="inset(0 calc(100% - "+v+") 0 0)";
+ $("marker").style.left=v;
+}
+function show(n){
+ shot=n;
+ const pair=true;
+ const lod=["01","03","08","11","12","13","rim"].includes(n);
+ const mode=$("mode");
+ $("opt").disabled=!lod;
+ if(!lod&&mode.value==="lod")mode.value="prev";
+ mode.hidden=!pair;
+ const compare=pair&&mode.value!=="full";
+ const path=n+".png";
+ $("after").src=path;
+ for(const id of ["divider","before","marker"])$(id).hidden=!compare;
+ $("before").style.display=compare?"block":"none";
+ if(compare)$("before").src=(mode.value==="lod"?"lod/":"../stage_3a2b1cr2/")+path;
+ $("desc").textContent=n+"　"+titles[names.indexOf(n)];
+ $("hint").textContent=compare?"拖动分隔线　/　右侧为 R2a":"R2a　/　1920 × 1080";
+ $("links").replaceChildren();
+ function link(url,text){const a=document.createElement("a");a.href=url;a.textContent=text;$("links").append(a)}
+ link(path,"R2a 原图");
+ if(pair)link("compare_"+n+".jpg","并排对照");
+ if(lod)link("perf_"+n+".jpg","减面前后");
+ if(["03","04","06","07","08","09","10","11","12","rim","toe"].includes(n))link("crop_"+n+".png","局部原像素");
+ if(n==="08")link("crop_08_left.png","左上岩根");
+ for(const b of $("shots").children)b.setAttribute("aria-pressed",b.textContent===n);
+ split();
+}
+for(const n of names){const b=document.createElement("button");b.textContent=n;b.onclick=()=>show(n);$("shots").append(b)}
+$("divider").oninput=split;
+$("mode").onchange=()=>show(shot);
+show(shot);
+</script></html>
