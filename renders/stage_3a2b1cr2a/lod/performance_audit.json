@@ -1,0 +1,34 @@
+{
+  "stage": "3A.2B.1C-R2",
+  "generated_utc": "2026-12-27T10:35:47Z",
+  "blend_file": "optimized.blend",
+  "blend_sha256": "3d74c092692d09efcdec43860f7cece5f014c501e1fbf3b70222ea723f4e1595",
+  "before_b1a_baseline": {
+    "full_scene_instanced_verts": 726496,
+    "full_scene_instanced_triangles": 1452298,
+    "blend_size_mb": 10.118
+  },
+  "current_breakdown": {
+    "objects": 397,
+    "scene": 1272388,
+    "unique": 522840,
+    "expanded": 1263940,
+    "incl_archive": 1615164
+  },
+  "audit_source": "verify_stage_3a2b1b.py (B1B field names retained for compatibility)",
+  "after_b1cr2_final": {
+    "z02b_core_triangles": 6328,
+    "z02b_rock_instances": 42,
+    "z02b_connection_meshes": 17,
+    "z02b_snow_meshes": 14,
+    "archived_legacy_z02b_triangles": 75766,
+    "full_scene_instanced_verts": 636930,
+    "full_scene_instanced_triangles": 1272388,
+    "net_delta_vs_b1a": -179910,
+    "remaining_headroom_to_1_5m": 227612,
+    "within_1_5m_hard_cap": true,
+    "blend_size_mb": 10.641,
+    "audit_elapsed_sec": 27.42,
+    "peak_rss_memory_mb": 673.8
+  }
+}
