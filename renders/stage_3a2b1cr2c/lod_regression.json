@@ -1,0 +1,173 @@
+{
+  "frames": [
+    {
+      "file": "11",
+      "camera": "Link_11",
+      "samples": 12,
+      "hash": "37517f45fe3e755bee008e7d9f75b82bb7e97ebe4faea2383b43f5cb25830f17",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 64.8,
+      "peak_rss_mb": 1743.0,
+      "rss_mb": 1695.8
+    },
+    {
+      "file": "12",
+      "camera": "Link_12",
+      "samples": 12,
+      "hash": "f2d06e0d4bb402e1f293c00d1c8feaf45491cbae60ac3dfec8f20240f2c040bc",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 92.4,
+      "peak_rss_mb": 1786.6,
+      "rss_mb": 1733.9
+    },
+    {
+      "file": "08",
+      "camera": "Link_08",
+      "samples": 12,
+      "hash": "14833d8bf23b7577a9979fd5546c9bc66d3293e041c45ae6a34a5024f78ac723",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 111.1,
+      "peak_rss_mb": 1969.1,
+      "rss_mb": 1907.8
+    },
+    {
+      "file": "rim",
+      "camera": "Z02B_CAM_16_SnowClose_R",
+      "samples": 12,
+      "hash": "59809a38ffadab95aa3f66b068ace53367b7964ef4875ffc44855bf334f45745",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 75.9,
+      "peak_rss_mb": 1977.2,
+      "rss_mb": 1915.4
+    },
+    {
+      "file": "01",
+      "camera": "Link_01",
+      "samples": 6,
+      "hash": "2db7e93c96b9ebe757e986fe9daebafbee9ffe45248b660accb58f42e683a590",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 44.5,
+      "peak_rss_mb": 1978.9,
+      "rss_mb": 1917.6
+    },
+    {
+      "file": "03",
+      "camera": "Link_03",
+      "samples": 6,
+      "hash": "8b2e32a01fad15739bac2cc56bbc6583f95eb8e4560398b15dceb7fed7286436",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 54.0,
+      "peak_rss_mb": 1981.3,
+      "rss_mb": 1920.0
+    },
+    {
+      "file": "13",
+      "camera": "Link_13",
+      "samples": 6,
+      "hash": "5d1d65215e981c55b9e20126de6d710d3088a288d01495e646992b0e817a92de",
+      "blend": "260cd30d6fa8d30699b2c61f9aaf6069b22c3a74a87213fa625c84a2410b55c6",
+      "seconds": 52.4,
+      "peak_rss_mb": 1981.9,
+      "rss_mb": 1920.5
+    }
+  ],
+  "metrics": {
+    "11": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        16,
+        744
+      ]
+    },
+    "12": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        1656,
+        1032
+      ]
+    },
+    "08": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        48,
+        128
+      ],
+      "dark48": [
+        163,
+        163
+      ]
+    },
+    "rim": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        184,
+        912
+      ]
+    },
+    "01": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        488,
+        280
+      ]
+    },
+    "03": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        592,
+        328
+      ]
+    },
+    "13": {
+      "rgb_mae": 0.0,
+      "p95_p99": [
+        0.0,
+        0.0
+      ],
+      "pct_gt16": 0.0,
+      "ssim_8x8": 1.0,
+      "worst_block_xy": [
+        1472,
+        960
+      ]
+    }
+  },
+  "seconds": 495.1,
+  "peak_rss_mb": 1981.9
+}
