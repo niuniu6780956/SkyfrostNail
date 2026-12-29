@@ -1,0 +1,94 @@
+{
+  "engine": "Cycles CPU / AgX / OIDN",
+  "size": [
+    1920,
+    1080
+  ],
+  "sha256": "35172a3900529fdde2817dc0cd86c3442000927eddf20e3d646aa9f7e3edfa7f",
+  "frames": {
+    "08": [
+      "Link_08",
+      "8a3c63cb4976ed20d9d6291aef7b61c525e38d31b472cd25a7783b03219f4fa1"
+    ],
+    "11": [
+      "Link_11",
+      "e0aab43af0b0bf6dc0536075e5ca6b1021880b1cfa49b638523edc24dc2db1df"
+    ],
+    "12": [
+      "Link_12",
+      "fe7f6e3eac57732a1bd579c664fe8abbc2c24188f6022ded9ca335a09e46627a"
+    ],
+    "13": [
+      "Link_13",
+      "6cbf247071f2f9c156dd667ad269da4426db5acf8f2b02ae2a7da0a23536d901"
+    ],
+    "03": [
+      "Link_03",
+      "0c322582f161d3ec47bebcb561927d579de7bf48c340f1cb551f8fe0317848bf"
+    ],
+    "06": [
+      "Link_06",
+      "89e2ea366b51950e314ce2a86f1a9309c206e01aa2c3256a8068cacf15090fc0"
+    ],
+    "07": [
+      "Link_07",
+      "a1c80f231f45c982ab4391678e26c59f609d7f3073fc92bee112110f8ebbcaab"
+    ],
+    "04": [
+      "Link_04",
+      "ce05446a77b6c1295ad1d3ce29d6e00ed84689dcb1444fbf7cfbbd0f07216e8c"
+    ],
+    "09": [
+      "Link_09",
+      "77cc4e3ee80d6cb1775fe0af502921086845e3e8a40c75d994308707c88f0419"
+    ],
+    "10": [
+      "Link_10",
+      "79696591a25033d87e126c7651494a84b41f4b4f3e52f0990ca9fb178abf064e"
+    ],
+    "15": [
+      "Link_15",
+      "525b76a2edf3db79cc00b4af66d69769547999e3794b8dbc54d57dae66187842"
+    ],
+    "01": [
+      "Link_01",
+      "020ffd2ea3f390ee2c1b24c173b33d6091ace51d3ad2f7176aca0ea1f6db8f0b"
+    ],
+    "05": [
+      "Link_05",
+      "f3f4ad440ee72fe1930375f4cc285d90ce27db2f217684c33a3efad7014d0518"
+    ],
+    "14": [
+      "Link_14",
+      "08973214d6f391822752804cf768b9866b807a3171f7c4adb5478b58a3781781"
+    ],
+    "current": [
+      "Z02B_CAM_13_Transition",
+      "b66d1e9268b6f82c72712f4119153ac46060d9d6c1a3838c441ffc54565dfa79"
+    ],
+    "side": [
+      "R2_Seam_Profile",
+      "a816a59314f7dab45c47f63765fb5fcbbc83bb4620d6838ad6629656ba1aa733"
+    ],
+    "fusion": [
+      "R2_Bank_Structure",
+      "dda9066964a63600027ee77984d75fa026099854c4f573fc5aea7e514ed9f02f"
+    ],
+    "high": [
+      "R2_Seam_High",
+      "5a7d7fd9500c85e3fbacf93b85a676f31720428caaa4fcf08e8244c01ac08d23"
+    ],
+    "toe": [
+      "Z02B_CAM_12_MountainFoot",
+      "92528a584ce32c36720a051cff8d053c313f73bcac50cdb835fff03e179c0921"
+    ],
+    "rim": [
+      "Z02B_CAM_16_SnowClose_R",
+      "5b529a7fef0c9d04d21f607849a0c8eae9ed7d8060a7eee56dbfb7a88d0395f4"
+    ],
+    "02": [
+      "Link_01",
+      "20e1412ba65c19e65c6d87c51ab7aceeafee1e0553b19d01b205b4377bb5e9c0"
+    ]
+  }
+}
