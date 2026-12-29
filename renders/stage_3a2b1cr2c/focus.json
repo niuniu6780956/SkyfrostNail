@@ -1,0 +1,113 @@
+{
+  "R2b": {
+    "08_original": {
+      "box": [
+        725,
+        330,
+        1620,
+        775
+      ],
+      "dark48": 163,
+      "p01": 74.33333333333333,
+      "min": 30.666666666666668
+    },
+    "08_contact": {
+      "box": [
+        1300,
+        445,
+        1550,
+        825
+      ],
+      "dark48": 523,
+      "p01": 52.666666666666664,
+      "min": 30.666666666666668
+    },
+    "rim": {
+      "box": [
+        1160,
+        590,
+        1580,
+        780
+      ],
+      "vertical_offset": 5,
+      "threshold": 10,
+      "pixels": 23,
+      "columns": 15,
+      "p99": 1.0
+    }
+  },
+  "R2c": {
+    "08_original": {
+      "box": [
+        725,
+        330,
+        1620,
+        775
+      ],
+      "dark48": 157,
+      "p01": 74.66666666666667,
+      "min": 31.0
+    },
+    "08_contact": {
+      "box": [
+        1300,
+        445,
+        1550,
+        825
+      ],
+      "dark48": 480,
+      "p01": 53.0,
+      "min": 31.0
+    },
+    "rim": {
+      "box": [
+        1160,
+        590,
+        1580,
+        780
+      ],
+      "vertical_offset": 5,
+      "threshold": 10,
+      "pixels": 0,
+      "columns": 0,
+      "p99": 1.0
+    }
+  },
+  "lod_exact": {
+    "01": {
+      "nonidentical_pixels": 162,
+      "max_channel_delta": 1,
+      "rgb_mean": 2.6845421810699587e-05
+    },
+    "03": {
+      "nonidentical_pixels": 146,
+      "max_channel_delta": 2,
+      "rgb_mean": 2.6363168724279836e-05
+    },
+    "08": {
+      "nonidentical_pixels": 50,
+      "max_channel_delta": 1,
+      "rgb_mean": 8.037551440329219e-06
+    },
+    "11": {
+      "nonidentical_pixels": 0,
+      "max_channel_delta": 0,
+      "rgb_mean": 0.0
+    },
+    "12": {
+      "nonidentical_pixels": 0,
+      "max_channel_delta": 0,
+      "rgb_mean": 0.0
+    },
+    "13": {
+      "nonidentical_pixels": 0,
+      "max_channel_delta": 0,
+      "rgb_mean": 0.0
+    },
+    "rim": {
+      "nonidentical_pixels": 144,
+      "max_channel_delta": 1,
+      "rgb_mean": 2.4594907407407408e-05
+    }
+  }
+}
