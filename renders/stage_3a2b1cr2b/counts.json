@@ -1,0 +1,32 @@
+{
+  "R1": {
+    "objects": 399,
+    "scene": 1273068,
+    "unique": 525134,
+    "expanded": 1264620,
+    "incl_archive": 1615844,
+    "file_bytes": 11127263,
+    "sha256": "4b417fad76d888ecb27955e5ddbd400bbad08a64b6c7209d920ff80cbef3674d",
+    "full_snow_instances": 1273068
+  },
+  "LOD": {
+    "objects": 397,
+    "scene": 1272388,
+    "unique": 522840,
+    "expanded": 1263940,
+    "incl_archive": 1615164,
+    "file_bytes": 11157729,
+    "sha256": "3d74c092692d09efcdec43860f7cece5f014c501e1fbf3b70222ea723f4e1595",
+    "full_snow_instances": 1272388
+  },
+  "R2": {
+    "objects": 399,
+    "scene": 1273068,
+    "unique": 525134,
+    "expanded": 1264620,
+    "incl_archive": 1615844,
+    "file_bytes": 11127260,
+    "sha256": "35172a3900529fdde2817dc0cd86c3442000927eddf20e3d646aa9f7e3edfa7f",
+    "full_snow_instances": 1273068
+  }
+}
